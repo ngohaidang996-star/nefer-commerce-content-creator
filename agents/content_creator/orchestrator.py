@@ -14,6 +14,7 @@ from integrations.global_ai_intelligence.connector import get_intelligence_summa
 from integrations.mcp.director_contract import build_risk_compliance_handoff
 from services.brand_management.brand_dna import BRAND_STORE
 from services.content_optimization.platform_adapter import SUPPORTED_PLATFORMS
+from services.intelligence.learning_engine import retrieve_knowledge_for_agent
 from services.market_research.research_engine import analyze_market_context
 from services.product_data.catalog import validate_product_data
 from shared.schemas.contracts import (
@@ -133,6 +134,12 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
         has_platforms=bool(intents["platforms"]),
     )
     state.skills_used = skills_selected
+
+    knowledge_retrieved = retrieve_knowledge_for_agent(
+        "Content Creator Agent",
+        f"{offer.get('category', '')} {data.get('product_title', '')} {norm['request']}",
+        limit=4,
+    )
 
     # Market & Creative Intelligence context
     market_context = analyze_market_context(
@@ -341,6 +348,7 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
             },
             "sub_agents_called": state.sub_agent_steps,
             "skills_used": state.skills_used,
+            "knowledge_retrieved": knowledge_retrieved,
             "market_context": market_context,
             "hub_collaboration": state.hub_collaboration,
             "warnings": state.warnings,

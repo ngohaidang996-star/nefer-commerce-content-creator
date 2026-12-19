@@ -1,9 +1,13 @@
-"""Brand DNA Memory service for brand personalization and vocabulary guardrails."""
+"""Brand DNA Memory service with SQLite persistence for custom brands."""
 
 from __future__ import annotations
 
+import json
 from copy import deepcopy
 from typing import Any
+
+from services.storage.nefer_db import get_conn, json_loads_safe
+from shared.schemas.contracts import utc_now_iso
 
 DEFAULT_BRAND_PROFILES: dict[str, dict[str, Any]] = {
     "nefer-standard": {
@@ -62,25 +66,41 @@ DEFAULT_BRAND_PROFILES: dict[str, dict[str, Any]] = {
 
 
 class BrandMemoryStore:
-    def __init__(self) -> None:
-        self._profiles: dict[str, dict[str, Any]] = deepcopy(DEFAULT_BRAND_PROFILES)
+    def _load_custom(self) -> dict[str, dict[str, Any]]:
+        profiles = deepcopy(DEFAULT_BRAND_PROFILES)
+        with get_conn() as conn:
+            rows = conn.execute("SELECT brand_id, profile_json FROM custom_brands").fetchall()
+        for r in rows:
+            parsed = json_loads_safe(r["profile_json"], None)
+            if isinstance(parsed, dict):
+                profiles[r["brand_id"]] = parsed
+        return profiles
 
     def list_brands(self) -> list[dict[str, Any]]:
-        return [deepcopy(v) for v in self._profiles.values()]
+        return list(self._load_custom().values())
 
     def get_brand(self, brand_id: str | None) -> dict[str, Any]:
-        if brand_id and brand_id in self._profiles:
-            return deepcopy(self._profiles[brand_id])
-        return deepcopy(self._profiles["nefer-standard"])
+        profiles = self._load_custom()
+        if brand_id and brand_id in profiles:
+            return deepcopy(profiles[brand_id])
+        return deepcopy(profiles["nefer-standard"])
 
     def upsert_brand(self, profile: dict[str, Any]) -> dict[str, Any]:
         brand_id = (profile.get("brand_id") or "").strip()
         if not brand_id:
             raise ValueError("brand_id là bắt buộc.")
-        base = self.get_brand(brand_id if brand_id in self._profiles else "nefer-standard")
+        base = self.get_brand(brand_id)
         base.update({k: v for k, v in profile.items() if v is not None})
         base["brand_id"] = brand_id
-        self._profiles[brand_id] = base
+        with get_conn() as conn:
+            conn.execute(
+                """
+                INSERT INTO custom_brands (brand_id, profile_json, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(brand_id) DO UPDATE SET profile_json = excluded.profile_json, updated_at = excluded.updated_at
+                """,
+                (brand_id, json.dumps(base, ensure_ascii=False), utc_now_iso()),
+            )
         return deepcopy(base)
 
 

@@ -13,8 +13,30 @@ from agents.content_creator.baseline import run_single_prompt_baseline
 from agents.content_creator.orchestrator import reaudit_content_draft
 from integrations.ai_collaboration_hub.client import HubBridgeClient
 from integrations.global_ai_intelligence.connector import get_intelligence_summary
+from services.asset_generation.visual_asset_service import get_image_provider_status
 from services.brand_management.brand_dna import BRAND_STORE
 from services.content_optimization.platform_adapter import SUPPORTED_PLATFORMS
+from services.intelligence.learning_engine import (
+    AGENT_LEARNING_PROFILES,
+    KNOWLEDGE_CATEGORIES,
+    get_intelligence_center_snapshot,
+    get_knowledge_versions,
+    list_knowledge_items,
+    list_recommendations,
+    review_recommendation,
+    rollback_knowledge_item,
+    run_learning_pipeline,
+    update_knowledge_status,
+    upsert_knowledge_item,
+)
+from services.intelligence.scheduler import RESEARCH_SCHEDULER
+from services.observability.tracker import (
+    get_observability_summary,
+    get_trace_detail,
+    list_execution_traces,
+    record_execution_trace,
+    record_human_feedback,
+)
 from services.product_data.catalog import (
     INDUSTRY_ATTRIBUTE_SPECS,
     compare_offers_by_sku,
@@ -24,13 +46,19 @@ from services.product_data.catalog import (
     parse_uploaded_product_file,
     validate_product_data,
 )
+from services.storage.nefer_db import get_conn, get_db_path
+from shared.prompts.templates import SYSTEM_ROLE_PROMPTS
 from shared.utilities.exporters import (
     export_csv_bytes,
     export_docx_bytes,
     export_json_bytes,
     export_pdf_bytes,
 )
-from skills.registry import inventory_installed_skills
+from skills.registry import (
+    act_on_skill_proposal,
+    inventory_installed_skills,
+    propose_skill_candidate,
+)
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
@@ -109,10 +137,84 @@ DEMO_PRESETS: list[dict[str, Any]] = [
     },
 ]
 
+NEFER_AGENT_SPECS: list[dict[str, Any]] = [
+    {
+        "id": "content-creator-core",
+        "name": "Content Creator Agent",
+        "display_name": "NEFER CONTENT INTELLIGENCE",
+        "role": "Main Orchestrator & Handoff Controller",
+        "description": "Điều phối 5 sub-agents, kiểm tra dữ liệu đầu vào, định tuyến Skills và đóng gói kết quả bàn giao Risk & Compliance.",
+        "model": "NEFER Deterministic Core + Hub Router",
+        "skills": ["product_copywriting", "brand_voice", "content_quality", "content_research"],
+        "tools": ["validate_product_data", "retrieve_knowledge_for_agent", "hub_bridge_dispatch"],
+        "prompt_key": "content_creator",
+        "prompt_version": "v2.0",
+    },
+    {
+        "id": "product-description",
+        "name": "Product Description",
+        "display_name": "Product Description Agent",
+        "role": "Catalog & Attribute Specialist",
+        "description": "Xác minh offer_id, biến thể theo ngành hàng, tính tổng giá giao và lọc bỏ thuộc tính sai SKU.",
+        "model": "NEFER Deterministic Core + Hub Data Analyst",
+        "skills": ["product_copywriting"],
+        "tools": ["resolve_offer", "compute_delivered_price", "INDUSTRY_ATTRIBUTE_SPECS"],
+        "prompt_key": "product_description",
+        "prompt_version": "v2.0",
+    },
+    {
+        "id": "copywriter",
+        "name": "Copywriter",
+        "display_name": "Copywriter Agent",
+        "role": "A/B & Multi-Platform Copy Specialist",
+        "description": "Sinh 2 biến thể A/B giữ nguyên sự thật sản phẩm, bản địa hóa vi-VN/en-US và chuyển thể cấu trúc cho 8 nền tảng.",
+        "model": "NEFER Core + Hub Creative Designer",
+        "skills": ["product_copywriting", "social_media_content", "brand_voice"],
+        "tools": ["adapt_for_platforms", "build_campaign_plan"],
+        "prompt_key": "copywriter",
+        "prompt_version": "v2.0",
+    },
+    {
+        "id": "visual-designer",
+        "name": "Visual Designer",
+        "display_name": "Visual Designer Agent",
+        "role": "Creative Brief, Palette & Asset Director",
+        "description": "Xây dựng visual hierarchy, bảng màu thương hiệu, image prompt và khung wireframe đa tỷ lệ.",
+        "model": "Pillow Wireframe Engine (brief_only) / Image API",
+        "skills": ["visual_content", "brand_voice"],
+        "tools": ["get_image_provider_status", "render_wireframe_preview_base64"],
+        "prompt_key": "visual_designer",
+        "prompt_version": "v2.0",
+    },
+    {
+        "id": "video-scriptwriter",
+        "name": "Video Scriptwriter",
+        "display_name": "Video Scriptwriter Agent",
+        "role": "Short-Form Storyboard & Hook Director",
+        "description": "Thiết kế hook, storyboard phân cảnh khớp chính xác 15s/30s/60s, voice-over và on-screen text.",
+        "model": "NEFER Storyboard Core",
+        "skills": ["video_storytelling", "social_media_content"],
+        "tools": ["run_video_scriptwriter"],
+        "prompt_key": "video_scriptwriter",
+        "prompt_version": "v2.0",
+    },
+    {
+        "id": "brand-guardian",
+        "name": "Brand Guardian",
+        "display_name": "Brand Guardian Agent",
+        "role": "Claim Verification, Compliance & Quality Gate",
+        "description": "Tách mọi tuyên bố, ghép trường nguồn, chặn xuất xứ/xếp hạng/voucher sai phép & CTA khi stock=0, chấm điểm 7 trục.",
+        "model": "NEFER Compliance Engine + Hub QC",
+        "skills": ["brand_voice", "content_quality"],
+        "tools": ["sanitize_text_claims", "inspect_requested_claims", "evaluate_content_quality"],
+        "prompt_key": "brand_guardian",
+        "prompt_version": "v2.0",
+    },
+]
+
 
 def create_app() -> Flask:
     app = Flask(__name__, static_folder=str(WEB_DIR), static_url_path="/static")
-    run_history: list[dict[str, Any]] = []
 
     @app.get("/")
     def index() -> Response:
@@ -127,6 +229,7 @@ def create_app() -> Flask:
             "display_name": "NEFER AI CONTENT STUDIO",
             "hub_bridge": hub_status,
             "global_ai_intelligence": get_intelligence_summary(),
+            "image_provider": get_image_provider_status(),
         })
 
     @app.get("/api/catalog")
@@ -154,6 +257,26 @@ def create_app() -> Flask:
     @app.get("/api/skills")
     def get_skills() -> Response:
         return jsonify(inventory_installed_skills())
+
+    @app.post("/api/skills/propose")
+    def propose_skill() -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        try:
+            saved = propose_skill_candidate(body)
+            return jsonify({"ok": True, "proposal": saved}), 200
+        except ValueError as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+
+    @app.post("/api/skills/proposals/<slug>/action")
+    def action_skill(slug: str) -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        try:
+            res = act_on_skill_proposal(slug, str(body.get("action") or ""))
+            if not res:
+                return jsonify({"ok": False, "error": "Không tìm thấy đề xuất skill."}), 404
+            return jsonify({"ok": True, "proposal": res}), 200
+        except ValueError as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
 
     @app.get("/api/hub/status")
     def hub_status() -> Response:
@@ -206,20 +329,16 @@ def create_app() -> Flask:
         payload = request.get_json(silent=True) or {}
         result = run_content_creator(payload)
         baseline = run_single_prompt_baseline(payload)
-        entry = {
-            "case_id": result.get("case_id"),
-            "status": result.get("status"),
-            "product_title": (payload.get("data") or {}).get("product_title") or payload.get("product_title"),
-            "brand_id": payload.get("brand_id", "nefer-standard"),
-            "blocked_count": len((result.get("output") or {}).get("blocked_claims") or []),
-            "quality_score": ((result.get("output") or {}).get("quality_assessment") or {}).get("overall_score"),
-            "elapsed_ms": (result.get("trace") or {}).get("elapsed_ms"),
-            "result": result,
-            "baseline": baseline,
-        }
-        run_history.insert(0, entry)
-        del run_history[25:]
-        return jsonify({"ok": True, "result": result, "baseline": baseline}), 200
+        product_title = str((payload.get("data") or {}).get("product_title") or payload.get("product_title") or "")
+        brand_id = str(payload.get("brand_id") or "nefer-standard")
+        task_id = record_execution_trace(
+            result=result,
+            baseline=baseline,
+            product_title=product_title,
+            brand_id=brand_id,
+        )
+        result.setdefault("trace", {})["task_id"] = task_id
+        return jsonify({"ok": True, "task_id": task_id, "result": result, "baseline": baseline}), 200
 
     @app.post("/api/content/compare-brands")
     def compare_brands() -> tuple[Response, int]:
@@ -315,11 +434,251 @@ def create_app() -> Flask:
 
     @app.get("/api/history")
     def history() -> Response:
+        traces = list_execution_traces(limit=30, include_latest_payload=True)
         summary = [
-            {k: v for k, v in item.items() if k not in ("result", "baseline")}
-            for item in run_history
+            {
+                "task_id": t["task_id"],
+                "case_id": t["case_id"],
+                "status": t["status"],
+                "product_title": t["product_title"],
+                "brand_id": t["brand_id"],
+                "blocked_count": t["blocked_count"],
+                "quality_score": t["quality_score"],
+                "elapsed_ms": t["latency_ms"],
+                "human_feedback_rating": t["human_feedback_rating"],
+                "created_at": t["created_at"],
+            }
+            for t in traces
         ]
-        return jsonify({"history": summary, "latest": run_history[0] if run_history else None})
+        latest = None
+        if traces:
+            latest = {
+                "task_id": traces[0]["task_id"],
+                "result": traces[0].get("result"),
+                "baseline": traces[0].get("baseline"),
+            }
+        return jsonify({"history": summary, "latest": latest})
+
+    # --- Observability & Agent Organization ---
+    @app.get("/api/observability")
+    def observability() -> Response:
+        return jsonify({
+            "summary": get_observability_summary(),
+            "traces": list_execution_traces(limit=40, include_latest_payload=False),
+        })
+
+    @app.get("/api/traces/<task_id>")
+    def trace_detail(task_id: str) -> tuple[Response, int]:
+        detail = get_trace_detail(task_id)
+        if not detail:
+            return jsonify({"ok": False, "error": "Không tìm thấy trace."}), 404
+        return jsonify({"ok": True, "trace": detail}), 200
+
+    @app.post("/api/traces/<task_id>/feedback")
+    def trace_feedback(task_id: str) -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        rating = body.get("rating")
+        if rating is None:
+            return jsonify({"ok": False, "error": "Thiếu điểm đánh giá (1-5)."}), 400
+        updated = record_human_feedback(task_id, int(rating), str(body.get("note") or ""))
+        if not updated:
+            return jsonify({"ok": False, "error": "Không tìm thấy task_id."}), 404
+        return jsonify({"ok": True, "trace": updated}), 200
+
+    @app.get("/api/agents/organization")
+    def agents_organization() -> Response:
+        obs = get_observability_summary()
+        per_agent = obs.get("per_agent_stats") or {}
+        hub_agents = HubBridgeClient().list_agents()
+        kb_items = list_knowledge_items()
+
+        nefer_agents = []
+        for spec in NEFER_AGENT_SPECS:
+            st = per_agent.get(spec["name"], {})
+            # Content Creator Agent runs on every execution
+            if spec["id"] == "content-creator-core":
+                runs = obs.get("total_runs", 0)
+                avg_ms = obs.get("avg_latency_ms") or 0
+                last_status = "idle"
+            else:
+                runs = st.get("runs", 0)
+                avg_ms = st.get("avg_ms", 0)
+                last_status = "idle"
+            learned = [k for k in kb_items if spec["name"] in k["target_agents"] and k["verification_status"] != "outdated"]
+            nefer_agents.append({
+                **spec,
+                "status": last_status,
+                "runs_count": runs,
+                "avg_latency_ms": avg_ms,
+                "cost_usd": 0.0,
+                "quality_score": obs.get("avg_quality_score"),
+                "prompt_preview": SYSTEM_ROLE_PROMPTS.get(spec["prompt_key"], ""),
+                "learning_profile": AGENT_LEARNING_PROFILES.get(spec["name"], {}),
+                "learned_knowledge_count": len(learned),
+            })
+        return jsonify({
+            "nefer_agents": nefer_agents,
+            "hub_agents": hub_agents.get("agents", []),
+            "hub_offline": bool(hub_agents.get("offline")),
+        })
+
+    # --- Intelligence Center, Knowledge Base, Recommendations & Scheduler ---
+    @app.get("/api/intelligence/overview")
+    def intelligence_overview() -> Response:
+        return jsonify(get_intelligence_center_snapshot())
+
+    @app.post("/api/intelligence/run")
+    def intelligence_run() -> Response:
+        body = request.get_json(silent=True) or {}
+        urls = body.get("extra_urls")
+        if isinstance(urls, str):
+            urls = [u.strip() for u in urls.splitlines() if u.strip()]
+        res = run_learning_pipeline(trigger_type="manual", extra_urls=urls)
+        return jsonify({"ok": True, "run": res})
+
+    @app.get("/api/knowledge")
+    def get_knowledge() -> Response:
+        items = list_knowledge_items(
+            category=request.args.get("category") or None,
+            status=request.args.get("status") or None,
+            query=request.args.get("q") or None,
+            agent=request.args.get("agent") or None,
+        )
+        return jsonify({"categories": list(KNOWLEDGE_CATEGORIES), "items": items})
+
+    @app.post("/api/knowledge")
+    def add_knowledge() -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        title = str(body.get("title") or "").strip()
+        summary = str(body.get("summary") or "").strip()
+        source_url = str(body.get("source_url") or "").strip()
+        if not title or not summary or not source_url:
+            return jsonify({"ok": False, "error": "title, summary và source_url là bắt buộc."}), 400
+        res = upsert_knowledge_item(
+            category=str(body.get("category") or "Marketing Knowledge"),
+            title=title,
+            summary=summary,
+            source_url=source_url,
+            source_type=str(body.get("source_type") or "manual_verified"),
+            relevance_score=int(body.get("relevance_score", 80)),
+            target_agents=body.get("target_agents") or ["Content Creator Agent"],
+            action_proposal=str(body.get("action_proposal") or ""),
+            verification_status=body.get("verification_status"),
+            changed_by="main_owner",
+            reason="Manual Knowledge Base entry",
+        )
+        return jsonify({"ok": True, **res}), 200
+
+    @app.post("/api/knowledge/<item_id>/verify")
+    def verify_knowledge(item_id: str) -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        updated = update_knowledge_status(
+            item_id,
+            verification_status=body.get("verification_status"),
+            summary=body.get("summary"),
+            reason=str(body.get("reason") or "Status updated via Knowledge Center"),
+        )
+        if not updated:
+            return jsonify({"ok": False, "error": "Không tìm thấy tài liệu."}), 404
+        return jsonify({"ok": True, "item": updated}), 200
+
+    @app.get("/api/knowledge/<item_id>/versions")
+    def knowledge_versions(item_id: str) -> Response:
+        return jsonify({"item_id": item_id, "versions": get_knowledge_versions(item_id)})
+
+    @app.post("/api/knowledge/<item_id>/rollback")
+    def knowledge_rollback(item_id: str) -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        target_v = int(body.get("version") or 1)
+        rolled = rollback_knowledge_item(item_id, target_v)
+        if not rolled:
+            return jsonify({"ok": False, "error": "Không tìm thấy phiên bản để rollback."}), 404
+        return jsonify({"ok": True, "item": rolled}), 200
+
+    @app.get("/api/recommendations")
+    def get_recommendations() -> Response:
+        return jsonify({"recommendations": list_recommendations(request.args.get("status") or None)})
+
+    @app.post("/api/recommendations/<rec_id>/review")
+    def review_rec(rec_id: str) -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        try:
+            res = review_recommendation(rec_id, str(body.get("decision") or ""), str(body.get("note") or ""))
+            if not res:
+                return jsonify({"ok": False, "error": "Không tìm thấy đề xuất."}), 404
+            return jsonify({"ok": True, "recommendation": res}), 200
+        except ValueError as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+
+    @app.get("/api/scheduler")
+    def scheduler_status() -> Response:
+        return jsonify(RESEARCH_SCHEDULER.get_status())
+
+    @app.post("/api/scheduler/start")
+    def scheduler_start() -> Response:
+        return jsonify({"ok": True, "scheduler": RESEARCH_SCHEDULER.start()})
+
+    @app.post("/api/scheduler/pause")
+    def scheduler_pause() -> Response:
+        return jsonify({"ok": True, "scheduler": RESEARCH_SCHEDULER.pause()})
+
+    @app.post("/api/scheduler/run-now")
+    def scheduler_run_now() -> Response:
+        return jsonify({"ok": True, **RESEARCH_SCHEDULER.run_now()})
+
+    @app.post("/api/scheduler/config")
+    def scheduler_config() -> Response:
+        body = request.get_json(silent=True) or {}
+        sources = body.get("sources")
+        if isinstance(sources, str):
+            sources = [s.strip() for s in sources.splitlines() if s.strip()]
+        cfg = RESEARCH_SCHEDULER.configure(
+            cadence=body.get("cadence"),
+            interval_seconds=body.get("interval_seconds"),
+            sources=sources,
+        )
+        return jsonify({"ok": True, "scheduler": cfg})
+
+    @app.get("/api/settings/status")
+    def settings_status() -> Response:
+        hub = HubBridgeClient()
+        providers_res = hub.list_providers()
+        safe_providers = [
+            {
+                "id": p.get("id"),
+                "name": p.get("name"),
+                "protocol": p.get("protocol"),
+                "status": p.get("status"),
+                "liveReady": bool(p.get("liveReady")),
+                "hasKey": bool(p.get("hasKey")),
+            }
+            for p in providers_res.get("providers", [])
+        ]
+        return jsonify({
+            "db_path": str(get_db_path()),
+            "hub_health": hub.health_check(),
+            "providers": safe_providers,
+            "global_ai_intelligence": get_intelligence_summary(),
+            "image_provider": get_image_provider_status(),
+            "github_repo": {
+                "name": "ngohaidang996-star/nefer-commerce-content-creator",
+                "main_branch_protected": True,
+                "active_dev_branch": "feature/content-creator-studio",
+            },
+            "env_keys_configured": {
+                "GEMINI_API_KEY": bool(os.environ.get("GEMINI_API_KEY")),
+                "OPENAI_API_KEY": bool(os.environ.get("OPENAI_API_KEY")),
+                "ANTHROPIC_API_KEY": bool(os.environ.get("ANTHROPIC_API_KEY")),
+                "DEEPSEEK_API_KEY": bool(os.environ.get("DEEPSEEK_API_KEY")),
+                "XAI_API_KEY": bool(os.environ.get("XAI_API_KEY")),
+            },
+        })
+
+    @app.post("/api/data/clear-traces")
+    def clear_traces() -> Response:
+        with get_conn() as conn:
+            conn.execute("DELETE FROM execution_traces")
+        return jsonify({"ok": True})
 
     @app.post("/api/export/<fmt>")
     def export_result(fmt: str) -> tuple[Response, int] | Response:
