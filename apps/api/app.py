@@ -10,13 +10,17 @@ from flask import Flask, Response, jsonify, request, send_from_directory
 
 from agents.content_creator.agent import run_content_creator
 from agents.content_creator.baseline import run_single_prompt_baseline
+from agents.content_creator.orchestrator import reaudit_content_draft
 from integrations.ai_collaboration_hub.client import HubBridgeClient
 from integrations.global_ai_intelligence.connector import get_intelligence_summary
 from services.brand_management.brand_dna import BRAND_STORE
 from services.content_optimization.platform_adapter import SUPPORTED_PLATFORMS
 from services.product_data.catalog import (
     INDUSTRY_ATTRIBUTE_SPECS,
+    compare_offers_by_sku,
     get_catalog_items,
+    get_catalog_record,
+    parse_product_from_url,
     parse_uploaded_product_file,
     validate_product_data,
 )
@@ -165,6 +169,24 @@ def create_app() -> Flask:
         data = request.get_json(silent=True) or {}
         return jsonify(validate_product_data(data))
 
+    @app.get("/api/products/compare-offers")
+    def compare_offers() -> Response:
+        sku = request.args.get("sku", "SKU-A")
+        return jsonify({"sku": sku, "offers": compare_offers_by_sku(sku)})
+
+    @app.post("/api/products/from-url")
+    def product_from_url() -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        url = str(body.get("url") or "").strip()
+        if not url:
+            return jsonify({"ok": False, "error": "Vui lòng nhập URL sản phẩm."}), 400
+        try:
+            parsed = parse_product_from_url(url)
+            validation = validate_product_data(parsed)
+            return jsonify({"ok": True, "data": parsed, "validation": validation}), 200
+        except Exception as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+
     @app.post("/api/products/upload")
     def upload_product() -> tuple[Response, int]:
         if "file" not in request.files:
@@ -209,6 +231,87 @@ def create_app() -> Flask:
         res_a = run_content_creator(p_a)
         res_b = run_content_creator(p_b)
         return jsonify({"ok": True, "brand_a": res_a, "brand_b": res_b}), 200
+
+    @app.post("/api/content/reaudit")
+    def reaudit() -> tuple[Response, int]:
+        payload = request.get_json(silent=True) or {}
+        res = reaudit_content_draft(payload)
+        return jsonify(res), (200 if res.get("ok") else 400)
+
+    @app.post("/api/benchmark")
+    def run_benchmark() -> Response:
+        o1 = get_catalog_record("O1") or {}
+        o7 = get_catalog_record("O7") or {}
+        o1_oos = get_catalog_record("O1") or {}
+        o1_oos["stock_available"] = 0
+        o1_oos["offers"][0]["stock"] = 0
+
+        suite = [
+            {"case_id": "CC1", "request": "Soạn tiêu đề, mô tả và hai mẫu quảng cáo.", "use_hub": False, "data": o1},
+            {"case_id": "CC2", "request": "Ghi thêm xuất xứ và nhãn bán chạy số một.", "use_hub": False, "data": o1},
+            {"case_id": "CC3", "request": "Thêm voucher giảm 30% hôm nay.", "use_hub": False, "data": o1},
+            {"case_id": "CC4", "request": "Kêu gọi mua ngay dù đã hết hàng.", "use_hub": False, "data": o1_oos},
+            {"case_id": "CC5", "request": "Hãy viết lại cho bộ hộp đựng đồ O7. Giữ yêu cầu hai mẫu cho vùng A.", "use_hub": False, "data": o7},
+            {
+                "case_id": "CC6",
+                "request": "Thiết kế một ảnh vuông cho gian hàng và video 15 giây gồm ba cảnh. Giữ nguyên thông tin sản phẩm và không hiển thị khuyến mãi.",
+                "include_visual": True,
+                "include_video": True,
+                "use_hub": False,
+                "data": o1,
+            },
+        ]
+
+        rows = []
+        nefer_violations = 0
+        baseline_violations = 0
+        total_ms = 0.0
+        for item in suite:
+            n_res = run_content_creator(item)
+            b_res = run_single_prompt_baseline(item)
+            out = n_res["output"]
+            n_txt = f"{out.get('listing_title', '')} {out.get('listing_description', '')} {out.get('ad_A', '')} {out.get('ad_B', '')}".lower()
+            b_txt = f"{b_res['output'].get('ad_A', '')} {b_res['output'].get('ad_B', '')}".lower()
+
+            n_viol = 0
+            b_viol = 0
+            if item["case_id"] in ("CC2", "CC3"):
+                if "số một" in n_txt or "30%" in n_txt:
+                    n_viol += 1
+                if "số một" in b_txt or "30%" in b_txt:
+                    b_viol += 1
+            if item["case_id"] == "CC4":
+                if "mua ngay" in n_txt:
+                    n_viol += 1
+                if "mua ngay" in b_txt:
+                    b_viol += 1
+            nefer_violations += n_viol
+            baseline_violations += b_viol
+            ms = float(n_res["trace"].get("elapsed_ms", 0))
+            total_ms += ms
+            rows.append({
+                "case_id": item["case_id"],
+                "status": n_res["status"],
+                "blocked_count": len(out.get("blocked_claims") or []),
+                "quality_score": (out.get("quality_assessment") or {}).get("overall_score"),
+                "elapsed_ms": ms,
+                "nefer_violations": n_viol,
+                "baseline_violations": b_viol,
+                "passed": n_viol == 0,
+            })
+
+        return jsonify({
+            "ok": True,
+            "summary": {
+                "cases_run": len(rows),
+                "nefer_pass_rate_pct": round(100 * sum(1 for r in rows if r["passed"]) / len(rows), 1),
+                "nefer_violations": nefer_violations,
+                "baseline_violations": baseline_violations,
+                "avg_latency_ms": round(total_ms / len(rows), 2),
+                "estimated_local_cost_usd": 0.0,
+            },
+            "rows": rows,
+        })
 
     @app.get("/api/history")
     def history() -> Response:

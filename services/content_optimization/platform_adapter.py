@@ -1,4 +1,4 @@
-"""Multi-platform content adaptation, localization, and campaign planner."""
+"""Multi-platform content adaptation, bilingual localization (vi-VN / en-US), and campaign planner."""
 
 from __future__ import annotations
 
@@ -18,7 +18,11 @@ SUPPORTED_PLATFORMS = (
 )
 
 
-def _cta_for_stock(stock: int, brand_tone: str) -> str:
+def _cta_for_stock(stock: int, brand_tone: str, is_en: bool) -> str:
+    if is_en:
+        if stock <= 0:
+            return "Currently out of stock — follow the store for verified restock updates."
+        return "Verify variant attributes and regional shipping cost before confirming."
     if stock <= 0:
         return "Sản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng."
     if "tối giản" in brand_tone.lower():
@@ -43,24 +47,42 @@ def adapt_for_platforms(
     locale: str = "vi-VN",
 ) -> list[dict[str, Any]]:
     selected = platforms or ["TikTok", "Facebook", "Instagram", "Shopee"]
-    cta = _cta_for_stock(stock, brand_dna.get("tone_of_voice", ""))
-    price_line = (
-        f"Giá hàng {format_vnd(item_vnd)}, phí giao đến {destination} {format_vnd(shipping_vnd)} "
-        f"(tổng {format_vnd(delivered_vnd)})."
-    )
-    stock_badge = f"Còn {stock} sản phẩm" if stock > 0 else "Tạm hết hàng (chờ nhập bổ sung)"
-    brand_name = brand_dna.get("name", "Nefer Commerce")
     is_en = locale.lower().startswith("en")
+    cta = _cta_for_stock(stock, brand_dna.get("tone_of_voice", ""), is_en)
+    brand_name = brand_dna.get("name", "Nefer Commerce")
+
+    if is_en:
+        price_line = (
+            f"Item price {item_vnd:,} VND, shipping to {destination} {shipping_vnd:,} VND "
+            f"(total {delivered_vnd:,} VND)."
+        )
+        stock_badge = f"{stock} units in stock" if stock > 0 else "Out of stock (restock pending)"
+    else:
+        price_line = (
+            f"Giá hàng {format_vnd(item_vnd)}, phí giao đến {destination} {format_vnd(shipping_vnd)} "
+            f"(tổng {format_vnd(delivered_vnd)})."
+        )
+        stock_badge = f"Còn {stock} sản phẩm" if stock > 0 else "Tạm hết hàng (chờ nhập bổ sung)"
 
     results: list[dict[str, Any]] = []
     for pf in selected:
         if pf == "TikTok":
             copy = (
-                f"[HOOK 3s] Tìm {product_title.lower()} đúng gu {audience.lower()}? Xem ngay {attributes_text}!\n"
-                f"• Điểm chính: {attributes_text} | Gian {seller} ({offer_id})\n"
-                f"• Minh bạch giá: {price_line}\n"
-                f"• Trạng thái: {stock_badge}\n"
-                f"[CTA] {cta}"
+                (
+                    f"[HOOK 3s] Need {product_title} tailored for {audience}? Check verified specs: {attributes_text}!\n"
+                    f"• Store & Offer: {seller} ({offer_id})\n"
+                    f"• Transparent Total: {price_line}\n"
+                    f"• Stock: {stock_badge}\n"
+                    f"[CTA] {cta}"
+                )
+                if is_en
+                else (
+                    f"[HOOK 3s] Tìm {product_title.lower()} đúng gu {audience.lower()}? Xem ngay {attributes_text}!\n"
+                    f"• Điểm chính: {attributes_text} | Gian {seller} ({offer_id})\n"
+                    f"• Minh bạch giá: {price_line}\n"
+                    f"• Trạng thái: {stock_badge}\n"
+                    f"[CTA] {cta}"
+                )
             )
             results.append({
                 "platform": "TikTok",
@@ -70,12 +92,21 @@ def adapt_for_platforms(
             })
         elif pf == "Facebook":
             copy = (
-                f"[{brand_name}] {product_title} — lựa chọn rõ thông tin cho {audience.lower()}\n\n"
-                f"Thông số xác thực của chào bán {offer_id} (gian {seller}):\n"
-                f"- Chi tiết biến thể: {attributes_text}\n"
-                f"- Chi phí giao đến {destination}: {price_line}\n"
-                f"- Tình trạng kho: {stock_badge}\n\n"
-                f"{cta}"
+                (
+                    f"[{brand_name}] {product_title} — verified specs for {audience}\n\n"
+                    f"Offer {offer_id} (Seller {seller}):\n"
+                    f"- Attributes: {attributes_text}\n"
+                    f"- Delivery to {destination}: {price_line}\n"
+                    f"- Inventory: {stock_badge}\n\n{cta}"
+                )
+                if is_en
+                else (
+                    f"[{brand_name}] {product_title} — lựa chọn rõ thông tin cho {audience.lower()}\n\n"
+                    f"Thông số xác thực của chào bán {offer_id} (gian {seller}):\n"
+                    f"- Chi tiết biến thể: {attributes_text}\n"
+                    f"- Chi phí giao đến {destination}: {price_line}\n"
+                    f"- Tình trạng kho: {stock_badge}\n\n{cta}"
+                )
             )
             results.append({
                 "platform": "Facebook",
@@ -85,10 +116,13 @@ def adapt_for_platforms(
             })
         elif pf == "Instagram":
             copy = (
-                f"{product_title} | {attributes_text}\n"
-                f"Gọn gàng cho {audience.lower()} — phong cách {brand_name}.\n"
-                f"{price_line} ({stock_badge}).\n"
-                f"{cta}"
+                f"{product_title} | {attributes_text}\n{brand_name} — {price_line} ({stock_badge}).\n{cta}"
+                if is_en
+                else (
+                    f"{product_title} | {attributes_text}\n"
+                    f"Gọn gàng cho {audience.lower()} — phong cách {brand_name}.\n"
+                    f"{price_line} ({stock_badge}).\n{cta}"
+                )
             )
             results.append({
                 "platform": "Instagram",
@@ -98,11 +132,21 @@ def adapt_for_platforms(
             })
         elif pf == "YouTube":
             copy = (
-                f"Giới thiệu chi tiết {product_title} ({offer_id} - {seller})\n"
-                f"00:00 Tổng quan sản phẩm & đối tượng phù hợp ({audience})\n"
-                f"00:05 Kiểm tra thuộc tính thực tế: {attributes_text}\n"
-                f"00:10 Bảng giá & phí giao đến {destination}: {price_line}\n"
-                f"Trạng thái hiện tại: {stock_badge}. {cta}"
+                (
+                    f"Product Walkthrough: {product_title} ({offer_id} - {seller})\n"
+                    f"00:00 Overview for {audience}\n"
+                    f"00:05 Verified attributes: {attributes_text}\n"
+                    f"00:10 Regional pricing ({destination}): {price_line}\n"
+                    f"Stock status: {stock_badge}. {cta}"
+                )
+                if is_en
+                else (
+                    f"Giới thiệu chi tiết {product_title} ({offer_id} - {seller})\n"
+                    f"00:00 Tổng quan sản phẩm & đối tượng phù hợp ({audience})\n"
+                    f"00:05 Kiểm tra thuộc tính thực tế: {attributes_text}\n"
+                    f"00:10 Bảng giá & phí giao đến {destination}: {price_line}\n"
+                    f"Trạng thái hiện tại: {stock_badge}. {cta}"
+                )
             )
             results.append({
                 "platform": "YouTube",
@@ -112,12 +156,21 @@ def adapt_for_platforms(
             })
         elif pf in ("Shopee", "Lazada"):
             copy = (
-                f"[{pf.upper()} LISTING - {seller} / {offer_id}]\n"
-                f"Tên sản phẩm: {product_title} ({attributes_text})\n"
-                f"Quy cách & thuộc tính: {attributes_text}\n"
-                f"Giá niêm yết: {format_vnd(item_vnd)} | Phí giao tham chiếu {destination}: {format_vnd(shipping_vnd)} "
-                f"(Tổng {format_vnd(delivered_vnd)})\n"
-                f"Tồn kho hiện có: {stock} | {cta}"
+                (
+                    f"[{pf.upper()} LISTING - {seller} / {offer_id}]\n"
+                    f"Product: {product_title} ({attributes_text})\n"
+                    f"Pricing ({destination}): {price_line}\n"
+                    f"Inventory: {stock} | {cta}"
+                )
+                if is_en
+                else (
+                    f"[{pf.upper()} LISTING - {seller} / {offer_id}]\n"
+                    f"Tên sản phẩm: {product_title} ({attributes_text})\n"
+                    f"Quy cách & thuộc tính: {attributes_text}\n"
+                    f"Giá niêm yết: {format_vnd(item_vnd)} | Phí giao tham chiếu {destination}: {format_vnd(shipping_vnd)} "
+                    f"(Tổng {format_vnd(delivered_vnd)})\n"
+                    f"Tồn kho hiện có: {stock} | {cta}"
+                )
             )
             results.append({
                 "platform": pf,
@@ -127,10 +180,19 @@ def adapt_for_platforms(
             })
         elif pf == "Website":
             copy = (
-                f"<h1>{product_title}</h1>\n"
-                f"<p><strong>Biến thể ({offer_id} - {seller}):</strong> {attributes_text}</p>\n"
-                f"<p><strong>Chi phí giao nhận ({destination}):</strong> {price_line}</p>\n"
-                f"<p><strong>Kho hàng:</strong> {stock_badge}. {cta}</p>"
+                (
+                    f"<h1>{product_title}</h1>\n"
+                    f"<p><strong>Variant ({offer_id} - {seller}):</strong> {attributes_text}</p>\n"
+                    f"<p><strong>Delivery ({destination}):</strong> {price_line}</p>\n"
+                    f"<p><strong>Stock:</strong> {stock_badge}. {cta}</p>"
+                )
+                if is_en
+                else (
+                    f"<h1>{product_title}</h1>\n"
+                    f"<p><strong>Biến thể ({offer_id} - {seller}):</strong> {attributes_text}</p>\n"
+                    f"<p><strong>Chi phí giao nhận ({destination}):</strong> {price_line}</p>\n"
+                    f"<p><strong>Kho hàng:</strong> {stock_badge}. {cta}</p>"
+                )
             )
             results.append({
                 "platform": "Website",
@@ -140,13 +202,22 @@ def adapt_for_platforms(
             })
         elif pf == "Email Marketing":
             copy = (
-                f"Tiêu đề: Thông tin sản phẩm {product_title} ({offer_id}) dành cho bạn\n"
-                f"Chào bạn,\n"
-                f"Dưới đây là hồ sơ sản phẩm đã xác thực từ {brand_name}:\n"
-                f"- Sản phẩm: {product_title} ({attributes_text})\n"
-                f"- Gian bán: {seller} | {price_line}\n"
-                f"- Tồn kho: {stock_badge}\n"
-                f"{cta}"
+                (
+                    f"Subject: Verified details for {product_title} ({offer_id})\n"
+                    f"Hello,\nHere is the verified product brief from {brand_name}:\n"
+                    f"- Product: {product_title} ({attributes_text})\n"
+                    f"- Seller: {seller} | {price_line}\n"
+                    f"- Stock: {stock_badge}\n{cta}"
+                )
+                if is_en
+                else (
+                    f"Tiêu đề: Thông tin sản phẩm {product_title} ({offer_id}) dành cho bạn\n"
+                    f"Chào bạn,\n"
+                    f"Dưới đây là hồ sơ sản phẩm đã xác thực từ {brand_name}:\n"
+                    f"- Sản phẩm: {product_title} ({attributes_text})\n"
+                    f"- Gian bán: {seller} | {price_line}\n"
+                    f"- Tồn kho: {stock_badge}\n{cta}"
+                )
             )
             results.append({
                 "platform": "Email Marketing",
@@ -155,12 +226,12 @@ def adapt_for_platforms(
                 "copy": copy,
             })
 
-    if is_en:
-        for item in results:
-            item["localization_note"] = "Adapted for en-US formatting while preserving verified VND pricing from source."
-    else:
-        for item in results:
-            item["localization_note"] = f"Bản địa hóa chuẩn tiếng Việt ({locale}), giữ nguyên đơn vị tiền tệ gốc."
+    for item in results:
+        item["localization_note"] = (
+            "Localized into en-US preserving source VND figures."
+            if is_en
+            else f"Bản địa hóa chuẩn tiếng Việt ({locale}), giữ nguyên đơn vị tiền tệ gốc."
+        )
     return results
 
 

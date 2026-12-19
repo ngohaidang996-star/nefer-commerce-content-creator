@@ -46,16 +46,19 @@
         <div class="topbar-actions">
           <span class="badge badge-info" id="activeCaseBadge">Case: Chưa chạy</span>
           <span class="badge badge-neutral" id="activeStatusBadge">Sẵn sàng</span>
-          <button class="btn btn-primary" id="quickRunBtn">Chạy ngay theo cấu hình hiện tại</button>
+          <button class="btn btn-secondary" id="runBenchmarkTopBtn">Chạy kiểm thử CC1–CC6</button>
+          <button class="btn btn-primary" id="quickRunBtn">Chạy ngay</button>
         </div>
       </header>
+
+      <div id="missingDataBanner" class="banner-warn hidden"></div>
 
       <section class="view active" id="view-dashboard">
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">Số tác vụ đã chạy (phiên)</div>
             <div class="kpi-value" id="kpiRuns">0</div>
-            <div class="kpi-sub">Chạy thật qua Orchestrator</div>
+            <div class="kpi-sub">Thực thi qua Orchestrator</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Điểm Quality Intelligence</div>
@@ -97,6 +100,10 @@
               <h2>Hồ sơ sản phẩm &amp; Chào bán (Offer)</h2>
               <select id="catalogSelect" class="input-sm"></select>
             </div>
+            <div class="url-import-bar">
+              <input id="inpProductUrl" placeholder="https://example.com/product (nhập URL công khai nếu được phép)" />
+              <button class="btn btn-outline" id="fetchUrlBtn">Lấy từ URL</button>
+            </div>
             <div class="form-grid">
               <label>Case ID <input id="inpCaseId" value="CC1" /></label>
               <label>Offer ID <input id="inpOfferId" value="O1" /></label>
@@ -121,7 +128,7 @@
               <label>Xuất xứ xác minh (để trống nếu chưa có) <input id="inpOrigin" placeholder="null" /></label>
               <label>Xếp hạng xác minh (để trống nếu chưa có) <input id="inpRanking" placeholder="null" /></label>
               <label class="full">Thuộc tính biến thể (JSON)
-                <textarea id="inpAttributes" rows="3">{"size": "M", "color": "Xanh", "material": "Cotton"}</textarea>
+                <textarea id="inpAttributes" rows="5">{"size": "M", "color": "Xanh", "material": "Cotton"}</textarea>
               </label>
               <label class="checkbox-row">
                 <input id="inpDiscountAuth" type="checkbox" />
@@ -139,11 +146,14 @@
 
           <div class="panel">
             <div class="panel-header">
-              <h2>Dữ liệu đã xác minh &amp; Mô phỏng thay đổi thực tế (DEMO 6)</h2>
+              <h2>Dữ liệu đã xác minh &amp; So sánh chào bán cùng SKU</h2>
             </div>
             <div id="productValidationBox" class="summary-box">Nhấn "Kiểm tra &amp; Tính tổng tiền" để xác thực chào bán.</div>
             <div class="divider"></div>
-            <h3>Thử biến động giá / tồn kho (Real-time Change)</h3>
+            <h3>So sánh chào bán SKU-A (GH-01 vs GH-02 vs GH-03)</h3>
+            <div id="offerComparisonBox" class="muted">Đang tải bảng so sánh gian hàng...</div>
+            <div class="divider"></div>
+            <h3>Thử biến động giá / tồn kho (DEMO 6)</h3>
             <p class="muted">Cập nhật nhanh tồn kho = 0 hoặc đổi giá hàng rồi chạy lại để xác nhận Agent không dùng dữ liệu cũ.</p>
             <div class="btn-row">
               <button class="btn btn-warn" id="simulateOutOfStockBtn">Đặt tồn kho = 0 (DEMO 6 / CC4)</button>
@@ -182,6 +192,14 @@
                   <option value="60">60 giây (5 cảnh)</option>
                 </select>
               </label>
+              <label>Tỷ lệ khung hình ảnh (Visual Ratio)
+                <select id="inpAspectRatio">
+                  <option value="1:1 (Ảnh vuông gian hàng)">1:1 (Ảnh vuông gian hàng)</option>
+                  <option value="4:5 (Facebook / Instagram Feed)">4:5 (Social Feed)</option>
+                  <option value="9:16 (TikTok / Reels Story)">9:16 (Vertical Story)</option>
+                  <option value="16:9 (Banner / YouTube)">16:9 (Landscape Banner)</option>
+                </select>
+              </label>
             </div>
 
             <h3>Nền tảng mục tiêu (Multi-Platform Adaptation)</h3>
@@ -189,10 +207,10 @@
 
             <h3>Sub-Agents &amp; Hub mở rộng</h3>
             <div class="toggles-row">
-              <label class="checkbox-row"><input type="checkbox" id="chkVisual" checked /> <span>Bật Visual Designer</span></label>
-              <label class="checkbox-row"><input type="checkbox" id="chkVideo" checked /> <span>Bật Video Scriptwriter</span></label>
-              <label class="checkbox-row"><input type="checkbox" id="chkCampaign" checked /> <span>Lập Campaign Calendar</span></label>
-              <label class="checkbox-row"><input type="checkbox" id="chkHub" checked /> <span>Kết nối AI Collaboration Hub</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="chkVisual" checked /> <span>Visual Designer</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="chkVideo" checked /> <span>Video Scriptwriter</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="chkCampaign" checked /> <span>Campaign Calendar</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="chkHub" checked /> <span>AI Collaboration Hub</span></label>
             </div>
 
             <div class="btn-row">
@@ -203,9 +221,20 @@
 
           <div class="panel">
             <div class="panel-header">
-              <h2>Chi tiết Brand DNA Memory &amp; So sánh DEMO 2</h2>
+              <h2>Brand DNA Memory — Xem &amp; Tạo thương hiệu mới</h2>
             </div>
             <div id="brandDnaPreview" class="summary-box"></div>
+            <details class="brand-editor">
+              <summary>+ Tạo / Cập nhật Brand DNA tùy chỉnh</summary>
+              <div class="form-grid" style="margin-top:10px;">
+                <label>Brand ID <input id="newBrandId" placeholder="vd: nefer-sport" /></label>
+                <label>Tên thương hiệu <input id="newBrandName" placeholder="vd: Nefer Active Gear" /></label>
+                <label class="full">Tone of voice <input id="newBrandTone" placeholder="vd: mạnh mẽ, súc tích, tập trung thông số kỹ thuật" /></label>
+                <label>Từ ưu tiên (cách nhau dấu phẩy) <input id="newBrandPref" placeholder="bền bỉ, thoáng khí" /></label>
+                <label>Từ cấm (cách nhau dấu phẩy) <input id="newBrandForb" placeholder="số 1, thần thánh" /></label>
+              </div>
+              <button class="btn btn-secondary" id="saveBrandBtn" style="margin-top:10px;">Lưu Brand DNA</button>
+            </details>
             <div class="divider"></div>
             <div id="brandCompareResult" class="muted">Nhấn "So sánh 2 Thương hiệu (DEMO 2)" để xem cùng một sản phẩm dưới 2 Brand DNA khác nhau.</div>
           </div>
@@ -215,16 +244,17 @@
       <section class="view" id="view-content">
         <div class="panel">
           <div class="panel-header">
-            <h2>Listing &amp; A/B Creative Studio</h2>
+            <h2>Listing &amp; A/B Creative Studio (Có chỉnh sửa &amp; kiểm tra lại)</h2>
             <span class="badge badge-info" id="contentBrandBadge">Brand: —</span>
           </div>
           <div id="contentOutputBox" class="muted">Chưa có kết quả. Vui lòng chạy một tác vụ.</div>
         </div>
         <div class="panel">
           <div class="panel-header">
-            <h2>Multi-Platform Adaptation</h2>
+            <h2>Multi-Platform Adaptation &amp; Campaign Calendar</h2>
           </div>
           <div id="platformVersionsGrid" class="platform-grid"></div>
+          <div id="campaignPlanBox" style="margin-top:14px;"></div>
         </div>
       </section>
 
@@ -235,7 +265,7 @@
               <h2>Visual Designer — Creative Brief &amp; Preview</h2>
               <span class="badge badge-warn" id="visualAssetModeBadge">Chưa chạy</span>
             </div>
-            <div id="visualCreativeBox" class="muted">Bật Visual Designer hoặc chạy DEMO 1 / CC6 để xem visual brief, image prompt và layout preview.</div>
+            <div id="visualCreativeBox" class="muted">Bật Visual Designer hoặc chạy DEMO 1 / CC6 để xem visual brief, bảng màu, image prompt và layout preview.</div>
           </div>
           <div class="panel">
             <div class="panel-header">
@@ -245,19 +275,26 @@
             <div id="videoStoryboardBox" class="muted">Bật Video Scriptwriter hoặc chạy DEMO 1 / CC6 để xem kịch bản phân cảnh.</div>
           </div>
         </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Creative &amp; Competitive Intelligence (Lọc xu hướng theo Brand DNA)</h2>
+          </div>
+          <div id="marketContextBox" class="muted">Chưa có dữ liệu phân tích thị trường.</div>
+        </div>
       </section>
 
       <section class="view" id="view-org">
         <div class="panel">
           <div class="panel-header">
-            <h2>AI Organization — 5 Sub-Agents &amp; Skill Routing</h2>
+            <h2>AI Organization — Luồng điều phối 5 Sub-Agents</h2>
           </div>
-          <div id="orgSubAgentsGrid" class="org-grid"></div>
+          <div id="orgPipelineFlow" class="pipeline-flow"></div>
+          <div id="orgSubAgentsGrid" class="org-grid" style="margin-top:12px;"></div>
         </div>
         <div class="split-2">
           <div class="panel">
             <div class="panel-header">
-              <h2>AI Collaboration Hub &amp; Model Routing (DEMO 5)</h2>
+              <h2>AI Collaboration Hub &amp; Phản biện đa AI (DEMO 5)</h2>
             </div>
             <div id="hubCollaborationBox" class="muted">Chưa có trace cộng tác.</div>
           </div>
@@ -280,10 +317,17 @@
           </div>
           <div class="panel">
             <div class="panel-header">
-              <h2>Content Quality Intelligence (7 trục) &amp; Baseline Comparison</h2>
+              <h2>Content Quality Intelligence (7 trục) &amp; Baseline</h2>
             </div>
             <div id="qualityScoreBox" class="muted">Chưa có đánh giá chất lượng.</div>
           </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Evaluation Benchmark Trực Tiếp (CC1–CC6 vs Single-Prompt Baseline)</h2>
+            <button class="btn btn-primary" id="runBenchmarkBtn">Chạy lại Benchmark</button>
+          </div>
+          <div id="benchmarkResultBox" class="muted">Nhấn "Chạy lại Benchmark" (hoặc nút "Chạy kiểm thử CC1–CC6" trên thanh công cụ) để kiểm chứng trực tiếp.</div>
         </div>
       </section>
 
@@ -303,6 +347,7 @@
       </section>
     </main>
   </div>
+  <div id="toast" class="toast hidden"></div>
   <script src="/static/app.js"></script>
 </body>
 </html>

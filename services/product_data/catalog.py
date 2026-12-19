@@ -3,12 +3,21 @@
 from __future__ import annotations
 
 import csv
+import html as html_lib
 import io
+import ipaddress
 import json
+import re
+import socket
+import urllib.error
+import urllib.parse
+import urllib.request
 from copy import deepcopy
 from typing import Any
 
 from docx import Document
+
+from shared.schemas.contracts import utc_now_iso
 
 INDUSTRY_ATTRIBUTE_SPECS: dict[str, dict[str, Any]] = {
     "Thời trang": {
@@ -383,3 +392,104 @@ def parse_uploaded_product_file(filename: str, content_bytes: bytes) -> dict[str
         }
 
     raise ValueError("Chỉ hỗ trợ file JSON, CSV hoặc DOCX.")
+
+
+def compare_offers_by_sku(sku: str) -> list[dict[str, Any]]:
+    """Compare all simulated offers sharing a SKU by delivered price and stock availability."""
+    matches: list[dict[str, Any]] = []
+    for rec in SIMULATED_CATALOG.values():
+        for offer in rec.get("offers", []):
+            if offer.get("sku") == sku:
+                pricing = compute_delivered_price(offer)
+                stock = int(offer.get("stock", 0))
+                matches.append({
+                    "offer_id": offer.get("id"),
+                    "seller": offer.get("seller"),
+                    "sku": sku,
+                    "product_title": rec.get("product_title"),
+                    "item_vnd": pricing.get("item_vnd"),
+                    "shipping_vnd": pricing.get("shipping_vnd"),
+                    "delivered_vnd": pricing.get("computed_delivered_vnd"),
+                    "destination": pricing.get("destination"),
+                    "stock": stock,
+                    "eligible": stock > 0,
+                    "reason": "Hợp lệ — tổng giá thấp nhất còn hàng" if stock > 0 else "Loại — tồn kho bằng 0",
+                })
+    matches.sort(key=lambda x: (0 if x["eligible"] else 1, x["delivered_vnd"] or 0))
+    if matches and matches[0]["eligible"]:
+        for idx, m in enumerate(matches):
+            if idx > 0 and m["eligible"]:
+                m["reason"] = f"Dự phòng (cao hơn {m['delivered_vnd'] - matches[0]['delivered_vnd']:,}đ)".replace(",", ".")
+    return matches
+
+
+def _is_safe_public_url(url: str) -> tuple[bool, str]:
+    parsed = urllib.parse.urlparse(url.strip())
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        return False, "Chỉ hỗ trợ URL HTTP/HTTPS hợp lệ."
+    host = parsed.hostname.lower()
+    if host in ("localhost", "127.0.0.1", "::1") or host.endswith(".local"):
+        return False, "Từ chối truy cập địa chỉ nội bộ (SSRF protection)."
+    try:
+        ip_str = socket.gethostbyname(host)
+        ip_obj = ipaddress.ip_address(ip_str)
+        if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved:
+            return False, "Từ chối địa chỉ IP nội bộ hoặc private network."
+    except OSError:
+        return False, f"Không phân giải được tên miền: {host}"
+    return True, ""
+
+
+def parse_product_from_url(url: str, timeout_seconds: float = 6.0) -> dict[str, Any]:
+    """Fetch public product page metadata safely and map to unverified/external draft fields."""
+    safe, err = _is_safe_public_url(url)
+    if not safe:
+        raise ValueError(err)
+
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "NeferContentStudio/1.0 (+https://github.com/ngohaidang996-star/nefer-commerce-content-creator)"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+            ctype = resp.headers.get("Content-Type", "")
+            if "text/html" not in ctype and "application/xhtml" not in ctype and "json" not in ctype:
+                raise ValueError(f"URL không trả về HTML/JSON ({ctype}).")
+            raw = resp.read(256_000).decode("utf-8", errors="ignore")
+    except urllib.error.URLError as exc:
+        raise ValueError(f"Không truy cập được URL: {exc.reason}") from exc
+
+    title_m = re.search(r"<meta[^>]+property=['\"]og:title['\"][^>]+content=['\"]([^'\"]+)['\"]", raw, re.I)
+    if not title_m:
+        title_m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
+    desc_m = re.search(r"<meta[^>]+name=['\"]description['\"][^>]+content=['\"]([^'\"]+)['\"]", raw, re.I)
+
+    title = html_lib.unescape(title_m.group(1)).strip() if title_m else "Sản phẩm từ URL"
+    desc = html_lib.unescape(desc_m.group(1)).strip() if desc_m else ""
+
+    return {
+        "offer_id": "O-URL-1",
+        "product_title": title[:160],
+        "audience": "Khách hàng từ trang sản phẩm URL",
+        "verified_ranking": None,
+        "verified_origin": None,
+        "discount_authorized": False,
+        "stock_available": 0,
+        "brief": desc[:300] or f"Trích xuất từ {url}",
+        "data_source_type": "external_research",
+        "verified_sources": [{"source": "Product URL Metadata", "source_url": url, "timestamp": utc_now_iso()}],
+        "offers": [
+            {
+                "id": "O-URL-1",
+                "seller": urllib.parse.urlparse(url).hostname or "EXTERNAL",
+                "category": "Lifestyle",
+                "sku": "SKU-URL",
+                "attributes": {"source_excerpt": desc[:120] or title[:80]},
+                "item_vnd": 0,
+                "shipping_vnd": 0,
+                "delivered_vnd": 0,
+                "stock": 0,
+                "destination": "Vùng A",
+            }
+        ],
+    }

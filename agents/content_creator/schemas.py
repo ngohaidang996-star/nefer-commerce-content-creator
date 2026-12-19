@@ -62,6 +62,7 @@ def normalize_input_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "campaign_objective": payload.get("campaign_objective") or data.get("campaign_objective") or "",
         "locale": payload.get("locale") or "vi-VN",
         "video_duration_sec": int(payload.get("video_duration_sec") or 15),
+        "visual_aspect_ratio": str(payload.get("visual_aspect_ratio") or "1:1 (Ảnh vuông gian hàng)"),
         "include_visual": bool(payload.get("include_visual", False)),
         "include_video": bool(payload.get("include_video", False)),
         "include_campaign_plan": bool(payload.get("include_campaign_plan", False)),

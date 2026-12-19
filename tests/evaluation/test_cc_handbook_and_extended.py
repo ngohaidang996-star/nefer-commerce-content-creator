@@ -198,6 +198,22 @@ class TestContentCreatorEvaluation(unittest.TestCase):
         self.assertEqual(res["status"], "draft")
         self.assertIn("Việt Nam", res["output"]["listing_description"])
 
+    def test_extended_english_localization_and_4_5_visual_ratio(self) -> None:
+        res = run_content_creator({
+            "case_id": "EXT-EN-45",
+            "request": "Create English campaign copy and 4:5 image brief.",
+            "locale": "en-US",
+            "platforms": ["TikTok", "Facebook"],
+            "include_visual": True,
+            "visual_aspect_ratio": "4:5 (Social Feed)",
+            "use_hub": False,
+            "data": self._o1(),
+        })
+        out = res["output"]
+        self.assertEqual(out["generated_asset"]["dimensions"], "800x1000")
+        tiktok_copy = out["platform_versions"][0]["copy"]
+        self.assertIn("Transparent Total:", tiktok_copy)
+
 
 if __name__ == "__main__":
     unittest.main()

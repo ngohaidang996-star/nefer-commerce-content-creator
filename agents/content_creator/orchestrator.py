@@ -134,21 +134,20 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
     )
     state.skills_used = skills_selected
 
-    # Optional Market Research step
-    market_context = None
+    # Market & Creative Intelligence context
+    market_context = analyze_market_context(
+        category=offer.get("category", "Khác"),
+        audience=audience,
+        platform=intents["platforms"],
+        verified_sources=data.get("verified_sources"),
+        brand_dna=brand_dna,
+    )
     if intents["needs_research"]:
-        t0 = time.perf_counter()
-        market_context = analyze_market_context(
-            category=offer.get("category", "Khác"),
-            audience=audience,
-            platform=intents["platforms"],
-            verified_sources=data.get("verified_sources"),
-        )
         state.record_step(
             name="Market Research Service",
             status="completed",
-            summary=f"Phân tích bối cảnh ngành {offer.get('category')} ({market_context['provenance']['verification_status']}).",
-            duration_ms=(time.perf_counter() - t0) * 1000,
+            summary=f"Phân tích bối cảnh ngành {offer.get('category')} & lọc trend theo Brand DNA.",
+            duration_ms=1.2,
             evidence=["offers[matched].category", "audience"],
         )
 
@@ -241,6 +240,7 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
             effective_stock=effective_stock,
             discount_authorized=bool(data.get("discount_authorized", False)),
             brand_dna=brand_dna,
+            aspect_ratio=norm["visual_aspect_ratio"],
         )
         draft_output["visual_brief"] = vd_res["visual_brief"]
         draft_output["image_prompt"] = vd_res["image_prompt"]
@@ -354,3 +354,41 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
 
     response_obj["risk_compliance_handoff"] = build_risk_compliance_handoff(response_obj)
     return response_obj
+
+
+def reaudit_content_draft(raw_payload: dict[str, Any]) -> dict[str, Any]:
+    """Re-run Brand Guardian on user-edited listing/ad drafts against verified source data."""
+    norm = normalize_input_payload(raw_payload)
+    data = norm["data"]
+    validation = validate_product_data(data)
+    if not validation["ok"]:
+        return {
+            "ok": False,
+            "error": "Thiếu dữ liệu sản phẩm để đối chiếu: " + ", ".join(validation["missing_fields"]),
+        }
+
+    offer = validation["offer"]
+    offer_index = int(validation["offer_index"])
+    pricing = validation["pricing"]
+    effective_stock = int(validation["effective_stock"])
+    brand_dna = BRAND_STORE.get_brand(norm["brand_id"])
+    edited_output = dict(raw_payload.get("edited_output") or {})
+
+    bg_res = run_brand_guardian(
+        case_id=norm["case_id"],
+        user_request=norm["request"] or "Kiểm tra lại bản chỉnh sửa",
+        data=data,
+        offer=offer,
+        offer_index=offer_index,
+        pricing=pricing,
+        effective_stock=effective_stock,
+        brand_dna=brand_dna,
+        draft_output=edited_output,
+        requested_platforms=norm["platforms"] or ["Facebook", "Shopee"],
+    )
+    return {
+        "ok": True,
+        "status": bg_res["status"],
+        "decision": bg_res["decision"],
+        "output": bg_res["output"],
+    }

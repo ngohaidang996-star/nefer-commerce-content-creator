@@ -60,6 +60,12 @@ def run_visual_designer(
         f"NO discount stickers, NO fake badges, NO unverified seals."
     )
 
+    ratio_key = "1:1"
+    for rk in ("4:5", "9:16", "16:9", "1:1"):
+        if rk in aspect_ratio:
+            ratio_key = rk
+            break
+
     provider_status = get_image_provider_status()
     wireframe = render_wireframe_preview_base64(
         product_title=product_title,
@@ -67,6 +73,7 @@ def run_visual_designer(
         seller=seller,
         overlay_lines=text_overlay,
         palette=palette,
+        aspect_ratio_key=ratio_key,
     )
 
     visual_brief = {

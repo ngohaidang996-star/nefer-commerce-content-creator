@@ -1,8 +1,4 @@
-"""Client adapter for the existing local AI Collaboration Hub Bridge (127.0.0.1:3456).
-
-Never duplicates the Hub or Bridge. Reads the Bridge token at runtime from
-~/.gemini/ai-collab-bridge.token and gracefully falls back if offline or unconfigured.
-"""
+"""Client adapter for the existing local AI Collaboration Hub Bridge (127.0.0.1:3456)."""
 
 from __future__ import annotations
 
@@ -97,13 +93,16 @@ class HubBridgeClient:
         expected_output: str,
         constraints: str,
     ) -> dict[str, Any]:
-        """Submit a scoped collaboration task to the existing Hub Bridge if healthy."""
+        """Submit a scoped collaboration task to the existing Hub Bridge and preserve full trace."""
         health = self.health_check()
         if not health.get("ok"):
             return {
                 "mode": "local_fallback",
                 "hub_online": False,
                 "live_providers": 0,
+                "selected_agents": [],
+                "detailed_findings": [],
+                "executive_summary": None,
                 "note": "Hub Bridge không phản hồi; Orchestrator chạy cục bộ hoàn chỉnh.",
             }
 
@@ -127,6 +126,9 @@ class HubBridgeClient:
                 "mode": "local_fallback",
                 "hub_online": True,
                 "live_providers": live_providers,
+                "selected_agents": [],
+                "detailed_findings": [],
+                "executive_summary": None,
                 "note": f"Gửi task tới Hub Bridge không thành công ({res.get('detail')}); chạy cục bộ.",
             }
 
@@ -142,8 +144,15 @@ class HubBridgeClient:
             "hub_online": True,
             "live_providers": live_providers,
             "task_id": task_id,
-            "execution_status": result_data.get("executionStatus", res.get("status", "submitted")),
-            "warnings": result_data.get("warnings", []),
+            "run_id": result_data.get("runId") or res.get("runId"),
+            "task_category": result_data.get("taskCategory") or res.get("taskCategory"),
+            "latency_ms": result_data.get("latencyMs"),
+            "team_rationale": res.get("teamRationale"),
+            "selected_agents": res.get("selectedAgents", []),
+            "execution_status": result_data.get("executionStatus", res.get("status", "completed")),
+            "executive_summary": result_data.get("executiveSummary"),
+            "detailed_findings": result_data.get("detailedFindings", []),
+            "warnings": result_data.get("warnings", res.get("warnings", [])),
             "note": (
                 "Hub chạy với Live Provider."
                 if live_providers > 0

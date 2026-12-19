@@ -26,6 +26,8 @@ body {
   line-height: 1.5;
 }
 
+.hidden { display: none !important; }
+
 .studio-shell {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -124,13 +126,26 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
 }
 
 .topbar h1 { margin: 0; font-size: 21px; }
 .topbar p { margin: 2px 0 0; font-size: 13.5px; }
-.topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.banner-warn {
+  background: var(--warn-bg);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
 
 .view { display: none; }
 .view.active { display: block; }
@@ -187,6 +202,13 @@ body {
 .demo-card h4, .platform-card h4, .org-card h4 { margin: 0 0 6px; font-size: 14px; }
 .muted { color: var(--muted); font-size: 13px; }
 
+.url-import-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.url-import-bar input { flex: 1; }
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -240,13 +262,14 @@ input, select, textarea {
 .btn {
   border: 0;
   border-radius: 8px;
-  padding: 9px 14px;
+  padding: 8px 14px;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.15s ease;
 }
-.btn:hover { opacity: 0.92; }
+.btn-xs { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+.btn:hover { opacity: 0.9; }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-secondary { background: #e2e8f0; color: var(--text); }
 .btn-warn { background: var(--warn-bg); color: #92400e; border: 1px solid #fcd34d; }
@@ -256,9 +279,10 @@ input, select, textarea {
   display: inline-flex;
   align-items: center;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.35;
 }
 .badge-info { background: #eff6ff; color: #1d4ed8; }
 .badge-ok { background: var(--success-bg); color: var(--success); }
@@ -273,6 +297,15 @@ input, select, textarea {
   padding: 12px 14px;
   font-size: 13.5px;
 }
+
+.brand-editor {
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.brand-editor summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--primary); }
 
 .divider { height: 1px; background: var(--border); margin: 16px 0; }
 
@@ -289,11 +322,32 @@ input, select, textarea {
 
 .wireframe-img {
   width: 100%;
-  max-width: 360px;
+  max-width: 380px;
   border-radius: 10px;
   border: 1px solid var(--border);
   margin-top: 10px;
 }
+
+.swatches-row { display: flex; gap: 8px; margin: 8px 0; align-items: center; }
+.swatch-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+.swatch-dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.15); }
+
+.pipeline-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pipe-node {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.pipe-node.active { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+.pipe-arrow { color: var(--muted); font-weight: 700; }
 
 .scene-row, .claim-row {
   border-left: 3px solid var(--primary);
@@ -314,8 +368,22 @@ input, select, textarea {
 }
 .score-fill { height: 100%; background: var(--primary); }
 
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: auto; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); word-break: break-word; }
+td.nowrap, th.nowrap { white-space: nowrap; }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  box-shadow: 0 10px 25px rgba(15,23,42,0.2);
+  z-index: 999;
+}
 
 @media (max-width: 980px) {
   .studio-shell { grid-template-columns: 1fr; }
