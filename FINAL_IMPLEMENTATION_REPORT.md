@@ -1,27 +1,18 @@
-# FINAL IMPLEMENTATION REPORT – NEFER AI CONTENT STUDIO
+# FINAL IMPLEMENTATION REPORT – NEFER AI CONTENT STUDIO & CORE AI BRAIN
 
 **Ngày hoàn thành:** 2026-12-20  
 **Nhánh phát triển:** `feature/content-creator-studio` (PR #1 chờ Main Owner duyệt vào `main`)
 
 ---
 
-## 1. Tổng kết những gì đã triển khai thực tế
+## Tổng kết nâng cấp toàn diện
 
-### A. Complete SaaS UI/UX Redesign (`apps/web/`)
-- **Design System thống nhất ([design-system.css](file:///Users/dangngo/Documents/g8%20agent/apps/web/design-system.css)):** Hỗ trợ **Light Mode & Dark Mode**, hệ token màu sắc/typography (`tabular-nums`), spacing 4px, focus ring chuẩn WCAG (`:focus-visible`), skip link, responsive breakpoints (`1024px`, `820px`) với Mobile Navigation Drawer.
-- **Thư viện Component dùng chung ([components.js](file:///Users/dangngo/Documents/g8%20agent/apps/web/components.js)):** SVG Icon system, Badges, Modal/Drawer chi tiết, Empty States, Loading Skeletons, Toast notifications.
-- **8 Workspace đầy đủ chức năng thực tế ([index.html](file:///Users/dangngo/Documents/g8%20agent/apps/web/index.html), [app.js](file:///Users/dangngo/Documents/g8%20agent/apps/web/app.js)):**
-  1. **Overview Dashboard:** KPI thực từ SQLite, trả lời 3 câu hỏi điều hành, cảnh báo đề xuất chờ duyệt, khởi chạy nhanh `DEMO 1`–`6`.
-  2. **AI Content Studio:** Workflow 10 bước hợp nhất Product & Offer (form, upload JSON/CSV/DOCX, URL import an toàn SSRF, so sánh chào bán `GH-01/02/03`), Campaign & Brand DNA (CRUD + so sánh `DEMO 2`), Chỉnh sửa trực tiếp & Rà soát lại với Brand Guardian, Creative Visual & Video Storyboard, Quality 7 trục, Benchmark `CC1`–`CC6` & Export DOCX/PDF/CSV/JSON.
-  3. **Agent Organization:** 6 NEFER Agents + 10 Hub Bridge Agents kèm Modal chi tiết vai trò, model, skills, tools, prompt version, hiệu suất và Learning Profile.
-  4. **AI Intelligence Center:** Pipeline 9 bước trực quan + 8 tab (Market Overview, Latest Discoveries, AI Model Radar, Skills Radar, Competitor Radar, Agent Learning Progress, Improvement Recommendations với Approve/Reject/Research More, Research History).
-  5. **Skills Library:** Kiểm kê 43+ local skills (chỉ đọc, không tự ghi đè), tìm kiếm/lọc theo lĩnh vực, đề xuất staging có security gate (`risk >= 55` bị chặn) và rollback.
-  6. **Knowledge Center:** Quản lý 10 nhóm tri thức với tìm kiếm, xác minh, lịch sử phiên bản và rollback.
-  7. **Workflow & Automation:** Research Scheduler (background thread thực tế Start/Pause/Run Now/Config) + Observability Metrics & Execution Traces kèm Human Feedback (1–5 sao).
-  8. **Settings & Integrations:** Hiển thị trạng thái 8 AI Providers (che hoàn toàn API keys/secrets), Hub Bridge, GitHub `main` protection, Theme switcher & Data reset.
-
-### B. Continuous AI Learning, Persistence & Observability (`services/`)
-- **SQLite Persistence ([nefer_db.py](file:///Users/dangngo/Documents/g8%20agent/services/storage/nefer_db.py)):** Schema có versioning (`v1`, WAL mode) lưu `knowledge_items`, `knowledge_versions`, `recommendations`, `execution_traces`, `research_runs`, `scheduler_config`, `custom_brands`, `skill_proposals`.
-- **9-Stage Learning Engine ([learning_engine.py](file:///Users/dangngo/Documents/g8%20agent/services/intelligence/learning_engine.py)):** Thực thi `DISCOVER → COLLECT → VERIFY → ANALYZE → CLASSIFY → STORE → EVALUATE → APPLY → MEASURE`; đọc dữ liệu xác minh từ `global-ai-intelligence` (`tech-monitor-weekly-latest.json`, `skill-discovery-latest.json`, `system-health-latest.json`), chống trùng bằng SHA-256, phát hiện xung đột/lỗi thời, gắn Agent Learning Profiles và cung cấp `retrieve_knowledge_for_agent()` cho Orchestrator.
-- **Background Research Scheduler ([scheduler.py](file:///Users/dangngo/Documents/g8%20agent/services/intelligence/scheduler.py)):** Worker thread thực tế chạy theo cấu hình `daily`/`weekly`/`monthly`.
-- **Observability Tracker ([tracker.py](file:///Users/dangngo/Documents/g8%20agent/services/observability/tracker.py)):** Ghi nhận trace mọi lần chạy Agent/Sub-Agent/Tool/Knowledge, hỗ trợ feedback và tự động tạo đề xuất cải tiến khi Quality < 85 hoặc feedback ≤ 2.
+1. **Tái cấu trúc lõi Content Creator thành kiến trúc LLM-Centered + Business Rule Enforcement:**
+   - Single Source of Truth `ProductContext` ([product_context.py](file:///Users/dangngo/Documents/g8%20agent/shared/schemas/product_context.py)) chia sẻ đồng bộ qua toàn bộ 5 Sub-Agents (`product_description`, `copywriter`, `visual_designer`, `video_scriptwriter`, `brand_guardian`).
+   - `DataReconciler` ([reconciler.py](file:///Users/dangngo/Documents/g8%20agent/services/reconciliation/reconciler.py)): hợp nhất dữ liệu sản phẩm, Knowledge Base và Git theo thứ tự thẩm quyền, phát hiện xung đột, chặn prompt injection và hủy cache qua `context_hash`.
+   - `ConstraintExtractor` ([extractor.py](file:///Users/dangngo/Documents/g8%20agent/services/constraints/extractor.py)) & `OutputValidator` ([validator.py](file:///Users/dangngo/Documents/g8%20agent/services/constraints/validator.py)): kiểm soát cứng số từ, cấm nhắc giá/tiền tệ, cấm suy diễn freeship khi `null`, khóa tồn kho theo biến thể, kiểm tra 6 điều kiện khuyến mãi, kèm vòng lặp **LLM Self-Correction Retry** trong [brain.py](file:///Users/dangngo/Documents/g8%20agent/services/llm/brain.py).
+   - `ModelRouter` ([provider.py](file:///Users/dangngo/Documents/g8%20agent/services/llm/provider.py)): hỗ trợ Gemini, Anthropic, OpenAI, DeepSeek, xAI, Ollama và opt-in `agy` CLI.
+2. **Nền tảng SaaS UI/UX 8 Workspace + Light/Dark Mode + Continuous AI Learning:**
+   - Xem chi tiết giao diện trong [DESIGN_SYSTEM.md](file:///Users/dangngo/Documents/g8%20agent/DESIGN_SYSTEM.md), [INFORMATION_ARCHITECTURE.md](file:///Users/dangngo/Documents/g8%20agent/INFORMATION_ARCHITECTURE.md), và kết quả kiểm thử trong [REGRESSION_TEST_RESULTS.md](file:///Users/dangngo/Documents/g8%20agent/REGRESSION_TEST_RESULTS.md) (**32/32 tests PASS**).
+3. **Điểm minh bạch còn chờ cấu hình ngoài:**
+   - Hệ thống chưa có `GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` hay Ollama đang chạy, nên khi chưa bật API key ngoài, các ca test/demo chạy qua chế độ fallback có nhãn `deterministic_fallback_no_llm` (không giả mạo là LLM thực).

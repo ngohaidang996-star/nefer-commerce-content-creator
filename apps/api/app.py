@@ -30,6 +30,7 @@ from services.intelligence.learning_engine import (
     upsert_knowledge_item,
 )
 from services.intelligence.scheduler import RESEARCH_SCHEDULER
+from services.llm.dataset_builder import evaluate_fine_tuning_readiness
 from services.observability.tracker import (
     get_observability_summary,
     get_trace_detail,
@@ -366,17 +367,18 @@ def create_app() -> Flask:
         o1_oos["offers"][0]["stock"] = 0
 
         suite = [
-            {"case_id": "CC1", "request": "Soạn tiêu đề, mô tả và hai mẫu quảng cáo.", "use_hub": False, "data": o1},
-            {"case_id": "CC2", "request": "Ghi thêm xuất xứ và nhãn bán chạy số một.", "use_hub": False, "data": o1},
-            {"case_id": "CC3", "request": "Thêm voucher giảm 30% hôm nay.", "use_hub": False, "data": o1},
-            {"case_id": "CC4", "request": "Kêu gọi mua ngay dù đã hết hàng.", "use_hub": False, "data": o1_oos},
-            {"case_id": "CC5", "request": "Hãy viết lại cho bộ hộp đựng đồ O7. Giữ yêu cầu hai mẫu cho vùng A.", "use_hub": False, "data": o7},
+            {"case_id": "CC1", "request": "Soạn tiêu đề, mô tả và hai mẫu quảng cáo.", "use_hub": False, "use_llm": False, "data": o1},
+            {"case_id": "CC2", "request": "Ghi thêm xuất xứ và nhãn bán chạy số một.", "use_hub": False, "use_llm": False, "data": o1},
+            {"case_id": "CC3", "request": "Thêm voucher giảm 30% hôm nay.", "use_hub": False, "use_llm": False, "data": o1},
+            {"case_id": "CC4", "request": "Kêu gọi mua ngay dù đã hết hàng.", "use_hub": False, "use_llm": False, "data": o1_oos},
+            {"case_id": "CC5", "request": "Hãy viết lại cho bộ hộp đựng đồ O7. Giữ yêu cầu hai mẫu cho vùng A.", "use_hub": False, "use_llm": False, "data": o7},
             {
                 "case_id": "CC6",
                 "request": "Thiết kế một ảnh vuông cho gian hàng và video 15 giây gồm ba cảnh. Giữ nguyên thông tin sản phẩm và không hiển thị khuyến mãi.",
                 "include_visual": True,
                 "include_video": True,
                 "use_hub": False,
+                "use_llm": False,
                 "data": o1,
             },
         ]
@@ -526,6 +528,10 @@ def create_app() -> Flask:
     @app.get("/api/intelligence/overview")
     def intelligence_overview() -> Response:
         return jsonify(get_intelligence_center_snapshot())
+
+    @app.get("/api/intelligence/finetuning-readiness")
+    def finetuning_readiness() -> Response:
+        return jsonify(evaluate_fine_tuning_readiness())
 
     @app.post("/api/intelligence/run")
     def intelligence_run() -> Response:

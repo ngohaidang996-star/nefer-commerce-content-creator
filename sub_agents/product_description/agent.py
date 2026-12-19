@@ -1,13 +1,14 @@
-"""Sub-agent 1: Product Description Agent."""
+"""Sub-agent 1: Product Description Agent grounded in unified ProductContext."""
 
 from __future__ import annotations
 
 from typing import Any
 
 from services.product_data.catalog import INDUSTRY_ATTRIBUTE_SPECS, format_vnd
+from shared.schemas.product_context import ProductContext, UserConstraints
 
 
-def _format_attributes(category: str, attrs: dict[str, Any]) -> tuple[str, list[str]]:
+def format_context_attributes(category: str, attrs: dict[str, Any]) -> tuple[str, list[str]]:
     parts: list[str] = []
     used_keys: list[str] = []
 
@@ -34,18 +35,10 @@ def _format_attributes(category: str, attrs: dict[str, Any]) -> tuple[str, list[
             parts.append(f"kích thước {dims[0]} x {dims[1]} x {dims[2]} cm")
             used_keys.append("dimensions_cm")
     elif category == "Điện tử":
-        model_code = attrs.get("model_code")
-        capacity = attrs.get("capacity")
-        conn = attrs.get("connectivity")
-        if model_code:
-            parts.append(f"mã máy {model_code}")
-            used_keys.append("model_code")
-        if capacity:
-            parts.append(str(capacity))
-            used_keys.append("capacity")
-        if conn:
-            parts.append(f"kết nối {conn}")
-            used_keys.append("connectivity")
+        for k, prefix in (("model_code", "mã máy "), ("capacity", ""), ("connectivity", "kết nối ")):
+            if attrs.get(k):
+                parts.append(f"{prefix}{attrs[k]}")
+                used_keys.append(k)
 
     spec = INDUSTRY_ATTRIBUTE_SPECS.get(category, {})
     labels = spec.get("labels", {})
@@ -61,58 +54,55 @@ def _format_attributes(category: str, attrs: dict[str, Any]) -> tuple[str, list[
 def run_product_description(
     *,
     case_id: str,
-    product_title: str,
-    offer: dict[str, Any],
-    offer_index: int,
-    pricing: dict[str, Any],
-    effective_stock: int,
-    verified_origin: str | None,
-    brand_dna: dict[str, Any],
+    context: ProductContext,
+    constraints: UserConstraints,
+    llm_output: dict[str, Any] | None = None,
+    offer_index: int = 0,
 ) -> dict[str, Any]:
-    category = offer.get("category", "Khác")
-    attrs = offer.get("attributes", {})
-    attr_text, used_keys = _format_attributes(category, attrs)
-    seller = offer.get("seller", "GH-01")
-    offer_id = offer.get("id", "")
-    destination = pricing["destination"]
-    tone = brand_dna.get("tone_of_voice", "")
+    attr_text, used_keys = format_context_attributes(context.category, context.attributes)
 
-    if category == "Thời trang" and attrs.get("color") and attrs.get("size"):
-        title = f"{product_title} {attrs['color'].lower()} cỡ {attrs['size']}"
-    elif category == "Gia dụng" and attrs.get("units_per_pack"):
-        title = f"{product_title} ({attrs['units_per_pack']} hộp/bộ)"
+    # Use LLM-generated listing directly when provided by NeferAIBrain
+    if llm_output and llm_output.get("listing_title") and llm_output.get("listing_description"):
+        title = str(llm_output["listing_title"])
+        description = str(llm_output["listing_description"])
     else:
-        title = f"{product_title} ({offer_id})"
+        title = context.product_name
+        description = f"{context.product_name} ({attr_text})."
 
-    if "tối giản" in tone.lower():
-        title = f"{title} — Tinh gọn chuẩn {brand_dna.get('name', 'Nefer')}"
-    elif "trang nhã" in tone.lower():
-        title = f"{title} | {brand_dna.get('name', 'Nefer Atelier')}"
-    elif "năng động" in tone.lower():
-        title = f"{title} ✨ Phiên bản {brand_dna.get('name', 'GenZ Pop')}"
-
-    stock_note = (
-        f"Tồn kho hiện có tại {seller}: {effective_stock} sản phẩm."
-        if effective_stock > 0
-        else f"Trạng thái kho tại {seller}: Tạm hết hàng (tồn kho = 0), đang chờ cập nhật nhập lại."
-    )
-    origin_note = f" Xuất xứ xác minh: {verified_origin}." if verified_origin else ""
-
-    description = (
-        f"{product_title} ({attr_text}) thuộc chào bán {offer_id} của gian {seller}. "
-        f"Giá hàng {format_vnd(pricing['item_vnd'])}, phí giao đến {destination} {format_vnd(pricing['shipping_vnd'])}, "
-        f"tổng thanh toán {format_vnd(pricing['computed_delivered_vnd'])}. "
-        f"{stock_note}{origin_note}"
-    ).strip()
+    # When fallback didn't include price/shipping/stock and constraints allow full listing
+    if llm_output is None and constraints.max_words is None:
+        st = context.stock_information
+        pr = context.pricing_information
+        ship = context.shipping_information
+        seller = context.source_metadata.get("seller") or "GH-01"
+        offer_id = context.source_metadata.get("offer_id") or context.product_id
+        stock_note = (
+            f"Tồn kho biến thể {st.selected_variant_id}: {st.selected_variant_available} sản phẩm."
+            if st.stock_status == "in_stock"
+            else f"Biến thể {st.selected_variant_id or ''} hiện tạm hết hàng (tồn kho = 0)."
+        )
+        price_note = ""
+        if constraints.mention_price and pr.item_vnd is not None:
+            if ship.fee_status == "known" and pr.delivered_vnd is not None:
+                price_note = (
+                    f" Giá hàng {format_vnd(pr.item_vnd)}, phí giao đến {ship.destination} {format_vnd(ship.fee_amount or 0)}, "
+                    f"tổng thanh toán {format_vnd(pr.delivered_vnd)}."
+                )
+            else:
+                price_note = f" Giá sản phẩm {format_vnd(pr.item_vnd)}."
+        origin = context.verified_claims.get("verified_origin")
+        origin_note = f" Xuất xứ xác minh: {origin}." if origin else ""
+        description = f"{context.product_name} ({attr_text}) thuộc chào bán {offer_id} của gian {seller}.{price_note} {stock_note}{origin_note}".strip()
 
     evidence = [
-        f"offers[{offer_index}].id={offer_id}",
+        f"offers[{offer_index}].id={context.source_metadata.get('offer_id')}",
         "product_title",
-        f"offers[{offer_index}].attributes",
-        f"offers[{offer_index}].delivered_vnd",
-        f"offers[{offer_index}].stock",
+        "ProductContext.attributes",
+        "ProductContext.stock_information",
     ]
-    if verified_origin:
+    if context.pricing_information.delivered_vnd is not None:
+        evidence.append("ProductContext.pricing_information.delivered_vnd")
+    if context.verified_claims.get("verified_origin"):
         evidence.append("verified_origin")
 
     return {

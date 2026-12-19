@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from agents.content_creator.orchestrator import orchestrate_content_creator
+from services.llm.provider import ModelProvider
 
 
 class NeferContentCreatorAgent:
@@ -12,11 +13,20 @@ class NeferContentCreatorAgent:
 
     name = "NEFER CONTENT INTELLIGENCE"
     display_name = "NEFER AI CONTENT STUDIO"
-    version = "1.0.0"
+    version = "2.0.0"
 
-    def run(self, payload: dict[str, Any]) -> dict[str, Any]:
-        return orchestrate_content_creator(payload)
+    def run(
+        self,
+        payload: dict[str, Any],
+        *,
+        model_provider: ModelProvider | None = None,
+    ) -> dict[str, Any]:
+        return orchestrate_content_creator(payload, model_provider=model_provider)
 
 
-def run_content_creator(payload: dict[str, Any]) -> dict[str, Any]:
-    return NeferContentCreatorAgent().run(payload)
+def run_content_creator(
+    payload: dict[str, Any],
+    *,
+    model_provider: ModelProvider | None = None,
+) -> dict[str, Any]:
+    return NeferContentCreatorAgent().run(payload, model_provider=model_provider)

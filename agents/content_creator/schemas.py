@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from services.content_optimization.platform_adapter import SUPPORTED_PLATFORMS
@@ -67,5 +68,7 @@ def normalize_input_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "include_video": bool(payload.get("include_video", False)),
         "include_campaign_plan": bool(payload.get("include_campaign_plan", False)),
         "use_hub": bool(payload.get("use_hub", True)),
+        "use_llm": bool(payload.get("use_llm", os.environ.get("NEFER_FAST_TEST") != "1")),
+        "require_llm": bool(payload.get("require_llm", False)),
         "session_id": str(payload.get("session_id") or f"nefer-{case_id}"),
     }

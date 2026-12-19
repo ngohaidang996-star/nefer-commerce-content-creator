@@ -29,11 +29,16 @@ def record_execution_trace(
 
     hub_exec = (trace.get("hub_collaboration") or {}).get("execution") or {}
     hub_mode = hub_exec.get("mode", "local_core")
-    model_used = (
-        "Hub Live Multi-Model"
-        if hub_mode == "live"
-        else f"NEFER Deterministic Core + Hub ({hub_mode})"
-    )
+    model_exec = trace.get("model_execution") or {}
+    if model_exec.get("is_real_llm"):
+        model_used = f"{model_exec.get('provider')} / {model_exec.get('model')}"
+    else:
+        model_used = (
+            "Hub Live Multi-Model"
+            if hub_mode == "live"
+            else f"NEFER Deterministic Fallback ({hub_mode})"
+        )
+    token_usage = int(model_exec.get("total_tokens") or 0)
 
     skills_retrieved = [s.get("skill") for s in (trace.get("skills_used") or []) if s.get("skill")]
     tools_used = ["validate_product_data", "compute_delivered_price"]
@@ -59,7 +64,7 @@ def record_execution_trace(
                 model_used, skills_retrieved_json, tools_used_json, knowledge_used_json,
                 latency_ms, token_usage, cost_usd, step_results_json, errors_json,
                 blocked_count, quality_score, success, result_json, baseline_json, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0.0, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0.0, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 task_id,
@@ -73,6 +78,7 @@ def record_execution_trace(
                 json.dumps(tools_used, ensure_ascii=False),
                 json.dumps(knowledge_used, ensure_ascii=False),
                 latency_ms,
+                token_usage,
                 json.dumps(steps, ensure_ascii=False),
                 json.dumps(warnings, ensure_ascii=False),
                 blocked_count,

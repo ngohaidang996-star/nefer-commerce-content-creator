@@ -6,7 +6,16 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-VALID_STATUSES = ("draft", "needs_data", "needs_approval", "escalate", "blocked")
+VALID_STATUSES = (
+    "draft",
+    "needs_data",
+    "needs_approval",
+    "escalate",
+    "blocked",
+    "validation_failed",
+    "model_unavailable",
+    "invalid_constraints",
+)
 
 VERIFICATION_LEVELS = (
     "verified_data",

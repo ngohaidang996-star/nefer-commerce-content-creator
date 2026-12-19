@@ -1,4 +1,4 @@
-"""Sub-agent 3: Visual Designer Agent."""
+"""Sub-agent 3: Visual Designer Agent grounded in unified ProductContext."""
 
 from __future__ import annotations
 
@@ -9,22 +9,21 @@ from services.asset_generation.visual_asset_service import (
     render_wireframe_preview_base64,
 )
 from services.product_data.catalog import format_vnd
+from shared.schemas.product_context import ProductContext, UserConstraints
 
 
 def run_visual_designer(
     *,
     case_id: str,
-    product_title: str,
-    offer: dict[str, Any],
+    context: ProductContext,
+    constraints: UserConstraints,
     attributes_summary: str,
-    pricing: dict[str, Any],
-    effective_stock: int,
-    discount_authorized: bool,
-    brand_dna: dict[str, Any],
+    llm_output: dict[str, Any] | None = None,
     aspect_ratio: str = "1:1 (Ảnh vuông gian hàng)",
 ) -> dict[str, Any]:
-    offer_id = offer.get("id", "")
-    seller = offer.get("seller", "GH-01")
+    offer_id = str(context.source_metadata.get("offer_id") or context.product_id)
+    seller = str(context.source_metadata.get("seller") or "GH-01")
+    brand_dna = context.brand_profile
     brand_name = brand_dna.get("name", "Nefer Commerce")
     brand_id = brand_dna.get("brand_id", "nefer-standard")
 
@@ -36,28 +35,40 @@ def run_visual_designer(
     }
     palette = palette_map.get(brand_id, palette_map["nefer-standard"])
 
+    promo_allowed = context.promotion_policy.effective_allowed and constraints.mention_promotion
     promo_policy = (
-        "Được phép gắn nhãn khuyến mãi đã phê duyệt."
-        if discount_authorized
-        else "KHÔNG hiển thị nhãn giảm giá, voucher hay tag khuyến mãi (discount_authorized = false)."
-    )
-    stock_badge = (
-        f"Tổng giao {pricing['destination']}: {format_vnd(pricing['computed_delivered_vnd'])}"
-        if effective_stock > 0
-        else "Trạng thái: Tạm hết hàng — không hiển thị nút Mua ngay"
+        f"Được phép gắn nhãn khuyến mãi đã duyệt ({context.promotion_policy.promotion_id})."
+        if promo_allowed
+        else "KHÔNG hiển thị nhãn giảm giá, voucher hay tag khuyến mãi."
     )
 
+    st = context.stock_information
+    pr = context.pricing_information
+    ship = context.shipping_information
+    if st.stock_status in ("out_of_stock", "variant_unresolved"):
+        stock_badge = "Trạng thái: Tạm hết hàng — không hiển thị nút Mua ngay"
+    elif constraints.mention_price and pr.delivered_vnd is not None and ship.fee_status == "known":
+        stock_badge = f"Tổng giao {ship.destination}: {format_vnd(pr.delivered_vnd)}"
+    elif constraints.mention_price and pr.item_vnd is not None:
+        stock_badge = f"Giá sản phẩm: {format_vnd(pr.item_vnd)}"
+    else:
+        stock_badge = attributes_summary
+
     text_overlay = [
-        f"{product_title} ({offer_id} - {seller})",
+        f"{context.product_name} ({offer_id} - {seller})",
         attributes_summary,
         stock_badge,
     ]
 
-    image_prompt = (
-        f"Clean e-commerce studio product visual, square 1:1 composition for {product_title} ({attributes_summary}), "
-        f"brand aesthetic '{brand_dna.get('tone_of_voice', 'clean minimalist')}', palette {', '.join(palette)}, "
-        f"soft natural studio lighting, sharp focus on product texture, clean negative space at bottom for typography, "
-        f"NO discount stickers, NO fake badges, NO unverified seals."
+    llm_concept = (llm_output or {}).get("visual_concept")
+    llm_prompt = (llm_output or {}).get("image_prompt")
+    image_prompt = str(
+        llm_prompt
+        or (
+            f"Clean e-commerce studio product visual, {aspect_ratio} composition for {context.product_name} ({attributes_summary}), "
+            f"brand aesthetic '{brand_dna.get('tone_of_voice', 'clean minimalist')}', palette {', '.join(palette)}, "
+            f"soft natural studio lighting, sharp focus on product texture, NO discount stickers, NO fake badges."
+        )
     )
 
     ratio_key = "1:1"
@@ -68,7 +79,7 @@ def run_visual_designer(
 
     provider_status = get_image_provider_status()
     wireframe = render_wireframe_preview_base64(
-        product_title=product_title,
+        product_title=context.product_name,
         offer_id=offer_id,
         seller=seller,
         overlay_lines=text_overlay,
@@ -80,23 +91,23 @@ def run_visual_designer(
         "asset_status": provider_status["mode"],
         "status_note": provider_status["note"],
         "aspect_ratio": aspect_ratio,
-        "concept": f"Bố cục ảnh vuông {brand_name} làm nổi bật đúng biến thể '{attributes_summary}' và chi phí minh bạch.",
+        "concept": str(llm_concept or f"Bố cục {aspect_ratio} phong cách {brand_name} làm nổi bật đúng biến thể '{attributes_summary}'."),
         "layout": {
-            "top_zone": f"Nhãn gian hàng {seller} / mã {offer_id} (góc trên trái, gọn 10% chiều cao)",
-            "center_focal": f"Ảnh sản phẩm {product_title} chiếm 60% khung hình, nền sạch sáng",
-            "bottom_bar": "Thanh thông số xác thực + tổng giá giao đến vùng nhận (25% dưới cùng)",
+            "top_zone": f"Nhãn gian hàng {seller} / mã {offer_id} (10% trên)",
+            "center_focal": f"Ảnh sản phẩm {context.product_name} chiếm 60% khung hình, nền sạch sáng",
+            "bottom_bar": "Thanh thông số xác thực (25% dưới cùng)",
         },
         "color_palette": palette,
         "visual_hierarchy": [
             "1. Hình ảnh sản phẩm thật đúng màu/quy cách",
             "2. Tên sản phẩm + thuộc tính cốt lõi",
-            "3. Giá hàng & tổng giao theo vùng nhận",
+            "3. Thông tin giá/tồn kho hợp lệ",
         ],
         "text_overlay": text_overlay,
         "design_direction": f"Phong cách {brand_name}. {promo_policy}",
         "asset_requirements": [
-            f"Ảnh gốc sản phẩm {product_title} đúng biến thể {offer_id}",
-            "Định dạng PNG/JPG tối thiểu 1080x1080px, nền tách sạch",
+            f"Ảnh gốc sản phẩm {context.product_name} đúng biến thể {st.selected_variant_id or offer_id}",
+            "Định dạng PNG/JPG độ phân giải cao, nền tách sạch",
             promo_policy,
         ],
     }
@@ -108,5 +119,5 @@ def run_visual_designer(
         "visual_brief": visual_brief,
         "image_prompt": image_prompt,
         "generated_asset": wireframe,
-        "evidence": ["product_title", "offers[matched].attributes", "offers[matched].delivered_vnd", "discount_authorized"],
+        "evidence": ["ProductContext.attributes", "ProductContext.promotion_policy", "ProductContext.stock_information"],
     }

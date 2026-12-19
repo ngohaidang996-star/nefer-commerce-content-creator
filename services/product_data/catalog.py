@@ -212,12 +212,22 @@ def resolve_offer(data: dict[str, Any]) -> tuple[dict[str, Any] | None, int | No
 def compute_delivered_price(offer: dict[str, Any]) -> dict[str, Any]:
     item_vnd = offer.get("item_vnd")
     shipping_vnd = offer.get("shipping_vnd")
-    if not isinstance(item_vnd, (int, float)) or not isinstance(shipping_vnd, (int, float)):
+    if not isinstance(item_vnd, (int, float)):
         return {
             "valid": False,
-            "error": "Thiếu giá hàng (item_vnd) hoặc phí giao (shipping_vnd).",
+            "error": "Thiếu giá hàng (item_vnd).",
         }
     item_int = int(item_vnd)
+    if shipping_vnd is None:
+        return {
+            "valid": True,
+            "item_vnd": item_int,
+            "shipping_vnd": None,
+            "computed_delivered_vnd": None,
+            "declared_delivered_vnd": offer.get("delivered_vnd"),
+            "consistent": True,
+            "destination": offer.get("destination") or "Vùng mặc định",
+        }
     ship_int = int(shipping_vnd)
     computed = item_int + ship_int
     declared = offer.get("delivered_vnd")
@@ -235,13 +245,14 @@ def compute_delivered_price(offer: dict[str, Any]) -> dict[str, Any]:
 
 def validate_product_data(data: dict[str, Any]) -> dict[str, Any]:
     missing: list[str] = []
-    if not data.get("product_title"):
+    if not data.get("product_title") and not data.get("product_name"):
         missing.append("product_title")
-    if not data.get("offer_id"):
+    has_variants = isinstance(data.get("variants") or data.get("product_variants"), list) and len(data.get("variants") or data.get("product_variants") or []) > 0
+    if not data.get("offer_id") and not has_variants:
         missing.append("offer_id")
 
     offer, offer_idx, offer_err = resolve_offer(data)
-    if offer_err:
+    if offer_err and not has_variants:
         missing.append("offers (matched offer_id)")
         return {
             "ok": False,
@@ -255,20 +266,33 @@ def validate_product_data(data: dict[str, Any]) -> dict[str, Any]:
             "missing_industry_attributes": [],
         }
 
-    assert offer is not None
-    pricing = compute_delivered_price(offer)
     warnings: list[str] = []
-    if not pricing["valid"]:
-        missing.extend(["item_vnd", "shipping_vnd"])
-    elif not pricing["consistent"]:
-        warnings.append(
-            f"Phát hiện sai lệch delivered_vnd trong nguồn ({pricing['declared_delivered_vnd']} != "
-            f"{pricing['computed_delivered_vnd']}). Hệ thống dùng giá tính toán tất định {pricing['computed_delivered_vnd']}."
-        )
+    if offer is not None:
+        pricing = compute_delivered_price(offer)
+        if not pricing["valid"]:
+            missing.append("item_vnd")
+        elif not pricing["consistent"]:
+            warnings.append(
+                f"Phát hiện sai lệch delivered_vnd trong nguồn ({pricing['declared_delivered_vnd']} != "
+                f"{pricing['computed_delivered_vnd']}). Hệ thống dùng giá tính toán tất định {pricing['computed_delivered_vnd']}."
+            )
+        category = offer.get("category") or data.get("category") or "Khác"
+        attrs = offer.get("attributes") or data.get("product_attributes") or {}
+    else:
+        item_v = data.get("item_vnd")
+        pricing = {
+            "valid": True,
+            "item_vnd": int(item_v) if isinstance(item_v, (int, float)) else None,
+            "shipping_vnd": data.get("shipping_fee"),
+            "computed_delivered_vnd": None,
+            "declared_delivered_vnd": None,
+            "consistent": True,
+            "destination": data.get("destination") or "Vùng mặc định",
+        }
+        category = data.get("category") or "Khác"
+        attrs = data.get("product_attributes") or {}
 
-    category = offer.get("category") or data.get("category") or "Khác"
-    attrs = offer.get("attributes") or data.get("product_attributes") or {}
-    if not isinstance(attrs, dict) or not attrs:
+    if not isinstance(attrs, dict) or (not attrs and not has_variants):
         missing.append("offers[].attributes")
 
     spec = INDUSTRY_ATTRIBUTE_SPECS.get(category)
@@ -283,19 +307,19 @@ def validate_product_data(data: dict[str, Any]) -> dict[str, Any]:
             )
 
     top_stock = data.get("stock_available")
-    offer_stock = offer.get("stock")
+    offer_stock = offer.get("stock") if offer else None
     stocks = [int(s) for s in (top_stock, offer_stock) if isinstance(s, (int, float))]
-    if not stocks:
+    if not stocks and not has_variants:
         missing.append("stock_available")
         effective_stock = 0
     else:
-        effective_stock = min(stocks)
+        effective_stock = min(stocks) if stocks else 0
 
     return {
         "ok": len(missing) == 0,
         "missing_fields": missing,
         "offer": offer,
-        "offer_index": offer_idx,
+        "offer_index": offer_idx if offer_idx is not None else 0,
         "pricing": pricing,
         "effective_stock": effective_stock,
         "out_of_stock": effective_stock <= 0,
@@ -327,10 +351,14 @@ def parse_uploaded_product_file(filename: str, content_bytes: bytes) -> dict[str
             attrs = json.loads(attrs_raw) if attrs_raw.strip().startswith("{") else {"note": attrs_raw}
         except Exception:
             attrs = {"note": attrs_raw}
-        item_vnd = int(float(row.get("item_vnd", 0) or 0))
-        shipping_vnd = int(float(row.get("shipping_vnd", 0) or 0))
-        stock = int(float(row.get("stock_available", row.get("stock", 0)) or 0))
+        raw_item = row.get("item_vnd")
+        raw_ship = row.get("shipping_vnd")
+        item_vnd = int(float(raw_item)) if raw_item not in (None, "") else None
+        shipping_vnd = int(float(raw_ship)) if raw_ship not in (None, "") else None
+        raw_stock = row.get("stock_available", row.get("stock"))
+        stock = int(float(raw_stock)) if raw_stock not in (None, "") else None
         offer_id = row.get("offer_id") or "O-CSV-1"
+        delivered = (item_vnd + shipping_vnd) if (item_vnd is not None and shipping_vnd is not None) else None
         return {
             "offer_id": offer_id,
             "product_title": row.get("product_title") or "",
@@ -350,7 +378,7 @@ def parse_uploaded_product_file(filename: str, content_bytes: bytes) -> dict[str
                     "attributes": attrs,
                     "item_vnd": item_vnd,
                     "shipping_vnd": shipping_vnd,
-                    "delivered_vnd": item_vnd + shipping_vnd,
+                    "delivered_vnd": delivered,
                     "stock": stock,
                     "destination": row.get("destination") or "Vùng A",
                 }

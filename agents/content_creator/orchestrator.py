@@ -1,4 +1,4 @@
-"""Main Orchestrator for NEFER CONTENT INTELLIGENCE."""
+"""Main Orchestrator for NEFER CONTENT INTELLIGENCE (LLM-Centered + Deterministic Guardrails)."""
 
 from __future__ import annotations
 
@@ -13,10 +13,14 @@ from integrations.antigravity_hub_bridge.router import build_routing_plan
 from integrations.global_ai_intelligence.connector import get_intelligence_summary
 from integrations.mcp.director_contract import build_risk_compliance_handoff
 from services.brand_management.brand_dna import BRAND_STORE
+from services.constraints.extractor import extract_user_constraints
 from services.content_optimization.platform_adapter import SUPPORTED_PLATFORMS
 from services.intelligence.learning_engine import retrieve_knowledge_for_agent
+from services.llm.brain import NeferAIBrain
+from services.llm.provider import ModelProvider
 from services.market_research.research_engine import analyze_market_context
 from services.product_data.catalog import validate_product_data
+from services.reconciliation.reconciler import reconcile_product_context
 from shared.schemas.contracts import (
     ContentCreatorResponse,
     default_output_payload,
@@ -53,7 +57,6 @@ def _detect_intents(norm: dict[str, Any]) -> dict[str, Any]:
     if m:
         duration = int(m.group(1))
 
-    # Extract platforms mentioned in request if none explicitly selected
     detected_platforms = list(norm["platforms"])
     if not detected_platforms:
         for pf in SUPPORTED_PLATFORMS:
@@ -76,8 +79,15 @@ def _detect_intents(norm: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
-    """Run the full NEFER CONTENT INTELLIGENCE pipeline and return standardized contract."""
+def orchestrate_content_creator(
+    raw_payload: dict[str, Any],
+    *,
+    model_provider: ModelProvider | None = None,
+) -> dict[str, Any]:
+    """Execute the LLM-centered pipeline:
+    Request -> Constraint Extraction -> Data/KB/Git Reconciliation -> Business Rules ->
+    LLM Reasoning & Generation -> Output Validation (Retry) -> 5 Sub-Agents -> Final Handoff.
+    """
     norm = normalize_input_payload(raw_payload)
     case_id = norm["case_id"]
     data = norm["data"]
@@ -95,21 +105,36 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
             trace={"missing_fields": ["request"], "elapsed_ms": state.elapsed_ms()},
         ).to_dict()
 
+    # 1. Input Understanding & Constraint Extraction
+    constraints = extract_user_constraints(norm["request"], locale=norm["locale"])
+    if constraints.conflicts:
+        out = default_output_payload()
+        out["validation_errors"] = [{"code": "CONFLICTING_CONSTRAINTS", "message": c} for c in constraints.conflicts]
+        return ContentCreatorResponse(
+            case_id=case_id,
+            status="invalid_constraints",
+            decision="Yêu cầu người dùng chứa ràng buộc mâu thuẫn: " + "; ".join(constraints.conflicts),
+            evidence=[],
+            handoff_to="Marketing",
+            output=out,
+            trace={"user_constraints": constraints.to_dict(), "elapsed_ms": state.elapsed_ms()},
+        ).to_dict()
+
+    # 2. Required product data check
     validation = validate_product_data(data)
     if not validation["ok"]:
         out = default_output_payload()
         return ContentCreatorResponse(
             case_id=case_id,
             status="needs_data",
-            decision=(
-                "Thiếu dữ liệu sản phẩm bắt buộc: " + ", ".join(validation["missing_fields"])
-            ),
+            decision="Thiếu dữ liệu sản phẩm bắt buộc: " + ", ".join(validation["missing_fields"]),
             evidence=[],
             handoff_to="Marketing",
             output=out,
             trace={
                 "missing_fields": validation["missing_fields"],
                 "warnings": validation["warnings"],
+                "user_constraints": constraints.to_dict(),
                 "elapsed_ms": state.elapsed_ms(),
             },
         ).to_dict()
@@ -117,7 +142,6 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
     offer = validation["offer"]
     offer_index = int(validation["offer_index"])
     pricing = validation["pricing"]
-    effective_stock = int(validation["effective_stock"])
     state.warnings.extend(validation["warnings"])
 
     intents = _detect_intents(norm)
@@ -135,15 +159,56 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
     )
     state.skills_used = skills_selected
 
-    knowledge_retrieved = retrieve_knowledge_for_agent(
-        "Content Creator Agent",
-        f"{offer.get('category', '')} {data.get('product_title', '')} {norm['request']}",
-        limit=4,
+    # 3. Knowledge & Git Retrieval + Reconciliation into Unified ProductContext
+    kb_override = raw_payload.get("knowledge_override")
+    kb_items = (
+        list(kb_override)
+        if isinstance(kb_override, list)
+        else retrieve_knowledge_for_agent(
+            "Content Creator Agent",
+            f"{(offer or {}).get('category', '')} {data.get('product_title', '')} {norm['request']}",
+            limit=4,
+        )
     )
+    git_records = raw_payload.get("git_records") or data.get("git_records") or []
+
+    context = reconcile_product_context(
+        raw_payload=raw_payload,
+        data=data,
+        brand_dna=brand_dna,
+        kb_items=kb_items,
+        git_records=git_records,
+    )
+    effective_stock = int(context.stock_information.selected_variant_available or 0)
+    if context.stock_information.stock_status == "variant_unresolved":
+        out = default_output_payload()
+        return ContentCreatorResponse(
+            case_id=case_id,
+            status="needs_data",
+            decision=f"Không xác định được biến thể tồn kho hợp lệ ({context.stock_information.selected_variant_id or 'chưa chọn biến thể'}).",
+            evidence=[],
+            handoff_to="Marketing",
+            output=out,
+            trace={
+                "product_context": context.to_dict(),
+                "user_constraints": constraints.to_dict(),
+                "elapsed_ms": state.elapsed_ms(),
+            },
+        ).to_dict()
+
+    # Sync pricing dict from reconciled context
+    pricing_reconciled = {
+        "valid": True,
+        "item_vnd": context.pricing_information.item_vnd,
+        "shipping_vnd": context.pricing_information.shipping_vnd,
+        "computed_delivered_vnd": context.pricing_information.delivered_vnd,
+        "consistent": context.pricing_information.price_consistent,
+        "destination": context.shipping_information.destination,
+    }
 
     # Market & Creative Intelligence context
     market_context = analyze_market_context(
-        category=offer.get("category", "Khác"),
+        category=context.category,
         audience=audience,
         platform=intents["platforms"],
         verified_sources=data.get("verified_sources"),
@@ -153,12 +218,12 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
         state.record_step(
             name="Market Research Service",
             status="completed",
-            summary=f"Phân tích bối cảnh ngành {offer.get('category')} & lọc trend theo Brand DNA.",
-            duration_ms=1.2,
-            evidence=["offers[matched].category", "audience"],
+            summary=f"Phân tích bối cảnh ngành {context.category} & lọc trend theo Brand DNA.",
+            duration_ms=1.0,
+            evidence=["ProductContext.category", "audience"],
         )
 
-    # Optional AI Collaboration Hub coordination (real bridge call with honest live/demo status)
+    # Optional AI Collaboration Hub coordination
     routing_plan = build_routing_plan(
         needs_visual=intents["needs_visual"],
         needs_video=intents["needs_video"],
@@ -169,11 +234,11 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
         hub_client = HubBridgeClient()
         hub_exec = hub_client.submit_collaboration_task(
             session_id=norm["session_id"],
-            user_request=f"[{case_id}] {norm['request']} (Offer {offer.get('id')} - {data.get('product_title')})",
-            project_context=f"Nefer Commerce Content Creator | Category: {offer.get('category')} | Brand: {brand_dna.get('brand_id')}",
+            user_request=f"[{case_id}] {norm['request']} (Offer {context.source_metadata.get('offer_id')} - {context.product_name})",
+            project_context=f"Nefer Commerce | Category: {context.category} | ContextHash: {context.context_hash}",
             required_skills=[s["skill"] for s in skills_selected],
             expected_output="Structured e-commerce content + claim provenance",
-            constraints="No fabricated origin/ranking/discounts; stop buy-now CTA if stock == 0.",
+            constraints="No fabricated origin/ranking/discounts; stop buy-now CTA if variant stock == 0.",
         )
     state.hub_collaboration = {
         "routing_plan": routing_plan,
@@ -181,38 +246,68 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
         "global_ai_intelligence": get_intelligence_summary(),
     }
 
-    # Sub-agent 1: Product Description
+    # 4. LLM Reasoning, Generation & Validation Retry Loop
+    brain = NeferAIBrain()
+    brain_res = brain.generate(
+        context=context,
+        constraints=constraints,
+        needs_visual=intents["needs_visual"],
+        needs_video=intents["needs_video"],
+        video_duration_sec=intents["video_duration_sec"],
+        use_llm=norm["use_llm"] or (model_provider is not None),
+        require_llm=norm["require_llm"],
+        custom_provider=model_provider,
+    )
+
+    if brain_res["status"] in ("model_unavailable", "validation_failed", "invalid_constraints"):
+        out = default_output_payload()
+        out["validation_errors"] = brain_res["validation_errors"]
+        return ContentCreatorResponse(
+            case_id=case_id,
+            status=brain_res["status"],
+            decision="; ".join(e.get("message", "") for e in brain_res["validation_errors"]),
+            evidence=[],
+            handoff_to="Risk & Compliance",
+            output=out,
+            trace={
+                "timestamp": utc_now_iso(),
+                "elapsed_ms": state.elapsed_ms(),
+                "product_context": context.to_dict(),
+                "user_constraints": constraints.to_dict(),
+                "model_execution": brain_res["model_trace"],
+            },
+        ).to_dict()
+
+    llm_output = brain_res["output"]
+    used_real_llm = bool(brain_res["model_trace"].get("is_real_llm"))
+
+    # 5. Sub-agent 1: Product Description (all sub-agents share unified ProductContext!)
     t0 = time.perf_counter()
     pd_res = run_product_description(
         case_id=case_id,
-        product_title=str(data.get("product_title")),
-        offer=offer,
+        context=context,
+        constraints=constraints,
+        llm_output=llm_output if used_real_llm else None,
         offer_index=offer_index,
-        pricing=pricing,
-        effective_stock=effective_stock,
-        verified_origin=data.get("verified_origin"),
-        brand_dna=brand_dna,
     )
     state.record_step(
         name="Product Description",
         status="completed",
-        summary=f"Xác minh {offer.get('id')} ({offer.get('seller')}), biến thể {pd_res['attributes_summary']}.",
+        summary=f"Xác minh {context.source_metadata.get('offer_id')} ({context.stock_information.selected_variant_id}), biến thể {pd_res['attributes_summary']}.",
         duration_ms=(time.perf_counter() - t0) * 1000,
         evidence=pd_res["evidence"],
     )
 
-    # Sub-agent 2: Copywriter
+    # 6. Sub-agent 2: Copywriter
     t0 = time.perf_counter()
     cw_res = run_copywriter(
         case_id=case_id,
-        product_title=str(data.get("product_title")),
-        offer=offer,
-        pricing=pricing,
+        context=context,
+        constraints=constraints,
         product_desc_res=pd_res,
+        llm_output=llm_output,
         audience=audience,
         brief=brief,
-        brand_dna=brand_dna,
-        effective_stock=effective_stock,
         platforms=intents["platforms"],
         campaign_objective=norm["campaign_objective"],
         locale=norm["locale"],
@@ -221,7 +316,7 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
     state.record_step(
         name="Copywriter",
         status="completed",
-        summary=f"Tạo A/B ads + chuyển thể {len(cw_res['platform_versions'])} nền tảng theo Brand DNA '{brand_dna.get('name')}'.",
+        summary=f"Sinh A/B ads ({'LLM' if used_real_llm else 'fallback'}) + {len(cw_res['platform_versions'])} nền tảng.",
         duration_ms=(time.perf_counter() - t0) * 1000,
         evidence=cw_res["evidence"],
     )
@@ -234,19 +329,17 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
     draft_output["ab_rationale"] = cw_res["ab_rationale"]
     draft_output["platform_versions"] = cw_res["platform_versions"]
     draft_output["campaign_plan"] = cw_res["campaign_plan"]
+    draft_output["reasoning_summary"] = llm_output.get("reasoning_summary")
 
-    # Sub-agent 3: Visual Designer (conditional)
+    # 7. Sub-agent 3: Visual Designer (conditional)
     if intents["needs_visual"]:
         t0 = time.perf_counter()
         vd_res = run_visual_designer(
             case_id=case_id,
-            product_title=str(data.get("product_title")),
-            offer=offer,
+            context=context,
+            constraints=constraints,
             attributes_summary=pd_res["attributes_summary"],
-            pricing=pricing,
-            effective_stock=effective_stock,
-            discount_authorized=bool(data.get("discount_authorized", False)),
-            brand_dna=brand_dna,
+            llm_output=llm_output if used_real_llm else None,
             aspect_ratio=norm["visual_aspect_ratio"],
         )
         draft_output["visual_brief"] = vd_res["visual_brief"]
@@ -255,24 +348,21 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
         state.record_step(
             name="Visual Designer",
             status="completed",
-            summary=f"Tạo visual brief ({vd_res['visual_brief']['asset_status']}) + image prompt + wireframe.",
+            summary=f"Tạo visual brief ({vd_res['visual_brief']['asset_status']}) + image prompt.",
             duration_ms=(time.perf_counter() - t0) * 1000,
             evidence=vd_res["evidence"],
         )
 
-    # Sub-agent 4: Video Scriptwriter (conditional)
+    # 8. Sub-agent 4: Video Scriptwriter (conditional)
     if intents["needs_video"]:
         t0 = time.perf_counter()
         vs_res = run_video_scriptwriter(
             case_id=case_id,
-            product_title=str(data.get("product_title")),
-            offer=offer,
+            context=context,
+            constraints=constraints,
             attributes_summary=pd_res["attributes_summary"],
-            pricing=pricing,
             audience=audience,
-            effective_stock=effective_stock,
-            discount_authorized=bool(data.get("discount_authorized", False)),
-            brand_dna=brand_dna,
+            llm_output=llm_output if used_real_llm else None,
             duration_sec=intents["video_duration_sec"],
         )
         draft_output["video_storyboard"] = vs_res["storyboard"]
@@ -285,43 +375,44 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
             evidence=vs_res["evidence"],
         )
 
-    # Sub-agent 5: Brand Guardian (always runs last before handoff)
+    # 9. Sub-agent 5: Brand Guardian + OutputValidator
     t0 = time.perf_counter()
     bg_res = run_brand_guardian(
         case_id=case_id,
         user_request=norm["request"],
-        data=data,
+        context=context,
+        constraints=constraints,
         offer=offer,
         offer_index=offer_index,
-        pricing=pricing,
+        pricing=pricing_reconciled,
         effective_stock=effective_stock,
-        brand_dna=brand_dna,
         draft_output=draft_output,
         requested_platforms=intents["platforms"],
+        used_real_llm=used_real_llm,
     )
     state.record_step(
         name="Brand Guardian",
         status="completed",
         summary=(
             f"Rà soát hoàn tất: {len(bg_res['output']['claims_and_sources'])} tuyên bố có nguồn, "
-            f"{len(bg_res['output']['blocked_claims'])} tuyên bố bị chặn."
+            f"{len(bg_res['output']['blocked_claims'])} bị chặn, {len(bg_res['output']['constraint_violations'])} vi phạm constraint."
         ),
         duration_ms=(time.perf_counter() - t0) * 1000,
-        evidence=["claims_and_sources", "blocked_claims", "quality_assessment"],
+        evidence=["claims_and_sources", "blocked_claims", "constraint_violations", "quality_assessment"],
     )
 
-    handoff_target = "Order Manager" if effective_stock <= 0 else "Risk & Compliance"
+    handoff_target = "Order Manager" if context.stock_information.stock_status == "out_of_stock" else "Risk & Compliance"
     evidence_list = [
-        f"offers[{offer_index}].id={offer.get('id')}",
+        f"offers[{offer_index}].id={context.source_metadata.get('offer_id')}",
         "product_title",
-        f"offers[{offer_index}].attributes",
-        f"offers[{offer_index}].delivered_vnd",
-        f"offers[{offer_index}].stock",
+        "ProductContext.attributes",
+        "ProductContext.stock_information",
     ]
-    if data.get("verified_origin"):
+    if pricing_reconciled.get("computed_delivered_vnd") is not None:
+        evidence_list.append("ProductContext.pricing_information.delivered_vnd")
+    if context.verified_claims.get("verified_origin"):
         evidence_list.append("verified_origin")
 
-    data_source_type = data.get("data_source_type") or "user_provided"
     response_obj = ContentCreatorResponse(
         case_id=case_id,
         agent="Content Creator Agent",
@@ -333,12 +424,16 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
         trace={
             "timestamp": utc_now_iso(),
             "elapsed_ms": state.elapsed_ms(),
+            "context_hash": context.context_hash,
+            "product_context": context.to_dict(),
+            "user_constraints": constraints.to_dict(),
+            "model_execution": brain_res["model_trace"],
             "offer_resolved": {
-                "offer_id": offer.get("id"),
-                "seller": offer.get("seller"),
-                "category": offer.get("category"),
-                "sku": offer.get("sku"),
-                "pricing": pricing,
+                "offer_id": context.source_metadata.get("offer_id"),
+                "seller": context.source_metadata.get("seller"),
+                "category": context.category,
+                "sku": context.product_id,
+                "pricing": pricing_reconciled,
                 "effective_stock": effective_stock,
             },
             "brand_dna_used": {
@@ -348,14 +443,14 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
             },
             "sub_agents_called": state.sub_agent_steps,
             "skills_used": state.skills_used,
-            "knowledge_retrieved": knowledge_retrieved,
+            "knowledge_retrieved": [k.to_dict() for k in context.knowledge_records],
             "market_context": market_context,
             "hub_collaboration": state.hub_collaboration,
             "warnings": state.warnings,
             "data_provenance": {
-                "classification": data_source_type,
+                "classification": context.source_metadata.get("data_source_type"),
                 "verified_sources_count": len(data.get("verified_sources") or []),
-                "note": "Dữ liệu mô phỏng được gắn nhãn rõ ràng; không dùng làm số liệu thị trường thực tế.",
+                "note": "Mọi dữ liệu mô phỏng và trạng thái model được gắn nhãn minh bạch.",
             },
         },
     ).to_dict()
@@ -365,7 +460,7 @@ def orchestrate_content_creator(raw_payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def reaudit_content_draft(raw_payload: dict[str, Any]) -> dict[str, Any]:
-    """Re-run Brand Guardian on user-edited listing/ad drafts against verified source data."""
+    """Re-run Brand Guardian on user-edited listing/ad drafts against unified ProductContext."""
     norm = normalize_input_payload(raw_payload)
     data = norm["data"]
     validation = validate_product_data(data)
@@ -375,24 +470,31 @@ def reaudit_content_draft(raw_payload: dict[str, Any]) -> dict[str, Any]:
             "error": "Thiếu dữ liệu sản phẩm để đối chiếu: " + ", ".join(validation["missing_fields"]),
         }
 
-    offer = validation["offer"]
-    offer_index = int(validation["offer_index"])
-    pricing = validation["pricing"]
-    effective_stock = int(validation["effective_stock"])
     brand_dna = BRAND_STORE.get_brand(norm["brand_id"])
+    constraints = extract_user_constraints(norm["request"] or "Kiểm tra lại bản chỉnh sửa", locale=norm["locale"])
+    context = reconcile_product_context(raw_payload=raw_payload, data=data, brand_dna=brand_dna)
     edited_output = dict(raw_payload.get("edited_output") or {})
+    pricing_reconciled = {
+        "valid": True,
+        "item_vnd": context.pricing_information.item_vnd,
+        "shipping_vnd": context.pricing_information.shipping_vnd,
+        "computed_delivered_vnd": context.pricing_information.delivered_vnd,
+        "consistent": context.pricing_information.price_consistent,
+        "destination": context.shipping_information.destination,
+    }
 
     bg_res = run_brand_guardian(
         case_id=norm["case_id"],
         user_request=norm["request"] or "Kiểm tra lại bản chỉnh sửa",
-        data=data,
-        offer=offer,
-        offer_index=offer_index,
-        pricing=pricing,
-        effective_stock=effective_stock,
-        brand_dna=brand_dna,
+        context=context,
+        constraints=constraints,
+        offer=validation["offer"],
+        offer_index=int(validation["offer_index"]),
+        pricing=pricing_reconciled,
+        effective_stock=int(context.stock_information.selected_variant_available or 0),
         draft_output=edited_output,
         requested_platforms=norm["platforms"] or ["Facebook", "Shopee"],
+        used_real_llm=False,
     )
     return {
         "ok": True,
