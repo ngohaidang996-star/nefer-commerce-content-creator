@@ -141,7 +141,6 @@ def orchestrate_content_creator(
 
     offer = validation["offer"]
     offer_index = int(validation["offer_index"])
-    pricing = validation["pricing"]
     state.warnings.extend(validation["warnings"])
 
     intents = _detect_intents(norm)
