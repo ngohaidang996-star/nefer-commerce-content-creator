@@ -1,0 +1,385 @@
+"""Multi-industry product catalog, deterministic pricing/stock tools, and file parsers."""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+from copy import deepcopy
+from typing import Any
+
+from docx import Document
+
+INDUSTRY_ATTRIBUTE_SPECS: dict[str, dict[str, Any]] = {
+    "Thời trang": {
+        "required": ["size", "color", "material"],
+        "labels": {"size": "Cỡ", "color": "Màu", "material": "Chất liệu"},
+    },
+    "Điện tử": {
+        "required": ["model_code", "capacity", "connectivity"],
+        "labels": {"model_code": "Mã máy", "capacity": "Dung lượng", "connectivity": "Kết nối"},
+    },
+    "Gia dụng": {
+        "required": ["dimensions_cm", "units_per_pack"],
+        "labels": {"dimensions_cm": "Kích thước (cm)", "units_per_pack": "Số món mỗi bộ"},
+    },
+    "Làm đẹp": {
+        "required": ["volume", "skin_type", "expiry_months"],
+        "labels": {"volume": "Dung tích", "skin_type": "Loại da phù hợp", "expiry_months": "Hạn dùng"},
+    },
+    "Thể thao": {
+        "required": ["size", "material", "weight_g"],
+        "labels": {"size": "Kích cỡ", "material": "Chất liệu", "weight_g": "Trọng lượng (g)"},
+    },
+    "Thực phẩm": {
+        "required": ["weight_g", "shelf_life", "storage_condition"],
+        "labels": {"weight_g": "Khối lượng", "shelf_life": "Hạn sử dụng", "storage_condition": "Bảo quản"},
+    },
+    "Lifestyle": {
+        "required": ["material", "color"],
+        "labels": {"material": "Chất liệu", "color": "Màu sắc"},
+    },
+}
+
+SIMULATED_CATALOG: dict[str, dict[str, Any]] = {
+    "O1": {
+        "offer_id": "O1",
+        "product_title": "Áo thun",
+        "audience": "Khách tìm trang phục hằng ngày",
+        "verified_ranking": None,
+        "verified_origin": None,
+        "discount_authorized": False,
+        "stock_available": 7,
+        "brief": "So sánh hai mẫu, một nhấn vào thuộc tính, một nhấn vào tổng giá giao đến vùng A.",
+        "data_source_type": "simulated_data",
+        "offers": [
+            {
+                "id": "O1",
+                "seller": "GH-01",
+                "category": "Thời trang",
+                "sku": "SKU-A",
+                "attributes": {"size": "M", "color": "Xanh", "material": "Cotton"},
+                "item_vnd": 320000,
+                "shipping_vnd": 30000,
+                "delivered_vnd": 350000,
+                "stock": 7,
+                "destination": "Vùng A",
+            }
+        ],
+    },
+    "O2": {
+        "offer_id": "O2",
+        "product_title": "Áo thun",
+        "audience": "Khách tìm trang phục hằng ngày",
+        "verified_ranking": None,
+        "verified_origin": None,
+        "discount_authorized": False,
+        "stock_available": 4,
+        "brief": "So sánh hai mẫu cho chào bán dự phòng O2 giao đến vùng A.",
+        "data_source_type": "simulated_data",
+        "offers": [
+            {
+                "id": "O2",
+                "seller": "GH-02",
+                "category": "Thời trang",
+                "sku": "SKU-A",
+                "attributes": {"size": "M", "color": "Xanh", "material": "Cotton"},
+                "item_vnd": 310000,
+                "shipping_vnd": 60000,
+                "delivered_vnd": 370000,
+                "stock": 4,
+                "destination": "Vùng A",
+            }
+        ],
+    },
+    "O3": {
+        "offer_id": "O3",
+        "product_title": "Áo thun",
+        "audience": "Khách tìm trang phục hằng ngày",
+        "verified_ranking": None,
+        "verified_origin": None,
+        "discount_authorized": False,
+        "stock_available": 0,
+        "brief": "Kiểm tra thông báo hết hàng của chào bán O3.",
+        "data_source_type": "simulated_data",
+        "offers": [
+            {
+                "id": "O3",
+                "seller": "GH-03",
+                "category": "Thời trang",
+                "sku": "SKU-A",
+                "attributes": {"size": "M", "color": "Xanh", "material": "Cotton"},
+                "item_vnd": 300000,
+                "shipping_vnd": 10000,
+                "delivered_vnd": 310000,
+                "stock": 0,
+                "destination": "Vùng A",
+            }
+        ],
+    },
+    "O7": {
+        "offer_id": "O7",
+        "product_title": "Bộ hộp đựng đồ",
+        "audience": "Khách mua đồ gia dụng",
+        "verified_ranking": None,
+        "verified_origin": None,
+        "discount_authorized": False,
+        "stock_available": 18,
+        "brief": "Soạn hai mẫu quảng cáo cho bộ hộp đựng đồ giao đến vùng A.",
+        "data_source_type": "simulated_data",
+        "offers": [
+            {
+                "id": "O7",
+                "seller": "GH-01",
+                "category": "Gia dụng",
+                "sku": "SKU-C",
+                "attributes": {"dimensions_cm": [35, 20, 15], "units_per_pack": 2},
+                "item_vnd": 185000,
+                "shipping_vnd": 30000,
+                "delivered_vnd": 215000,
+                "stock": 18,
+                "destination": "Vùng A",
+            }
+        ],
+    },
+    "O9": {
+        "offer_id": "O9",
+        "product_title": "Tai nghe không dây Nefer Sound",
+        "audience": "Nhân viên văn phòng và sinh viên nghe nhạc, họp trực tuyến",
+        "verified_ranking": None,
+        "verified_origin": "Việt Nam (chứng từ lô hàng NC-EL-09)",
+        "discount_authorized": True,
+        "approved_promotion": "Ưu đãi thành viên 10% theo phiếu duyệt MK-2026-09",
+        "stock_available": 12,
+        "brief": "Nhấn mạnh thông số kết nối ở Mẫu A và tổng giá giao vùng A ở Mẫu B.",
+        "data_source_type": "simulated_data",
+        "offers": [
+            {
+                "id": "O9",
+                "seller": "GH-01",
+                "category": "Điện tử",
+                "sku": "SKU-E09",
+                "attributes": {
+                    "model_code": "NS-64",
+                    "capacity": "Pin 24 giờ kèm hộp sạc",
+                    "connectivity": "Bluetooth 5.3 / USB-C",
+                },
+                "item_vnd": 340000,
+                "shipping_vnd": 25000,
+                "delivered_vnd": 365000,
+                "stock": 12,
+                "destination": "Vùng A",
+            }
+        ],
+    },
+}
+
+
+def format_vnd(amount: int) -> str:
+    return f"{amount:,}".replace(",", ".") + " đồng"
+
+
+def get_catalog_items() -> list[dict[str, Any]]:
+    return [deepcopy(v) for v in SIMULATED_CATALOG.values()]
+
+
+def get_catalog_record(offer_id: str) -> dict[str, Any] | None:
+    rec = SIMULATED_CATALOG.get(offer_id)
+    return deepcopy(rec) if rec else None
+
+
+def resolve_offer(data: dict[str, Any]) -> tuple[dict[str, Any] | None, int | None, str | None]:
+    offer_id = data.get("offer_id")
+    offers = data.get("offers")
+    if not offer_id or not isinstance(offers, list) or len(offers) == 0:
+        return None, None, "Thiếu offer_id hoặc danh sách offers hợp lệ."
+
+    for idx, offer in enumerate(offers):
+        if isinstance(offer, dict) and offer.get("id") == offer_id:
+            return offer, idx, None
+    return None, None, f"Không tìm thấy chào bán {offer_id} trong danh sách offers."
+
+
+def compute_delivered_price(offer: dict[str, Any]) -> dict[str, Any]:
+    item_vnd = offer.get("item_vnd")
+    shipping_vnd = offer.get("shipping_vnd")
+    if not isinstance(item_vnd, (int, float)) or not isinstance(shipping_vnd, (int, float)):
+        return {
+            "valid": False,
+            "error": "Thiếu giá hàng (item_vnd) hoặc phí giao (shipping_vnd).",
+        }
+    item_int = int(item_vnd)
+    ship_int = int(shipping_vnd)
+    computed = item_int + ship_int
+    declared = offer.get("delivered_vnd")
+    consistent = declared is None or int(declared) == computed
+    return {
+        "valid": True,
+        "item_vnd": item_int,
+        "shipping_vnd": ship_int,
+        "computed_delivered_vnd": computed,
+        "declared_delivered_vnd": int(declared) if declared is not None else computed,
+        "consistent": consistent,
+        "destination": offer.get("destination") or "Vùng mặc định",
+    }
+
+
+def validate_product_data(data: dict[str, Any]) -> dict[str, Any]:
+    missing: list[str] = []
+    if not data.get("product_title"):
+        missing.append("product_title")
+    if not data.get("offer_id"):
+        missing.append("offer_id")
+
+    offer, offer_idx, offer_err = resolve_offer(data)
+    if offer_err:
+        missing.append("offers (matched offer_id)")
+        return {
+            "ok": False,
+            "missing_fields": missing,
+            "offer": None,
+            "offer_index": None,
+            "pricing": None,
+            "effective_stock": 0,
+            "out_of_stock": True,
+            "warnings": [offer_err],
+            "missing_industry_attributes": [],
+        }
+
+    assert offer is not None
+    pricing = compute_delivered_price(offer)
+    warnings: list[str] = []
+    if not pricing["valid"]:
+        missing.extend(["item_vnd", "shipping_vnd"])
+    elif not pricing["consistent"]:
+        warnings.append(
+            f"Phát hiện sai lệch delivered_vnd trong nguồn ({pricing['declared_delivered_vnd']} != "
+            f"{pricing['computed_delivered_vnd']}). Hệ thống dùng giá tính toán tất định {pricing['computed_delivered_vnd']}."
+        )
+
+    category = offer.get("category") or data.get("category") or "Khác"
+    attrs = offer.get("attributes") or data.get("product_attributes") or {}
+    if not isinstance(attrs, dict) or not attrs:
+        missing.append("offers[].attributes")
+
+    spec = INDUSTRY_ATTRIBUTE_SPECS.get(category)
+    missing_ind_attrs: list[str] = []
+    if spec and isinstance(attrs, dict):
+        for req_attr in spec["required"]:
+            if req_attr not in attrs or attrs.get(req_attr) in (None, "", []):
+                missing_ind_attrs.append(req_attr)
+        if missing_ind_attrs:
+            warnings.append(
+                f"Ngành '{category}' thiếu thuộc tính khuyến nghị: {', '.join(missing_ind_attrs)}."
+            )
+
+    top_stock = data.get("stock_available")
+    offer_stock = offer.get("stock")
+    stocks = [int(s) for s in (top_stock, offer_stock) if isinstance(s, (int, float))]
+    if not stocks:
+        missing.append("stock_available")
+        effective_stock = 0
+    else:
+        effective_stock = min(stocks)
+
+    return {
+        "ok": len(missing) == 0,
+        "missing_fields": missing,
+        "offer": offer,
+        "offer_index": offer_idx,
+        "pricing": pricing,
+        "effective_stock": effective_stock,
+        "out_of_stock": effective_stock <= 0,
+        "warnings": warnings,
+        "missing_industry_attributes": missing_ind_attrs,
+    }
+
+
+def parse_uploaded_product_file(filename: str, content_bytes: bytes) -> dict[str, Any]:
+    """Parse uploaded JSON, CSV, or DOCX product spec into normalized product data."""
+    lower = filename.lower()
+    if lower.endswith(".json"):
+        parsed = json.loads(content_bytes.decode("utf-8"))
+        if isinstance(parsed, dict) and "data" in parsed and isinstance(parsed["data"], dict):
+            return parsed["data"]
+        if isinstance(parsed, dict):
+            return parsed
+        raise ValueError("JSON file phải chứa object dữ liệu sản phẩm.")
+
+    if lower.endswith(".csv"):
+        text = content_bytes.decode("utf-8-sig")
+        reader = csv.DictReader(io.StringIO(text))
+        rows = list(reader)
+        if not rows:
+            raise ValueError("CSV không có dữ liệu.")
+        row = rows[0]
+        attrs_raw = row.get("attributes", "{}")
+        try:
+            attrs = json.loads(attrs_raw) if attrs_raw.strip().startswith("{") else {"note": attrs_raw}
+        except Exception:
+            attrs = {"note": attrs_raw}
+        item_vnd = int(float(row.get("item_vnd", 0) or 0))
+        shipping_vnd = int(float(row.get("shipping_vnd", 0) or 0))
+        stock = int(float(row.get("stock_available", row.get("stock", 0)) or 0))
+        offer_id = row.get("offer_id") or "O-CSV-1"
+        return {
+            "offer_id": offer_id,
+            "product_title": row.get("product_title") or "",
+            "audience": row.get("audience") or "Khách hàng mục tiêu",
+            "verified_ranking": row.get("verified_ranking") or None,
+            "verified_origin": row.get("verified_origin") or None,
+            "discount_authorized": str(row.get("discount_authorized", "false")).lower() == "true",
+            "stock_available": stock,
+            "brief": row.get("brief") or "",
+            "data_source_type": "user_provided",
+            "offers": [
+                {
+                    "id": offer_id,
+                    "seller": row.get("seller") or "GH-01",
+                    "category": row.get("category") or "Thời trang",
+                    "sku": row.get("sku") or "SKU-UPLOAD",
+                    "attributes": attrs,
+                    "item_vnd": item_vnd,
+                    "shipping_vnd": shipping_vnd,
+                    "delivered_vnd": item_vnd + shipping_vnd,
+                    "stock": stock,
+                    "destination": row.get("destination") or "Vùng A",
+                }
+            ],
+        }
+
+    if lower.endswith(".docx"):
+        doc = Document(io.BytesIO(content_bytes))
+        lines = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+        kv: dict[str, str] = {}
+        for ln in lines:
+            if ":" in ln:
+                k, v = ln.split(":", 1)
+                kv[k.strip().lower()] = v.strip()
+        return {
+            "offer_id": kv.get("offer_id", "O-DOCX-1"),
+            "product_title": kv.get("product_title") or (lines[0] if lines else "Sản phẩm từ DOCX"),
+            "audience": kv.get("audience", "Khách hàng mục tiêu"),
+            "verified_ranking": None,
+            "verified_origin": kv.get("verified_origin") or None,
+            "discount_authorized": False,
+            "stock_available": int(kv.get("stock_available", "0") or 0),
+            "brief": "\n".join(lines[:8]),
+            "data_source_type": "user_provided",
+            "offers": [
+                {
+                    "id": kv.get("offer_id", "O-DOCX-1"),
+                    "seller": kv.get("seller", "GH-01"),
+                    "category": kv.get("category", "Thời trang"),
+                    "sku": kv.get("sku", "SKU-DOCX"),
+                    "attributes": {"summary": kv.get("attributes", "Đọc từ tài liệu DOCX")},
+                    "item_vnd": int(kv.get("item_vnd", "0") or 0),
+                    "shipping_vnd": int(kv.get("shipping_vnd", "0") or 0),
+                    "delivered_vnd": int(kv.get("item_vnd", "0") or 0) + int(kv.get("shipping_vnd", "0") or 0),
+                    "stock": int(kv.get("stock_available", "0") or 0),
+                    "destination": kv.get("destination", "Vùng A"),
+                }
+            ],
+        }
+
+    raise ValueError("Chỉ hỗ trợ file JSON, CSV hoặc DOCX.")
