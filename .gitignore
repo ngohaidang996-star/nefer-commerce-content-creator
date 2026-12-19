@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend build
+node_modules/
+dist/
+build/
+
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+*.token
+*.key
+*.pem
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+~$*
+
+# Generated local artifacts / exports
+reports/generated/
+tmp/
+logs/
+*.log

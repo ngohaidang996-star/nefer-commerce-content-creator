@@ -1,0 +1,21 @@
+# CODEOWNERS - NEFER COMMERCE CONTENT CREATOR
+# Main Owner phụ trách review các khu vực lõi và bảo mật.
+# Lưu ý: Quyền merge cuối cùng được kiểm soát bằng GitHub Branch Protection trên nhánh main.
+
+* @ngohaidang996-star
+
+# Core Agent & Orchestration
+/agents/ @ngohaidang996-star
+/sub_agents/ @ngohaidang996-star
+
+# Prompt Architecture & Shared Data Contract
+/shared/schemas/ @ngohaidang996-star
+/shared/prompts/ @ngohaidang996-star
+/docs/DATA_CONTRACT.md @ngohaidang996-star
+/docs/AGENT_ARCHITECTURE.md @ngohaidang996-star
+
+# Hub Integration & Security / Compliance
+/integrations/ @ngohaidang996-star
+/services/compliance/ @ngohaidang996-star
+/.github/ @ngohaidang996-star
+/SECURITY.md @ngohaidang996-star

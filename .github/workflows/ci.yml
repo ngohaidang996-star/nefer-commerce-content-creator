@@ -1,0 +1,51 @@
+name: CI Quality & Evaluation Gate
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+jobs:
+  lint-test-build:
+    name: Syntax, Lint, Tests & Build Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install ruff pytest
+
+      - name: Python syntax compilation check
+        run: |
+          dirs=""
+          for d in agents sub_agents services integrations shared apps tests; do
+            if [ -d "$d" ]; then dirs="$dirs $d"; fi
+          done
+          if [ -n "$dirs" ]; then python -m compileall -q $dirs; else echo "No Python source directories yet"; fi
+
+      - name: Lint with Ruff
+        run: |
+          if [ -d agents ] || [ -d apps ] || [ -d tests ]; then ruff check .; else echo "Governance-only baseline"; fi
+
+      - name: Run unit, integration, evaluation & regression tests
+        run: |
+          if [ -d tests ]; then python -m pytest -v; else echo "No tests directory yet"; fi
+
+      - name: Verify Frontend static assets & API app import
+        run: |
+          if [ -f apps/api/app.py ]; then
+            python -c "from apps.api.app import create_app; app = create_app(); client = app.test_client(); r = client.get('/api/health'); assert r.status_code == 200, r.data; print('API_HEALTH_OK')"
+          else
+            echo "API not present in baseline commit"
+          fi
