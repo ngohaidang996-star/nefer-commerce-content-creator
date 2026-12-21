@@ -21,6 +21,7 @@
   const VIEW_META = {
     dashboard: ["Overview Dashboard", "Trạng thái hệ thống thực tế, cảnh báo cần xử lý và hành động tiếp theo"],
     studio: ["AI Content Studio", "Workflow 10 bước: Sản phẩm → Chiến dịch → Tạo nội dung → Chỉnh sửa → Kiểm chứng & Xuất file"],
+    innovation: ["Innovation Lab", "Debate War Room, What-If Simulator, Red-Team Attack Lab & Persona X-Ray trên pipeline thật"],
     agents: ["Agent Organization", "Quản lý 6 NEFER Agents & 10 Hub Bridge Agents kèm Learning Profile và hiệu suất"],
     intelligence: ["AI Intelligence Center", "Market Trends, Model Radar, Skills Radar, Competitor Radar & Improvement Recommendations"],
     skills: ["Skills Library", "Quản lý 45 Local Skills (chỉ đọc) & Đề xuất cài đặt an toàn có Rollback"],
@@ -1260,6 +1261,6 @@
     await Promise.all([loadDashboard(), loadHistory(), loadOfferComparison()]);
   }
 
-  window.__neferApp = { switchView, switchStudioTab };
+  window.__neferApp = { switchView, switchStudioTab, buildCurrentPayload };
   init();
 })();

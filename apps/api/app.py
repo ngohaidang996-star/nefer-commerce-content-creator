@@ -38,6 +38,12 @@ from services.observability.tracker import (
     record_execution_trace,
     record_human_feedback,
 )
+from services.innovation.lab_engine import (
+    run_debate_war_room,
+    run_persona_matrix_and_xray,
+    run_red_team_stress_test,
+    run_what_if_simulator,
+)
 from services.product_data.catalog import (
     INDUSTRY_ATTRIBUTE_SPECS,
     compare_offers_by_sku,
@@ -357,6 +363,28 @@ def create_app() -> Flask:
         payload = request.get_json(silent=True) or {}
         res = reaudit_content_draft(payload)
         return jsonify(res), (200 if res.get("ok") else 400)
+
+    @app.post("/api/innovation/debate")
+    def innovation_debate() -> tuple[Response, int]:
+        payload = request.get_json(silent=True) or {}
+        return jsonify(run_debate_war_room(payload)), 200
+
+    @app.post("/api/innovation/what-if")
+    def innovation_what_if() -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        base_payload = body.get("payload") if isinstance(body.get("payload"), dict) else body
+        overrides = body.get("overrides") if isinstance(body.get("overrides"), dict) else {}
+        return jsonify(run_what_if_simulator(base_payload, overrides)), 200
+
+    @app.post("/api/innovation/red-team")
+    def innovation_red_team() -> tuple[Response, int]:
+        payload = request.get_json(silent=True) or {}
+        return jsonify(run_red_team_stress_test(payload)), 200
+
+    @app.post("/api/innovation/personas")
+    def innovation_personas() -> tuple[Response, int]:
+        payload = request.get_json(silent=True) or {}
+        return jsonify(run_persona_matrix_and_xray(payload)), 200
 
     @app.post("/api/benchmark")
     def run_benchmark() -> Response:

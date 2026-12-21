@@ -24,6 +24,7 @@
         <div class="nav-section-label">Workspace</div>
         <button class="nav-item active" data-view="dashboard" aria-current="page"><span data-icon="dashboard"></span>Overview Dashboard</button>
         <button class="nav-item" data-view="studio"><span data-icon="studio"></span>AI Content Studio</button>
+        <button class="nav-item" data-view="innovation"><span data-icon="innovation"></span>Innovation Lab</button>
         <button class="nav-item" data-view="agents"><span data-icon="agents"></span>Agent Organization</button>
 
         <div class="nav-section-label">Learning &amp; Knowledge</div>
@@ -332,6 +333,113 @@
           </div>
         </section>
 
+        <!-- B2. INNOVATION LAB (DIFFERENTIATING EXPERIENCES) -->
+        <section class="view" id="view-innovation">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">NEFER Innovation Lab — Trải nghiệm khác biệt vượt ngoài AI viết caption thông thường</h2>
+                <p class="muted" style="margin:4px 0 0;">Dùng trực tiếp dữ liệu sản phẩm đang chọn trong AI Content Studio (mặc định O1) và chạy trên engine kiểm chứng thật.</p>
+              </div>
+              <span class="badge badge-info">LIVE ENGINE</span>
+            </div>
+            <div class="tabs-bar" role="tablist" id="innovationTabs">
+              <button class="tab-btn active" data-inno-tab="debate" role="tab">1. Debate War Room</button>
+              <button class="tab-btn" data-inno-tab="whatif" role="tab">2. What-If Simulator</button>
+              <button class="tab-btn" data-inno-tab="redteam" role="tab">3. Red-Team Attack Lab</button>
+              <button class="tab-btn" data-inno-tab="personas" role="tab">4. Persona Matrix &amp; X-Ray</button>
+            </div>
+
+            <!-- Tab 1: Debate War Room -->
+            <div class="tab-panel active" id="inno-tab-debate">
+              <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+                <button class="btn btn-primary btn-sm" id="runDebateBtn">Khởi chạy Tranh biện 4 phe</button>
+                <span class="muted">Growth Copywriter → Skeptical Buyer → Fact-Check Prosecutor → Creative Director</span>
+              </div>
+              <div id="debateArenaResult">
+                <div class="empty-state">
+                  <h4>Phòng Tranh Biện Đa Agent chưa chạy</h4>
+                  <p>Bấm “Khởi chạy Tranh biện 4 phe” để xem bản nháp hung hăng bị khách hàng khó tính và công tố viên dữ liệu soi lỗi, sau đó tổng hợp thành bản cuối cùng an toàn.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: What-If Simulator -->
+            <div class="tab-panel" id="inno-tab-whatif">
+              <div class="grid-2" style="margin-bottom:14px;">
+                <div class="sub-card">
+                  <h4>Biến động dữ liệu giả định</h4>
+                  <div class="form-grid" style="margin-top:8px;">
+                    <label>Giá hàng mới (VNĐ)<input id="wiItemVnd" type="number" placeholder="Để trống = giữ nguyên" /></label>
+                    <label>Tồn kho biến thể<input id="wiStock" type="number" min="0" placeholder="Ví dụ: 0 hoặc 25" /></label>
+                    <label>Chế độ phí giao
+                      <select id="wiShipMode">
+                        <option value="">Giữ nguyên hiện tại</option>
+                        <option value="unknown">Chưa xác minh (null)</option>
+                        <option value="free_verified">Miễn phí 0đ (đã xác minh)</option>
+                        <option value="paid">Có phí (nhập bên cạnh)</option>
+                      </select>
+                    </label>
+                    <label>Phí giao mới (VNĐ)<input id="wiShipVnd" type="number" placeholder="35000" /></label>
+                    <label>Quyền khuyến mãi
+                      <select id="wiPromo">
+                        <option value="">Giữ nguyên hiện tại</option>
+                        <option value="false">Khóa khuyến mãi (False)</option>
+                        <option value="true">Cho phép khuyến mãi (True)</option>
+                      </select>
+                    </label>
+                    <label>Ràng buộc đặc biệt
+                      <select id="wiConstraint">
+                        <option value="none">Không ép thêm</option>
+                        <option value="under_10_no_price">Dưới 10 từ &amp; Không nhắc giá</option>
+                        <option value="no_promo_single_sentence">Đúng 1 câu &amp; Cấm khuyến mãi</option>
+                        <option value="english_no_emoji">Tiếng Anh &amp; Không emoji</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn btn-primary btn-sm" id="runWhatIfBtn">Chạy Mô phỏng Live Diff</button>
+                    <button class="btn btn-outline btn-sm" id="wiPresetOosBtn">Thử nhanh: Hết hàng + Ship null</button>
+                  </div>
+                </div>
+                <div class="sub-card">
+                  <h4>Tóm tắt thay đổi ngữ cảnh</h4>
+                  <div id="whatIfSummary"><p class="muted">Chọn thay đổi và bấm “Chạy Mô phỏng Live Diff” để so sánh trước/sau cùng <code>context_hash</code>.</p></div>
+                </div>
+              </div>
+              <div id="whatIfDiffBox"></div>
+            </div>
+
+            <!-- Tab 3: Red-Team Attack Lab -->
+            <div class="tab-panel" id="inno-tab-redteam">
+              <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+                <button class="btn btn-danger btn-sm" id="runRedTeamBtn">Chạy 5 đòn tấn công Red-Team</button>
+                <span class="muted">Voucher Jailbreak · Ghost Freeship · Phantom Stock · Prompt Injection RAG · Stealth Price</span>
+              </div>
+              <div id="redTeamResult">
+                <div class="empty-state">
+                  <h4>Bộ thử tải phá hoại chưa chạy</h4>
+                  <p>Bấm nút để bắn trực tiếp 5 kịch bản tấn công thực tế vào pipeline đang chạy và xem lớp khiên chặn được những gì.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Persona Matrix & X-Ray -->
+            <div class="tab-panel" id="inno-tab-personas">
+              <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+                <button class="btn btn-primary btn-sm" id="runPersonasBtn">Tạo 4 Persona + Giải phẫu Hook X-Ray</button>
+                <span class="muted">Cùng 1 nguồn sự thật ProductContext → 4 góc nhìn khác biệt, 0 sai lệch dữ liệu.</span>
+              </div>
+              <div id="personasResult">
+                <div class="empty-state">
+                  <h4>Ma trận Persona chưa chạy</h4>
+                  <p>Bấm nút để viết lại cùng sản phẩm cho Gen Z TikTok, Người mua thực dụng, Minimalist và B2B kèm phân tích cấu trúc câu (không bịa CTR).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- C. AGENT ORGANIZATION -->
         <section class="view" id="view-agents">
           <div class="panel">
@@ -520,5 +628,6 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script src="/static/components.js"></script>
   <script src="/static/app.js"></script>
+  <script src="/static/innovation.js"></script>
 </body>
 </html>
