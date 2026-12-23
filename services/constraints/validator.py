@@ -55,7 +55,7 @@ def count_words(text: str) -> int:
 
 
 def _sentence_count(text: str) -> int:
-    parts = [p.strip() for p in re.split(r"[.!?]+", text.strip()) if p.strip()]
+    parts = [p.strip() for p in re.split(r"(?<!\d)[.!?]+(?!\d)", text.strip()) if p.strip()]
     return len(parts)
 
 

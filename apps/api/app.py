@@ -16,6 +16,12 @@ from integrations.global_ai_intelligence.connector import get_intelligence_summa
 from services.asset_generation.visual_asset_service import get_image_provider_status
 from services.brand_management.brand_dna import BRAND_STORE
 from services.content_optimization.platform_adapter import SUPPORTED_PLATFORMS
+from services.innovation.lab_engine import (
+    run_debate_war_room,
+    run_persona_matrix_and_xray,
+    run_red_team_stress_test,
+    run_what_if_simulator,
+)
 from services.intelligence.learning_engine import (
     AGENT_LEARNING_PROFILES,
     KNOWLEDGE_CATEGORIES,
@@ -37,12 +43,6 @@ from services.observability.tracker import (
     list_execution_traces,
     record_execution_trace,
     record_human_feedback,
-)
-from services.innovation.lab_engine import (
-    run_debate_war_room,
-    run_persona_matrix_and_xray,
-    run_red_team_stress_test,
-    run_what_if_simulator,
 )
 from services.product_data.catalog import (
     INDUSTRY_ATTRIBUTE_SPECS,
@@ -385,6 +385,62 @@ def create_app() -> Flask:
     def innovation_personas() -> tuple[Response, int]:
         payload = request.get_json(silent=True) or {}
         return jsonify(run_persona_matrix_and_xray(payload)), 200
+
+    @app.post("/api/langgraph/turn")
+    def langgraph_turn() -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        thread_id = str(body.get("thread_id") or "default")
+        user_request = str(body.get("request") or "")
+        product_data = body.get("data") if isinstance(body.get("data"), dict) else {}
+        try:
+            from src.graph import build_graph, run_langgraph_turn
+
+            graph, conn = build_graph()
+            try:
+                res = run_langgraph_turn(
+                    graph=graph,
+                    thread_id=thread_id,
+                    user_request=user_request,
+                    product_data=product_data,
+                )
+            finally:
+                conn.close()
+            return jsonify({
+                "ok": True,
+                "thread_id": thread_id,
+                "intent": res.get("intent"),
+                "router_reason": res.get("router_reason"),
+                "nodes_executed": res.get("nodes_executed"),
+                "interrupted": "__interrupt__" in res,
+                "draft": res.get("draft"),
+                "citations": res.get("citations") or [],
+                "elapsed_ms": res.get("elapsed_ms"),
+            }), 200
+        except Exception as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 500
+
+    @app.post("/api/langgraph/resume")
+    def langgraph_resume() -> tuple[Response, int]:
+        body = request.get_json(silent=True) or {}
+        thread_id = str(body.get("thread_id") or "default")
+        approved = bool(body.get("approved"))
+        try:
+            from src.graph import build_graph, resume_langgraph_approval
+
+            graph, conn = build_graph()
+            try:
+                res = resume_langgraph_approval(graph=graph, thread_id=thread_id, approved=approved)
+            finally:
+                conn.close()
+            return jsonify({
+                "ok": True,
+                "thread_id": thread_id,
+                "approved": approved,
+                "action_result": res.get("action_result"),
+                "nodes_executed": res.get("nodes_executed"),
+            }), 200
+        except Exception as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 500
 
     @app.post("/api/benchmark")
     def run_benchmark() -> Response:

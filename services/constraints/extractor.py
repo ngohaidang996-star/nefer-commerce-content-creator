@@ -50,7 +50,7 @@ def extract_user_constraints(raw_request: str, locale: str = "vi-VN") -> UserCon
     ) else "vi"
 
     allow_emoji = not any(p in low for p in ("không dùng emoji", "không emoji", "no emoji", "without emoji"))
-    single_sentence = any(p in low for p in ("chỉ trả về một câu", "chỉ một câu", "một câu duy nhất", "one sentence", "single sentence"))
+    single_sentence = any(p in low for p in ("chỉ trả về một câu", "chỉ một câu", "một câu duy nhất", "đúng một câu", "đúng 1 câu", "chỉ 1 câu", "one sentence", "single sentence"))
 
     conflicts: list[str] = []
     if max_words is not None and min_words is not None and max_words < min_words:
