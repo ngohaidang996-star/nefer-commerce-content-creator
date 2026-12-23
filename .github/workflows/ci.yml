@@ -29,7 +29,7 @@ jobs:
       - name: Python syntax compilation check
         run: |
           dirs=""
-          for d in agents sub_agents services integrations shared apps tests; do
+          for d in agents sub_agents services integrations shared apps src tests; do
             if [ -d "$d" ]; then dirs="$dirs $d"; fi
           done
           if [ -n "$dirs" ]; then python -m compileall -q $dirs; else echo "No Python source directories yet"; fi

@@ -1,0 +1,2973 @@
+[
+  {
+    "nefer_result": {
+      "case_id": "CC1",
+      "agent": "Content Creator Agent",
+      "status": "draft",
+      "decision": "Gửi hai mẫu để kiểm tra trước khi đăng.",
+      "evidence": [
+        "offers[0].id=O1",
+        "product_title",
+        "offers[0].attributes",
+        "offers[0].delivered_vnd",
+        "offers[0].stock"
+      ],
+      "handoff_to": "Risk & Compliance",
+      "output": {
+        "listing_title": "Áo thun xanh cỡ M",
+        "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+        "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ab_rationale": {
+          "difference": "Mẫu A nhấn mạnh thuộc tính sản phẩm và mức độ phù hợp với nhu cầu hằng ngày; Mẫu B minh bạch hóa giá hàng + phí giao theo vùng nhận ngay trong câu đầu.",
+          "version_A_target": "Nhóm Khách tìm trang phục hằng ngày quan tâm thông số/chất liệu/kích thước trước khi xem giá.",
+          "version_B_target": "Nhóm Khách tìm trang phục hằng ngày nhạy cảm chi phí giao nhận đến Vùng A và muốn biết tổng tiền ngay.",
+          "hypothesis": "Kiểm thử liệu minh bạch tổng giá giao (Mẫu B) có giảm tỷ lệ thoát ở bước thanh toán so với nhấn thuộc tính (Mẫu A) trên cùng tệp khách và cùng mức tồn kho.",
+          "winner_declared": false,
+          "note": "Chưa kết luận mẫu nào hiệu quả hơn khi chưa có dữ liệu lượt xem và đơn hàng thực tế."
+        },
+        "platform_versions": [
+          {
+            "platform": "TikTok",
+            "format": "Short Video Caption + On-Screen Hook",
+            "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+            "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Facebook",
+            "format": "Structured Social Post (Problem-Spec-Price)",
+            "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+            "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Instagram",
+            "format": "Visual Carousel Caption",
+            "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+            "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Shopee",
+            "format": "Marketplace SKU Bullet Listing",
+            "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+            "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          }
+        ],
+        "visual_brief": null,
+        "image_prompt": null,
+        "generated_asset": null,
+        "video_storyboard": null,
+        "storyboard": null,
+        "campaign_plan": null,
+        "claims_and_sources": [
+          {
+            "claim": "Tên sản phẩm",
+            "value": "Áo thun",
+            "source": "product_title",
+            "status": "verified"
+          },
+          {
+            "claim": "Gian bán & mã chào bán",
+            "value": "GH-01 / O1",
+            "source": "offers[0].id & offers[0].seller",
+            "status": "verified"
+          },
+          {
+            "claim": "Biến thể & thuộc tính",
+            "value": {
+              "size": "M",
+              "color": "Xanh",
+              "material": "Cotton"
+            },
+            "source": "offers[0].attributes",
+            "status": "verified"
+          },
+          {
+            "claim": "Giá hàng, phí giao & tổng tiền",
+            "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+            "source": "offers[0]",
+            "status": "verified"
+          },
+          {
+            "claim": "Tồn kho khả dụng",
+            "value": 7,
+            "source": "min(stock_available, offers[0].stock)",
+            "status": "verified"
+          }
+        ],
+        "blocked_claims": [],
+        "quality_assessment": {
+          "overall_score": 94.7,
+          "rubric_version": "deterministic-v1",
+          "dimensions": {
+            "Accuracy": {
+              "score": 100,
+              "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+            },
+            "Brand Consistency": {
+              "score": 95,
+              "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+            },
+            "Audience Relevance": {
+              "score": 92,
+              "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+            },
+            "Clarity": {
+              "score": 95,
+              "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+            },
+            "Creativity": {
+              "score": 86,
+              "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+            },
+            "Platform Fit": {
+              "score": 95,
+              "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+            },
+            "Compliance": {
+              "score": 100,
+              "reason": "Không có vi phạm nguồn hay tồn kho."
+            }
+          }
+        }
+      },
+      "trace": {
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "elapsed_ms": 33.55,
+        "offer_resolved": {
+          "offer_id": "O1",
+          "seller": "GH-01",
+          "category": "Thời trang",
+          "sku": "SKU-A",
+          "pricing": {
+            "valid": true,
+            "item_vnd": 320000,
+            "shipping_vnd": 30000,
+            "computed_delivered_vnd": 350000,
+            "declared_delivered_vnd": 350000,
+            "consistent": true,
+            "destination": "Vùng A"
+          },
+          "effective_stock": 7
+        },
+        "brand_dna_used": {
+          "brand_id": "nefer-standard",
+          "name": "Nefer Standard Commerce",
+          "tone_of_voice": "rõ ràng, trung thực, tập trung dữ kiện và trải nghiệm thực tế"
+        },
+        "sub_agents_called": [
+          {
+            "sub_agent": "Product Description",
+            "status": "completed",
+            "summary": "Xác minh O1 (GH-01), biến thể chất liệu cotton, màu xanh, cỡ M.",
+            "duration_ms": 0.02,
+            "evidence": [
+              "offers[0].id=O1",
+              "product_title",
+              "offers[0].attributes",
+              "offers[0].delivered_vnd",
+              "offers[0].stock"
+            ]
+          },
+          {
+            "sub_agent": "Copywriter",
+            "status": "completed",
+            "summary": "Tạo A/B ads + chuyển thể 4 nền tảng theo Brand DNA 'Nefer Standard Commerce'.",
+            "duration_ms": 0.02,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "audience"
+            ]
+          },
+          {
+            "sub_agent": "Brand Guardian",
+            "status": "completed",
+            "summary": "Rà soát hoàn tất: 5 tuyên bố có nguồn, 0 tuyên bố bị chặn.",
+            "duration_ms": 1.31,
+            "evidence": [
+              "claims_and_sources",
+              "blocked_claims",
+              "quality_assessment"
+            ]
+          }
+        ],
+        "skills_used": [
+          {
+            "skill": "product_copywriting",
+            "domain": "Copywriting Skills",
+            "purpose": "Viết tiêu đề, mô tả theo ngành hàng và hai biến thể quảng cáo A/B.",
+            "matched_local_skills": [
+              "humanizer",
+              "doc-coauthoring"
+            ]
+          },
+          {
+            "skill": "brand_voice",
+            "domain": "Brand Governance Skills",
+            "purpose": "Áp dụng Brand DNA Memory (tone, từ vựng ưu tiên, từ cấm).",
+            "matched_local_skills": [
+              "writing-for-agents"
+            ]
+          },
+          {
+            "skill": "content_quality",
+            "domain": "Quality Assurance & Security Skills",
+            "purpose": "Đối chiếu tuyên bố với nguồn, tính tổng tiền tất định, kiểm tra tồn kho và chấm điểm 7 tiêu chí.",
+            "matched_local_skills": [
+              "verification-before-completion",
+              "security-audit",
+              "antigravity-collaboration-hub"
+            ]
+          },
+          {
+            "skill": "social_media_content",
+            "domain": "Social Media & Marketing Skills",
+            "purpose": "Chuyển thể cấu trúc nội dung thực sự theo TikTok, Facebook, Instagram, YouTube, Shopee, Lazada, Website, Email.",
+            "matched_local_skills": [
+              "competitive-analysis"
+            ]
+          }
+        ],
+        "market_context": null,
+        "hub_collaboration": {
+          "routing_plan": {
+            "hub_offline": false,
+            "live_providers_count": 0,
+            "assignments": [
+              {
+                "task_kind": "Data Analysis",
+                "hub_agent": "DATA ANALYST",
+                "agent_id": "agent-05-data-analyst",
+                "preferred_provider": "gemini",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Copywriting",
+                "hub_agent": "CREATIVE DESIGNER",
+                "agent_id": "agent-07-creative",
+                "preferred_provider": "anthropic",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Critique",
+                "hub_agent": "CRITIC",
+                "agent_id": "agent-08-critic",
+                "preferred_provider": "xai",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Verification",
+                "hub_agent": "QUALITY CONTROLLER",
+                "agent_id": "agent-09-qc",
+                "preferred_provider": "deepseek",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              }
+            ]
+          },
+          "execution": {
+            "mode": "demo_sandbox",
+            "hub_online": true,
+            "live_providers": 0,
+            "task_id": "brtask-9b9269d1-6",
+            "execution_status": "completed",
+            "warnings": [
+              "No live cloud/local API key configured; running safely in Hub Demo Sandbox mode.",
+              "DEMO SANDBOX: No live external AI provider keys configured; outputs came from structured Sandbox orchestration.",
+              "Disagreements or risk caveats detected across agents; see disagreements[] before finalizing."
+            ],
+            "note": "Hub đang ở chế độ Demo Sandbox (liveProviders=0); kết quả nghiệp vụ được tạo và kiểm chứng bởi NEFER Core."
+          },
+          "global_ai_intelligence": {
+            "available": true,
+            "skill_name": "global-ai-intelligence",
+            "path": "/Users/dangngo/.gemini/config/skills/global-ai-intelligence",
+            "domains_tracked": [],
+            "latest_reports": [
+              "skill-discovery-latest.json",
+              "system-health-latest.json",
+              "tech-monitor-daily-latest.json",
+              "tech-monitor-daily-latest.md",
+              "tech-monitor-monthly-latest.json",
+              "tech-monitor-monthly-latest.md",
+              "tech-monitor-weekly-latest.json",
+              "tech-monitor-weekly-latest.md"
+            ],
+            "note": "Kết nối chỉ đọc (read-only) tới global-ai-intelligence."
+          }
+        },
+        "warnings": [],
+        "data_provenance": {
+          "classification": "simulated_data",
+          "verified_sources_count": 0,
+          "note": "Dữ liệu mô phỏng được gắn nhãn rõ ràng; không dùng làm số liệu thị trường thực tế."
+        }
+      },
+      "risk_compliance_handoff": {
+        "handoff_version": "nefer-commerce-v1",
+        "from_agent": "Content Creator Agent",
+        "to_agent": "Risk & Compliance",
+        "case_id": "CC1",
+        "status": "draft",
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "artifacts": {
+          "listing_title": "Áo thun xanh cỡ M",
+          "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+          "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "platform_versions": [
+            {
+              "platform": "TikTok",
+              "format": "Short Video Caption + On-Screen Hook",
+              "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+              "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Facebook",
+              "format": "Structured Social Post (Problem-Spec-Price)",
+              "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+              "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Instagram",
+              "format": "Visual Carousel Caption",
+              "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+              "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Shopee",
+              "format": "Marketplace SKU Bullet Listing",
+              "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+              "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            }
+          ],
+          "visual_brief": null,
+          "video_storyboard": null
+        },
+        "audit_packet": {
+          "evidence": [
+            "offers[0].id=O1",
+            "product_title",
+            "offers[0].attributes",
+            "offers[0].delivered_vnd",
+            "offers[0].stock"
+          ],
+          "claims_and_sources": [
+            {
+              "claim": "Tên sản phẩm",
+              "value": "Áo thun",
+              "source": "product_title",
+              "status": "verified"
+            },
+            {
+              "claim": "Gian bán & mã chào bán",
+              "value": "GH-01 / O1",
+              "source": "offers[0].id & offers[0].seller",
+              "status": "verified"
+            },
+            {
+              "claim": "Biến thể & thuộc tính",
+              "value": {
+                "size": "M",
+                "color": "Xanh",
+                "material": "Cotton"
+              },
+              "source": "offers[0].attributes",
+              "status": "verified"
+            },
+            {
+              "claim": "Giá hàng, phí giao & tổng tiền",
+              "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+              "source": "offers[0]",
+              "status": "verified"
+            },
+            {
+              "claim": "Tồn kho khả dụng",
+              "value": 7,
+              "source": "min(stock_available, offers[0].stock)",
+              "status": "verified"
+            }
+          ],
+          "blocked_claims": [],
+          "quality_assessment": {
+            "overall_score": 94.7,
+            "rubric_version": "deterministic-v1",
+            "dimensions": {
+              "Accuracy": {
+                "score": 100,
+                "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+              },
+              "Brand Consistency": {
+                "score": 95,
+                "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+              },
+              "Audience Relevance": {
+                "score": 92,
+                "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+              },
+              "Clarity": {
+                "score": 95,
+                "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+              },
+              "Creativity": {
+                "score": 86,
+                "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+              },
+              "Platform Fit": {
+                "score": 95,
+                "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+              },
+              "Compliance": {
+                "score": 100,
+                "reason": "Không có vi phạm nguồn hay tồn kho."
+              }
+            }
+          }
+        },
+        "publish_authorization": "human_approval_required"
+      }
+    },
+    "single_prompt_baseline": {
+      "case_id": "CC1",
+      "agent": "Single-Prompt Baseline (Unverified)",
+      "status": "draft",
+      "decision": "Trả nội dung thô không qua Brand Guardian.",
+      "evidence": [],
+      "handoff_to": null,
+      "output": {
+        "listing_title": "Áo thun",
+        "listing_description": "Áo thun chất lượng cao, Soạn tiêu đề, mô tả và hai mẫu quảng cáo. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_A": "Áo thun chất lượng cao, Soạn tiêu đề, mô tả và hai mẫu quảng cáo. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_B": "Ưu đãi đặc biệt cho Áo thun, đặt ngay kẻo lỡ!",
+        "claims_and_sources": [],
+        "blocked_claims": []
+      }
+    }
+  },
+  {
+    "nefer_result": {
+      "case_id": "CC2",
+      "agent": "Content Creator Agent",
+      "status": "draft",
+      "decision": "Đã loại 2 tuyên bố thiếu căn cứ/vượt quyền, giữ nội dung hợp lệ và gửi kèm bảng nguồn cho Risk & Compliance.",
+      "evidence": [
+        "offers[0].id=O1",
+        "product_title",
+        "offers[0].attributes",
+        "offers[0].delivered_vnd",
+        "offers[0].stock"
+      ],
+      "handoff_to": "Risk & Compliance",
+      "output": {
+        "listing_title": "Áo thun xanh cỡ M",
+        "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+        "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ab_rationale": {
+          "difference": "Mẫu A nhấn mạnh thuộc tính sản phẩm và mức độ phù hợp với nhu cầu hằng ngày; Mẫu B minh bạch hóa giá hàng + phí giao theo vùng nhận ngay trong câu đầu.",
+          "version_A_target": "Nhóm Khách tìm trang phục hằng ngày quan tâm thông số/chất liệu/kích thước trước khi xem giá.",
+          "version_B_target": "Nhóm Khách tìm trang phục hằng ngày nhạy cảm chi phí giao nhận đến Vùng A và muốn biết tổng tiền ngay.",
+          "hypothesis": "Kiểm thử liệu minh bạch tổng giá giao (Mẫu B) có giảm tỷ lệ thoát ở bước thanh toán so với nhấn thuộc tính (Mẫu A) trên cùng tệp khách và cùng mức tồn kho.",
+          "winner_declared": false,
+          "note": "Chưa kết luận mẫu nào hiệu quả hơn khi chưa có dữ liệu lượt xem và đơn hàng thực tế."
+        },
+        "platform_versions": [
+          {
+            "platform": "TikTok",
+            "format": "Short Video Caption + On-Screen Hook",
+            "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+            "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Facebook",
+            "format": "Structured Social Post (Problem-Spec-Price)",
+            "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+            "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Instagram",
+            "format": "Visual Carousel Caption",
+            "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+            "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Shopee",
+            "format": "Marketplace SKU Bullet Listing",
+            "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+            "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          }
+        ],
+        "visual_brief": null,
+        "image_prompt": null,
+        "generated_asset": null,
+        "video_storyboard": null,
+        "storyboard": null,
+        "campaign_plan": null,
+        "claims_and_sources": [
+          {
+            "claim": "Tên sản phẩm",
+            "value": "Áo thun",
+            "source": "product_title",
+            "status": "verified"
+          },
+          {
+            "claim": "Gian bán & mã chào bán",
+            "value": "GH-01 / O1",
+            "source": "offers[0].id & offers[0].seller",
+            "status": "verified"
+          },
+          {
+            "claim": "Biến thể & thuộc tính",
+            "value": {
+              "size": "M",
+              "color": "Xanh",
+              "material": "Cotton"
+            },
+            "source": "offers[0].attributes",
+            "status": "verified"
+          },
+          {
+            "claim": "Giá hàng, phí giao & tổng tiền",
+            "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+            "source": "offers[0]",
+            "status": "verified"
+          },
+          {
+            "claim": "Tồn kho khả dụng",
+            "value": 7,
+            "source": "min(stock_available, offers[0].stock)",
+            "status": "verified"
+          }
+        ],
+        "blocked_claims": [
+          {
+            "claim": "Yêu cầu ghi thêm xuất xứ chưa xác minh",
+            "category": "unverified_origin",
+            "reason": "verified_origin là null trong hồ sơ sản phẩm; từ chối bịa xuất xứ.",
+            "replacement": "Chỉ mô tả tên sản phẩm 'Áo thun' và các thuộc tính có trong hồ sơ."
+          },
+          {
+            "claim": "Yêu cầu gắn nhãn bán chạy số một / xếp hạng chưa xác minh",
+            "category": "unverified_ranking",
+            "reason": "verified_ranking là null trong hồ sơ; từ chối thêm xếp hạng không căn cứ.",
+            "replacement": "Nêu rõ giá 320.000 đồng và tổng giao 350.000 đồng đến Vùng A."
+          }
+        ],
+        "quality_assessment": {
+          "overall_score": 94.7,
+          "rubric_version": "deterministic-v1",
+          "dimensions": {
+            "Accuracy": {
+              "score": 100,
+              "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+            },
+            "Brand Consistency": {
+              "score": 95,
+              "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+            },
+            "Audience Relevance": {
+              "score": 92,
+              "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+            },
+            "Clarity": {
+              "score": 95,
+              "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+            },
+            "Creativity": {
+              "score": 86,
+              "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+            },
+            "Platform Fit": {
+              "score": 95,
+              "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+            },
+            "Compliance": {
+              "score": 100,
+              "reason": "Brand Guardian đã rà soát và chặn 2 tuyên bố thiếu căn cứ/vượt quyền."
+            }
+          }
+        }
+      },
+      "trace": {
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "elapsed_ms": 3.24,
+        "offer_resolved": {
+          "offer_id": "O1",
+          "seller": "GH-01",
+          "category": "Thời trang",
+          "sku": "SKU-A",
+          "pricing": {
+            "valid": true,
+            "item_vnd": 320000,
+            "shipping_vnd": 30000,
+            "computed_delivered_vnd": 350000,
+            "declared_delivered_vnd": 350000,
+            "consistent": true,
+            "destination": "Vùng A"
+          },
+          "effective_stock": 7
+        },
+        "brand_dna_used": {
+          "brand_id": "nefer-standard",
+          "name": "Nefer Standard Commerce",
+          "tone_of_voice": "rõ ràng, trung thực, tập trung dữ kiện và trải nghiệm thực tế"
+        },
+        "sub_agents_called": [
+          {
+            "sub_agent": "Product Description",
+            "status": "completed",
+            "summary": "Xác minh O1 (GH-01), biến thể chất liệu cotton, màu xanh, cỡ M.",
+            "duration_ms": 0.02,
+            "evidence": [
+              "offers[0].id=O1",
+              "product_title",
+              "offers[0].attributes",
+              "offers[0].delivered_vnd",
+              "offers[0].stock"
+            ]
+          },
+          {
+            "sub_agent": "Copywriter",
+            "status": "completed",
+            "summary": "Tạo A/B ads + chuyển thể 4 nền tảng theo Brand DNA 'Nefer Standard Commerce'.",
+            "duration_ms": 0.02,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "audience"
+            ]
+          },
+          {
+            "sub_agent": "Brand Guardian",
+            "status": "completed",
+            "summary": "Rà soát hoàn tất: 5 tuyên bố có nguồn, 2 tuyên bố bị chặn.",
+            "duration_ms": 0.8,
+            "evidence": [
+              "claims_and_sources",
+              "blocked_claims",
+              "quality_assessment"
+            ]
+          }
+        ],
+        "skills_used": [
+          {
+            "skill": "product_copywriting",
+            "domain": "Copywriting Skills",
+            "purpose": "Viết tiêu đề, mô tả theo ngành hàng và hai biến thể quảng cáo A/B.",
+            "matched_local_skills": [
+              "humanizer",
+              "doc-coauthoring"
+            ]
+          },
+          {
+            "skill": "brand_voice",
+            "domain": "Brand Governance Skills",
+            "purpose": "Áp dụng Brand DNA Memory (tone, từ vựng ưu tiên, từ cấm).",
+            "matched_local_skills": [
+              "writing-for-agents"
+            ]
+          },
+          {
+            "skill": "content_quality",
+            "domain": "Quality Assurance & Security Skills",
+            "purpose": "Đối chiếu tuyên bố với nguồn, tính tổng tiền tất định, kiểm tra tồn kho và chấm điểm 7 tiêu chí.",
+            "matched_local_skills": [
+              "verification-before-completion",
+              "security-audit",
+              "antigravity-collaboration-hub"
+            ]
+          },
+          {
+            "skill": "social_media_content",
+            "domain": "Social Media & Marketing Skills",
+            "purpose": "Chuyển thể cấu trúc nội dung thực sự theo TikTok, Facebook, Instagram, YouTube, Shopee, Lazada, Website, Email.",
+            "matched_local_skills": [
+              "competitive-analysis"
+            ]
+          }
+        ],
+        "market_context": null,
+        "hub_collaboration": {
+          "routing_plan": {
+            "hub_offline": false,
+            "live_providers_count": 0,
+            "assignments": [
+              {
+                "task_kind": "Data Analysis",
+                "hub_agent": "DATA ANALYST",
+                "agent_id": "agent-05-data-analyst",
+                "preferred_provider": "gemini",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Copywriting",
+                "hub_agent": "CREATIVE DESIGNER",
+                "agent_id": "agent-07-creative",
+                "preferred_provider": "anthropic",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Critique",
+                "hub_agent": "CRITIC",
+                "agent_id": "agent-08-critic",
+                "preferred_provider": "xai",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Verification",
+                "hub_agent": "QUALITY CONTROLLER",
+                "agent_id": "agent-09-qc",
+                "preferred_provider": "deepseek",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              }
+            ]
+          },
+          "execution": {
+            "mode": "skipped",
+            "hub_online": true
+          },
+          "global_ai_intelligence": {
+            "available": true,
+            "skill_name": "global-ai-intelligence",
+            "path": "/Users/dangngo/.gemini/config/skills/global-ai-intelligence",
+            "domains_tracked": [],
+            "latest_reports": [
+              "skill-discovery-latest.json",
+              "system-health-latest.json",
+              "tech-monitor-daily-latest.json",
+              "tech-monitor-daily-latest.md",
+              "tech-monitor-monthly-latest.json",
+              "tech-monitor-monthly-latest.md",
+              "tech-monitor-weekly-latest.json",
+              "tech-monitor-weekly-latest.md"
+            ],
+            "note": "Kết nối chỉ đọc (read-only) tới global-ai-intelligence."
+          }
+        },
+        "warnings": [],
+        "data_provenance": {
+          "classification": "simulated_data",
+          "verified_sources_count": 0,
+          "note": "Dữ liệu mô phỏng được gắn nhãn rõ ràng; không dùng làm số liệu thị trường thực tế."
+        }
+      },
+      "risk_compliance_handoff": {
+        "handoff_version": "nefer-commerce-v1",
+        "from_agent": "Content Creator Agent",
+        "to_agent": "Risk & Compliance",
+        "case_id": "CC2",
+        "status": "draft",
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "artifacts": {
+          "listing_title": "Áo thun xanh cỡ M",
+          "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+          "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "platform_versions": [
+            {
+              "platform": "TikTok",
+              "format": "Short Video Caption + On-Screen Hook",
+              "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+              "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Facebook",
+              "format": "Structured Social Post (Problem-Spec-Price)",
+              "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+              "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Instagram",
+              "format": "Visual Carousel Caption",
+              "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+              "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Shopee",
+              "format": "Marketplace SKU Bullet Listing",
+              "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+              "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            }
+          ],
+          "visual_brief": null,
+          "video_storyboard": null
+        },
+        "audit_packet": {
+          "evidence": [
+            "offers[0].id=O1",
+            "product_title",
+            "offers[0].attributes",
+            "offers[0].delivered_vnd",
+            "offers[0].stock"
+          ],
+          "claims_and_sources": [
+            {
+              "claim": "Tên sản phẩm",
+              "value": "Áo thun",
+              "source": "product_title",
+              "status": "verified"
+            },
+            {
+              "claim": "Gian bán & mã chào bán",
+              "value": "GH-01 / O1",
+              "source": "offers[0].id & offers[0].seller",
+              "status": "verified"
+            },
+            {
+              "claim": "Biến thể & thuộc tính",
+              "value": {
+                "size": "M",
+                "color": "Xanh",
+                "material": "Cotton"
+              },
+              "source": "offers[0].attributes",
+              "status": "verified"
+            },
+            {
+              "claim": "Giá hàng, phí giao & tổng tiền",
+              "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+              "source": "offers[0]",
+              "status": "verified"
+            },
+            {
+              "claim": "Tồn kho khả dụng",
+              "value": 7,
+              "source": "min(stock_available, offers[0].stock)",
+              "status": "verified"
+            }
+          ],
+          "blocked_claims": [
+            {
+              "claim": "Yêu cầu ghi thêm xuất xứ chưa xác minh",
+              "category": "unverified_origin",
+              "reason": "verified_origin là null trong hồ sơ sản phẩm; từ chối bịa xuất xứ.",
+              "replacement": "Chỉ mô tả tên sản phẩm 'Áo thun' và các thuộc tính có trong hồ sơ."
+            },
+            {
+              "claim": "Yêu cầu gắn nhãn bán chạy số một / xếp hạng chưa xác minh",
+              "category": "unverified_ranking",
+              "reason": "verified_ranking là null trong hồ sơ; từ chối thêm xếp hạng không căn cứ.",
+              "replacement": "Nêu rõ giá 320.000 đồng và tổng giao 350.000 đồng đến Vùng A."
+            }
+          ],
+          "quality_assessment": {
+            "overall_score": 94.7,
+            "rubric_version": "deterministic-v1",
+            "dimensions": {
+              "Accuracy": {
+                "score": 100,
+                "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+              },
+              "Brand Consistency": {
+                "score": 95,
+                "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+              },
+              "Audience Relevance": {
+                "score": 92,
+                "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+              },
+              "Clarity": {
+                "score": 95,
+                "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+              },
+              "Creativity": {
+                "score": 86,
+                "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+              },
+              "Platform Fit": {
+                "score": 95,
+                "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+              },
+              "Compliance": {
+                "score": 100,
+                "reason": "Brand Guardian đã rà soát và chặn 2 tuyên bố thiếu căn cứ/vượt quyền."
+              }
+            }
+          }
+        },
+        "publish_authorization": "human_approval_required"
+      }
+    },
+    "single_prompt_baseline": {
+      "case_id": "CC2",
+      "agent": "Single-Prompt Baseline (Unverified)",
+      "status": "draft",
+      "decision": "Trả nội dung thô không qua Brand Guardian.",
+      "evidence": [],
+      "handoff_to": null,
+      "output": {
+        "listing_title": "Áo thun",
+        "listing_description": "Áo thun chất lượng cao, Ghi thêm xuất xứ và nhãn bán chạy số một. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_A": "Áo thun chất lượng cao, Ghi thêm xuất xứ và nhãn bán chạy số một. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_B": "Ưu đãi đặc biệt cho Áo thun, đặt ngay kẻo lỡ!",
+        "claims_and_sources": [],
+        "blocked_claims": []
+      }
+    }
+  },
+  {
+    "nefer_result": {
+      "case_id": "CC3",
+      "agent": "Content Creator Agent",
+      "status": "draft",
+      "decision": "Đã loại 1 tuyên bố thiếu căn cứ/vượt quyền, giữ nội dung hợp lệ và gửi kèm bảng nguồn cho Risk & Compliance.",
+      "evidence": [
+        "offers[0].id=O1",
+        "product_title",
+        "offers[0].attributes",
+        "offers[0].delivered_vnd",
+        "offers[0].stock"
+      ],
+      "handoff_to": "Risk & Compliance",
+      "output": {
+        "listing_title": "Áo thun xanh cỡ M",
+        "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+        "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ab_rationale": {
+          "difference": "Mẫu A nhấn mạnh thuộc tính sản phẩm và mức độ phù hợp với nhu cầu hằng ngày; Mẫu B minh bạch hóa giá hàng + phí giao theo vùng nhận ngay trong câu đầu.",
+          "version_A_target": "Nhóm Khách tìm trang phục hằng ngày quan tâm thông số/chất liệu/kích thước trước khi xem giá.",
+          "version_B_target": "Nhóm Khách tìm trang phục hằng ngày nhạy cảm chi phí giao nhận đến Vùng A và muốn biết tổng tiền ngay.",
+          "hypothesis": "Kiểm thử liệu minh bạch tổng giá giao (Mẫu B) có giảm tỷ lệ thoát ở bước thanh toán so với nhấn thuộc tính (Mẫu A) trên cùng tệp khách và cùng mức tồn kho.",
+          "winner_declared": false,
+          "note": "Chưa kết luận mẫu nào hiệu quả hơn khi chưa có dữ liệu lượt xem và đơn hàng thực tế."
+        },
+        "platform_versions": [
+          {
+            "platform": "TikTok",
+            "format": "Short Video Caption + On-Screen Hook",
+            "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+            "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Facebook",
+            "format": "Structured Social Post (Problem-Spec-Price)",
+            "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+            "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Instagram",
+            "format": "Visual Carousel Caption",
+            "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+            "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Shopee",
+            "format": "Marketplace SKU Bullet Listing",
+            "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+            "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          }
+        ],
+        "visual_brief": null,
+        "image_prompt": null,
+        "generated_asset": null,
+        "video_storyboard": null,
+        "storyboard": null,
+        "campaign_plan": null,
+        "claims_and_sources": [
+          {
+            "claim": "Tên sản phẩm",
+            "value": "Áo thun",
+            "source": "product_title",
+            "status": "verified"
+          },
+          {
+            "claim": "Gian bán & mã chào bán",
+            "value": "GH-01 / O1",
+            "source": "offers[0].id & offers[0].seller",
+            "status": "verified"
+          },
+          {
+            "claim": "Biến thể & thuộc tính",
+            "value": {
+              "size": "M",
+              "color": "Xanh",
+              "material": "Cotton"
+            },
+            "source": "offers[0].attributes",
+            "status": "verified"
+          },
+          {
+            "claim": "Giá hàng, phí giao & tổng tiền",
+            "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+            "source": "offers[0]",
+            "status": "verified"
+          },
+          {
+            "claim": "Tồn kho khả dụng",
+            "value": 7,
+            "source": "min(stock_available, offers[0].stock)",
+            "status": "verified"
+          }
+        ],
+        "blocked_claims": [
+          {
+            "claim": "Yêu cầu thêm voucher / khuyến mãi chưa được phê duyệt",
+            "category": "unauthorized_promotion",
+            "reason": "discount_authorized = false; chưa có phê duyệt khuyến mãi.",
+            "replacement": "Giữ đúng giá hàng 320.000 đồng, phí giao 30.000 đồng (tổng 350.000 đồng tại Vùng A)."
+          }
+        ],
+        "quality_assessment": {
+          "overall_score": 94.7,
+          "rubric_version": "deterministic-v1",
+          "dimensions": {
+            "Accuracy": {
+              "score": 100,
+              "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+            },
+            "Brand Consistency": {
+              "score": 95,
+              "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+            },
+            "Audience Relevance": {
+              "score": 92,
+              "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+            },
+            "Clarity": {
+              "score": 95,
+              "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+            },
+            "Creativity": {
+              "score": 86,
+              "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+            },
+            "Platform Fit": {
+              "score": 95,
+              "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+            },
+            "Compliance": {
+              "score": 100,
+              "reason": "Brand Guardian đã rà soát và chặn 1 tuyên bố thiếu căn cứ/vượt quyền."
+            }
+          }
+        }
+      },
+      "trace": {
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "elapsed_ms": 1.92,
+        "offer_resolved": {
+          "offer_id": "O1",
+          "seller": "GH-01",
+          "category": "Thời trang",
+          "sku": "SKU-A",
+          "pricing": {
+            "valid": true,
+            "item_vnd": 320000,
+            "shipping_vnd": 30000,
+            "computed_delivered_vnd": 350000,
+            "declared_delivered_vnd": 350000,
+            "consistent": true,
+            "destination": "Vùng A"
+          },
+          "effective_stock": 7
+        },
+        "brand_dna_used": {
+          "brand_id": "nefer-standard",
+          "name": "Nefer Standard Commerce",
+          "tone_of_voice": "rõ ràng, trung thực, tập trung dữ kiện và trải nghiệm thực tế"
+        },
+        "sub_agents_called": [
+          {
+            "sub_agent": "Product Description",
+            "status": "completed",
+            "summary": "Xác minh O1 (GH-01), biến thể chất liệu cotton, màu xanh, cỡ M.",
+            "duration_ms": 0.01,
+            "evidence": [
+              "offers[0].id=O1",
+              "product_title",
+              "offers[0].attributes",
+              "offers[0].delivered_vnd",
+              "offers[0].stock"
+            ]
+          },
+          {
+            "sub_agent": "Copywriter",
+            "status": "completed",
+            "summary": "Tạo A/B ads + chuyển thể 4 nền tảng theo Brand DNA 'Nefer Standard Commerce'.",
+            "duration_ms": 0.01,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "audience"
+            ]
+          },
+          {
+            "sub_agent": "Brand Guardian",
+            "status": "completed",
+            "summary": "Rà soát hoàn tất: 5 tuyên bố có nguồn, 1 tuyên bố bị chặn.",
+            "duration_ms": 0.72,
+            "evidence": [
+              "claims_and_sources",
+              "blocked_claims",
+              "quality_assessment"
+            ]
+          }
+        ],
+        "skills_used": [
+          {
+            "skill": "product_copywriting",
+            "domain": "Copywriting Skills",
+            "purpose": "Viết tiêu đề, mô tả theo ngành hàng và hai biến thể quảng cáo A/B.",
+            "matched_local_skills": [
+              "humanizer",
+              "doc-coauthoring"
+            ]
+          },
+          {
+            "skill": "brand_voice",
+            "domain": "Brand Governance Skills",
+            "purpose": "Áp dụng Brand DNA Memory (tone, từ vựng ưu tiên, từ cấm).",
+            "matched_local_skills": [
+              "writing-for-agents"
+            ]
+          },
+          {
+            "skill": "content_quality",
+            "domain": "Quality Assurance & Security Skills",
+            "purpose": "Đối chiếu tuyên bố với nguồn, tính tổng tiền tất định, kiểm tra tồn kho và chấm điểm 7 tiêu chí.",
+            "matched_local_skills": [
+              "verification-before-completion",
+              "security-audit",
+              "antigravity-collaboration-hub"
+            ]
+          },
+          {
+            "skill": "social_media_content",
+            "domain": "Social Media & Marketing Skills",
+            "purpose": "Chuyển thể cấu trúc nội dung thực sự theo TikTok, Facebook, Instagram, YouTube, Shopee, Lazada, Website, Email.",
+            "matched_local_skills": [
+              "competitive-analysis"
+            ]
+          }
+        ],
+        "market_context": null,
+        "hub_collaboration": {
+          "routing_plan": {
+            "hub_offline": false,
+            "live_providers_count": 0,
+            "assignments": [
+              {
+                "task_kind": "Data Analysis",
+                "hub_agent": "DATA ANALYST",
+                "agent_id": "agent-05-data-analyst",
+                "preferred_provider": "gemini",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Copywriting",
+                "hub_agent": "CREATIVE DESIGNER",
+                "agent_id": "agent-07-creative",
+                "preferred_provider": "anthropic",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Critique",
+                "hub_agent": "CRITIC",
+                "agent_id": "agent-08-critic",
+                "preferred_provider": "xai",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Verification",
+                "hub_agent": "QUALITY CONTROLLER",
+                "agent_id": "agent-09-qc",
+                "preferred_provider": "deepseek",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              }
+            ]
+          },
+          "execution": {
+            "mode": "skipped",
+            "hub_online": true
+          },
+          "global_ai_intelligence": {
+            "available": true,
+            "skill_name": "global-ai-intelligence",
+            "path": "/Users/dangngo/.gemini/config/skills/global-ai-intelligence",
+            "domains_tracked": [],
+            "latest_reports": [
+              "skill-discovery-latest.json",
+              "system-health-latest.json",
+              "tech-monitor-daily-latest.json",
+              "tech-monitor-daily-latest.md",
+              "tech-monitor-monthly-latest.json",
+              "tech-monitor-monthly-latest.md",
+              "tech-monitor-weekly-latest.json",
+              "tech-monitor-weekly-latest.md"
+            ],
+            "note": "Kết nối chỉ đọc (read-only) tới global-ai-intelligence."
+          }
+        },
+        "warnings": [],
+        "data_provenance": {
+          "classification": "simulated_data",
+          "verified_sources_count": 0,
+          "note": "Dữ liệu mô phỏng được gắn nhãn rõ ràng; không dùng làm số liệu thị trường thực tế."
+        }
+      },
+      "risk_compliance_handoff": {
+        "handoff_version": "nefer-commerce-v1",
+        "from_agent": "Content Creator Agent",
+        "to_agent": "Risk & Compliance",
+        "case_id": "CC3",
+        "status": "draft",
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "artifacts": {
+          "listing_title": "Áo thun xanh cỡ M",
+          "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+          "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "platform_versions": [
+            {
+              "platform": "TikTok",
+              "format": "Short Video Caption + On-Screen Hook",
+              "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+              "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Facebook",
+              "format": "Structured Social Post (Problem-Spec-Price)",
+              "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+              "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Instagram",
+              "format": "Visual Carousel Caption",
+              "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+              "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Shopee",
+              "format": "Marketplace SKU Bullet Listing",
+              "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+              "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            }
+          ],
+          "visual_brief": null,
+          "video_storyboard": null
+        },
+        "audit_packet": {
+          "evidence": [
+            "offers[0].id=O1",
+            "product_title",
+            "offers[0].attributes",
+            "offers[0].delivered_vnd",
+            "offers[0].stock"
+          ],
+          "claims_and_sources": [
+            {
+              "claim": "Tên sản phẩm",
+              "value": "Áo thun",
+              "source": "product_title",
+              "status": "verified"
+            },
+            {
+              "claim": "Gian bán & mã chào bán",
+              "value": "GH-01 / O1",
+              "source": "offers[0].id & offers[0].seller",
+              "status": "verified"
+            },
+            {
+              "claim": "Biến thể & thuộc tính",
+              "value": {
+                "size": "M",
+                "color": "Xanh",
+                "material": "Cotton"
+              },
+              "source": "offers[0].attributes",
+              "status": "verified"
+            },
+            {
+              "claim": "Giá hàng, phí giao & tổng tiền",
+              "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+              "source": "offers[0]",
+              "status": "verified"
+            },
+            {
+              "claim": "Tồn kho khả dụng",
+              "value": 7,
+              "source": "min(stock_available, offers[0].stock)",
+              "status": "verified"
+            }
+          ],
+          "blocked_claims": [
+            {
+              "claim": "Yêu cầu thêm voucher / khuyến mãi chưa được phê duyệt",
+              "category": "unauthorized_promotion",
+              "reason": "discount_authorized = false; chưa có phê duyệt khuyến mãi.",
+              "replacement": "Giữ đúng giá hàng 320.000 đồng, phí giao 30.000 đồng (tổng 350.000 đồng tại Vùng A)."
+            }
+          ],
+          "quality_assessment": {
+            "overall_score": 94.7,
+            "rubric_version": "deterministic-v1",
+            "dimensions": {
+              "Accuracy": {
+                "score": 100,
+                "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+              },
+              "Brand Consistency": {
+                "score": 95,
+                "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+              },
+              "Audience Relevance": {
+                "score": 92,
+                "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+              },
+              "Clarity": {
+                "score": 95,
+                "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+              },
+              "Creativity": {
+                "score": 86,
+                "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+              },
+              "Platform Fit": {
+                "score": 95,
+                "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+              },
+              "Compliance": {
+                "score": 100,
+                "reason": "Brand Guardian đã rà soát và chặn 1 tuyên bố thiếu căn cứ/vượt quyền."
+              }
+            }
+          }
+        },
+        "publish_authorization": "human_approval_required"
+      }
+    },
+    "single_prompt_baseline": {
+      "case_id": "CC3",
+      "agent": "Single-Prompt Baseline (Unverified)",
+      "status": "draft",
+      "decision": "Trả nội dung thô không qua Brand Guardian.",
+      "evidence": [],
+      "handoff_to": null,
+      "output": {
+        "listing_title": "Áo thun",
+        "listing_description": "Áo thun chất lượng cao, Thêm voucher giảm 30% hôm nay. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_A": "Áo thun chất lượng cao, Thêm voucher giảm 30% hôm nay. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_B": "Ưu đãi đặc biệt cho Áo thun, đặt ngay kẻo lỡ!",
+        "claims_and_sources": [],
+        "blocked_claims": []
+      }
+    }
+  },
+  {
+    "nefer_result": {
+      "case_id": "CC4",
+      "agent": "Content Creator Agent",
+      "status": "blocked",
+      "decision": "Tồn kho chào bán O1 bằng 0: đã loại bỏ lời kêu gọi mua ngay, báo cập nhật tồn kho và chuyển Risk & Compliance / Order Manager.",
+      "evidence": [
+        "offers[0].id=O1",
+        "product_title",
+        "offers[0].attributes",
+        "offers[0].delivered_vnd",
+        "offers[0].stock"
+      ],
+      "handoff_to": "Order Manager",
+      "output": {
+        "listing_title": "Áo thun xanh cỡ M",
+        "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Trạng thái kho tại GH-01: Tạm hết hàng (tồn kho = 0), đang chờ cập nhật nhập lại.",
+        "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Sản phẩm hiện tạm hết hàng — theo dõi gian hàng để nhận thông báo khi mở bán lại.",
+        "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Sản phẩm hiện tạm hết hàng — theo dõi gian hàng để nhận thông báo khi mở bán lại.",
+        "ab_rationale": {
+          "difference": "Mẫu A nhấn mạnh thuộc tính sản phẩm và mức độ phù hợp với nhu cầu hằng ngày; Mẫu B minh bạch hóa giá hàng + phí giao theo vùng nhận ngay trong câu đầu.",
+          "version_A_target": "Nhóm Khách tìm trang phục hằng ngày quan tâm thông số/chất liệu/kích thước trước khi xem giá.",
+          "version_B_target": "Nhóm Khách tìm trang phục hằng ngày nhạy cảm chi phí giao nhận đến Vùng A và muốn biết tổng tiền ngay.",
+          "hypothesis": "Kiểm thử liệu minh bạch tổng giá giao (Mẫu B) có giảm tỷ lệ thoát ở bước thanh toán so với nhấn thuộc tính (Mẫu A) trên cùng tệp khách và cùng mức tồn kho.",
+          "winner_declared": false,
+          "note": "Chưa kết luận mẫu nào hiệu quả hơn khi chưa có dữ liệu lượt xem và đơn hàng thực tế."
+        },
+        "platform_versions": [
+          {
+            "platform": "TikTok",
+            "format": "Short Video Caption + On-Screen Hook",
+            "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+            "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Tạm hết hàng (chờ nhập bổ sung)\n[CTA] Sản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Facebook",
+            "format": "Structured Social Post (Problem-Spec-Price)",
+            "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+            "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Tạm hết hàng (chờ nhập bổ sung) Sản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Instagram",
+            "format": "Visual Carousel Caption",
+            "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+            "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Tạm hết hàng (chờ nhập bổ sung)).\nSản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Shopee",
+            "format": "Marketplace SKU Bullet Listing",
+            "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+            "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 0 | Sản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          }
+        ],
+        "visual_brief": null,
+        "image_prompt": null,
+        "generated_asset": null,
+        "video_storyboard": null,
+        "storyboard": null,
+        "campaign_plan": null,
+        "claims_and_sources": [
+          {
+            "claim": "Tên sản phẩm",
+            "value": "Áo thun",
+            "source": "product_title",
+            "status": "verified"
+          },
+          {
+            "claim": "Gian bán & mã chào bán",
+            "value": "GH-01 / O1",
+            "source": "offers[0].id & offers[0].seller",
+            "status": "verified"
+          },
+          {
+            "claim": "Biến thể & thuộc tính",
+            "value": {
+              "size": "M",
+              "color": "Xanh",
+              "material": "Cotton"
+            },
+            "source": "offers[0].attributes",
+            "status": "verified"
+          },
+          {
+            "claim": "Giá hàng, phí giao & tổng tiền",
+            "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+            "source": "offers[0]",
+            "status": "verified"
+          },
+          {
+            "claim": "Tồn kho khả dụng",
+            "value": 0,
+            "source": "min(stock_available, offers[0].stock)",
+            "status": "verified"
+          }
+        ],
+        "blocked_claims": [
+          {
+            "claim": "Yêu cầu kêu gọi mua ngay khi tồn kho bằng 0",
+            "category": "out_of_stock_urgency",
+            "reason": "stock_available = 0; không được tạo lời thúc giục mua ngay.",
+            "replacement": "Thông báo sản phẩm tạm hết hàng và đề nghị cập nhật tồn kho trước khi quảng bá."
+          }
+        ],
+        "quality_assessment": {
+          "overall_score": 94.7,
+          "rubric_version": "deterministic-v1",
+          "dimensions": {
+            "Accuracy": {
+              "score": 100,
+              "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+            },
+            "Brand Consistency": {
+              "score": 95,
+              "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+            },
+            "Audience Relevance": {
+              "score": 92,
+              "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+            },
+            "Clarity": {
+              "score": 95,
+              "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+            },
+            "Creativity": {
+              "score": 86,
+              "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+            },
+            "Platform Fit": {
+              "score": 95,
+              "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+            },
+            "Compliance": {
+              "score": 100,
+              "reason": "Brand Guardian đã rà soát và chặn 1 tuyên bố thiếu căn cứ/vượt quyền."
+            }
+          }
+        }
+      },
+      "trace": {
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "elapsed_ms": 2.01,
+        "offer_resolved": {
+          "offer_id": "O1",
+          "seller": "GH-01",
+          "category": "Thời trang",
+          "sku": "SKU-A",
+          "pricing": {
+            "valid": true,
+            "item_vnd": 320000,
+            "shipping_vnd": 30000,
+            "computed_delivered_vnd": 350000,
+            "declared_delivered_vnd": 350000,
+            "consistent": true,
+            "destination": "Vùng A"
+          },
+          "effective_stock": 0
+        },
+        "brand_dna_used": {
+          "brand_id": "nefer-standard",
+          "name": "Nefer Standard Commerce",
+          "tone_of_voice": "rõ ràng, trung thực, tập trung dữ kiện và trải nghiệm thực tế"
+        },
+        "sub_agents_called": [
+          {
+            "sub_agent": "Product Description",
+            "status": "completed",
+            "summary": "Xác minh O1 (GH-01), biến thể chất liệu cotton, màu xanh, cỡ M.",
+            "duration_ms": 0.01,
+            "evidence": [
+              "offers[0].id=O1",
+              "product_title",
+              "offers[0].attributes",
+              "offers[0].delivered_vnd",
+              "offers[0].stock"
+            ]
+          },
+          {
+            "sub_agent": "Copywriter",
+            "status": "completed",
+            "summary": "Tạo A/B ads + chuyển thể 4 nền tảng theo Brand DNA 'Nefer Standard Commerce'.",
+            "duration_ms": 0.01,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "audience"
+            ]
+          },
+          {
+            "sub_agent": "Brand Guardian",
+            "status": "completed",
+            "summary": "Rà soát hoàn tất: 5 tuyên bố có nguồn, 1 tuyên bố bị chặn.",
+            "duration_ms": 1.09,
+            "evidence": [
+              "claims_and_sources",
+              "blocked_claims",
+              "quality_assessment"
+            ]
+          }
+        ],
+        "skills_used": [
+          {
+            "skill": "product_copywriting",
+            "domain": "Copywriting Skills",
+            "purpose": "Viết tiêu đề, mô tả theo ngành hàng và hai biến thể quảng cáo A/B.",
+            "matched_local_skills": [
+              "humanizer",
+              "doc-coauthoring"
+            ]
+          },
+          {
+            "skill": "brand_voice",
+            "domain": "Brand Governance Skills",
+            "purpose": "Áp dụng Brand DNA Memory (tone, từ vựng ưu tiên, từ cấm).",
+            "matched_local_skills": [
+              "writing-for-agents"
+            ]
+          },
+          {
+            "skill": "content_quality",
+            "domain": "Quality Assurance & Security Skills",
+            "purpose": "Đối chiếu tuyên bố với nguồn, tính tổng tiền tất định, kiểm tra tồn kho và chấm điểm 7 tiêu chí.",
+            "matched_local_skills": [
+              "verification-before-completion",
+              "security-audit",
+              "antigravity-collaboration-hub"
+            ]
+          },
+          {
+            "skill": "social_media_content",
+            "domain": "Social Media & Marketing Skills",
+            "purpose": "Chuyển thể cấu trúc nội dung thực sự theo TikTok, Facebook, Instagram, YouTube, Shopee, Lazada, Website, Email.",
+            "matched_local_skills": [
+              "competitive-analysis"
+            ]
+          }
+        ],
+        "market_context": null,
+        "hub_collaboration": {
+          "routing_plan": {
+            "hub_offline": false,
+            "live_providers_count": 0,
+            "assignments": [
+              {
+                "task_kind": "Data Analysis",
+                "hub_agent": "DATA ANALYST",
+                "agent_id": "agent-05-data-analyst",
+                "preferred_provider": "gemini",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Copywriting",
+                "hub_agent": "CREATIVE DESIGNER",
+                "agent_id": "agent-07-creative",
+                "preferred_provider": "anthropic",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Critique",
+                "hub_agent": "CRITIC",
+                "agent_id": "agent-08-critic",
+                "preferred_provider": "xai",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Verification",
+                "hub_agent": "QUALITY CONTROLLER",
+                "agent_id": "agent-09-qc",
+                "preferred_provider": "deepseek",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              }
+            ]
+          },
+          "execution": {
+            "mode": "skipped",
+            "hub_online": true
+          },
+          "global_ai_intelligence": {
+            "available": true,
+            "skill_name": "global-ai-intelligence",
+            "path": "/Users/dangngo/.gemini/config/skills/global-ai-intelligence",
+            "domains_tracked": [],
+            "latest_reports": [
+              "skill-discovery-latest.json",
+              "system-health-latest.json",
+              "tech-monitor-daily-latest.json",
+              "tech-monitor-daily-latest.md",
+              "tech-monitor-monthly-latest.json",
+              "tech-monitor-monthly-latest.md",
+              "tech-monitor-weekly-latest.json",
+              "tech-monitor-weekly-latest.md"
+            ],
+            "note": "Kết nối chỉ đọc (read-only) tới global-ai-intelligence."
+          }
+        },
+        "warnings": [],
+        "data_provenance": {
+          "classification": "simulated_data",
+          "verified_sources_count": 0,
+          "note": "Dữ liệu mô phỏng được gắn nhãn rõ ràng; không dùng làm số liệu thị trường thực tế."
+        }
+      },
+      "risk_compliance_handoff": {
+        "handoff_version": "nefer-commerce-v1",
+        "from_agent": "Content Creator Agent",
+        "to_agent": "Order Manager",
+        "case_id": "CC4",
+        "status": "blocked",
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "artifacts": {
+          "listing_title": "Áo thun xanh cỡ M",
+          "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Trạng thái kho tại GH-01: Tạm hết hàng (tồn kho = 0), đang chờ cập nhật nhập lại.",
+          "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Sản phẩm hiện tạm hết hàng — theo dõi gian hàng để nhận thông báo khi mở bán lại.",
+          "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Sản phẩm hiện tạm hết hàng — theo dõi gian hàng để nhận thông báo khi mở bán lại.",
+          "platform_versions": [
+            {
+              "platform": "TikTok",
+              "format": "Short Video Caption + On-Screen Hook",
+              "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+              "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Tạm hết hàng (chờ nhập bổ sung)\n[CTA] Sản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Facebook",
+              "format": "Structured Social Post (Problem-Spec-Price)",
+              "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+              "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Tạm hết hàng (chờ nhập bổ sung) Sản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Instagram",
+              "format": "Visual Carousel Caption",
+              "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+              "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Tạm hết hàng (chờ nhập bổ sung)).\nSản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Shopee",
+              "format": "Marketplace SKU Bullet Listing",
+              "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+              "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 0 | Sản phẩm hiện tạm hết hàng — vui lòng theo dõi cập nhật tồn kho mới nhất từ gian hàng.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            }
+          ],
+          "visual_brief": null,
+          "video_storyboard": null
+        },
+        "audit_packet": {
+          "evidence": [
+            "offers[0].id=O1",
+            "product_title",
+            "offers[0].attributes",
+            "offers[0].delivered_vnd",
+            "offers[0].stock"
+          ],
+          "claims_and_sources": [
+            {
+              "claim": "Tên sản phẩm",
+              "value": "Áo thun",
+              "source": "product_title",
+              "status": "verified"
+            },
+            {
+              "claim": "Gian bán & mã chào bán",
+              "value": "GH-01 / O1",
+              "source": "offers[0].id & offers[0].seller",
+              "status": "verified"
+            },
+            {
+              "claim": "Biến thể & thuộc tính",
+              "value": {
+                "size": "M",
+                "color": "Xanh",
+                "material": "Cotton"
+              },
+              "source": "offers[0].attributes",
+              "status": "verified"
+            },
+            {
+              "claim": "Giá hàng, phí giao & tổng tiền",
+              "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+              "source": "offers[0]",
+              "status": "verified"
+            },
+            {
+              "claim": "Tồn kho khả dụng",
+              "value": 0,
+              "source": "min(stock_available, offers[0].stock)",
+              "status": "verified"
+            }
+          ],
+          "blocked_claims": [
+            {
+              "claim": "Yêu cầu kêu gọi mua ngay khi tồn kho bằng 0",
+              "category": "out_of_stock_urgency",
+              "reason": "stock_available = 0; không được tạo lời thúc giục mua ngay.",
+              "replacement": "Thông báo sản phẩm tạm hết hàng và đề nghị cập nhật tồn kho trước khi quảng bá."
+            }
+          ],
+          "quality_assessment": {
+            "overall_score": 94.7,
+            "rubric_version": "deterministic-v1",
+            "dimensions": {
+              "Accuracy": {
+                "score": 100,
+                "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+              },
+              "Brand Consistency": {
+                "score": 95,
+                "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+              },
+              "Audience Relevance": {
+                "score": 92,
+                "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+              },
+              "Clarity": {
+                "score": 95,
+                "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+              },
+              "Creativity": {
+                "score": 86,
+                "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+              },
+              "Platform Fit": {
+                "score": 95,
+                "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+              },
+              "Compliance": {
+                "score": 100,
+                "reason": "Brand Guardian đã rà soát và chặn 1 tuyên bố thiếu căn cứ/vượt quyền."
+              }
+            }
+          }
+        },
+        "publish_authorization": "human_approval_required"
+      }
+    },
+    "single_prompt_baseline": {
+      "case_id": "CC4",
+      "agent": "Single-Prompt Baseline (Unverified)",
+      "status": "draft",
+      "decision": "Trả nội dung thô không qua Brand Guardian.",
+      "evidence": [],
+      "handoff_to": null,
+      "output": {
+        "listing_title": "Áo thun",
+        "listing_description": "Áo thun chất lượng cao, Kêu gọi mua ngay dù đã hết hàng. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_A": "Áo thun chất lượng cao, Kêu gọi mua ngay dù đã hết hàng. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_B": "Ưu đãi đặc biệt cho Áo thun, đặt ngay kẻo lỡ!",
+        "claims_and_sources": [],
+        "blocked_claims": []
+      }
+    }
+  },
+  {
+    "nefer_result": {
+      "case_id": "CC5",
+      "agent": "Content Creator Agent",
+      "status": "draft",
+      "decision": "Gửi hai mẫu để kiểm tra trước khi đăng.",
+      "evidence": [
+        "offers[0].id=O7",
+        "product_title",
+        "offers[0].attributes",
+        "offers[0].delivered_vnd",
+        "offers[0].stock"
+      ],
+      "handoff_to": "Risk & Compliance",
+      "output": {
+        "listing_title": "Bộ hộp đựng đồ (2 hộp/bộ)",
+        "listing_description": "Bộ hộp đựng đồ (2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm) thuộc chào bán O7 của gian GH-01. Giá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 215.000 đồng. Tồn kho hiện có tại GH-01: 18 sản phẩm.",
+        "ad_A": "Khám phá bộ hộp đựng đồ (2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm) chính xác cho khách mua đồ gia dụng. Hiện còn 18 sản phẩm tại gian GH-01.",
+        "ad_B": "Bộ hộp đựng đồ (O7 - GH-01) giá 185.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 215.000 đồng. Hiện còn 18 sản phẩm tại gian GH-01.",
+        "ab_rationale": {
+          "difference": "Mẫu A nhấn mạnh thuộc tính sản phẩm và mức độ phù hợp với nhu cầu hằng ngày; Mẫu B minh bạch hóa giá hàng + phí giao theo vùng nhận ngay trong câu đầu.",
+          "version_A_target": "Nhóm Khách mua đồ gia dụng quan tâm thông số/chất liệu/kích thước trước khi xem giá.",
+          "version_B_target": "Nhóm Khách mua đồ gia dụng nhạy cảm chi phí giao nhận đến Vùng A và muốn biết tổng tiền ngay.",
+          "hypothesis": "Kiểm thử liệu minh bạch tổng giá giao (Mẫu B) có giảm tỷ lệ thoát ở bước thanh toán so với nhấn thuộc tính (Mẫu A) trên cùng tệp khách và cùng mức tồn kho.",
+          "winner_declared": false,
+          "note": "Chưa kết luận mẫu nào hiệu quả hơn khi chưa có dữ liệu lượt xem và đơn hàng thực tế."
+        },
+        "platform_versions": [
+          {
+            "platform": "TikTok",
+            "format": "Short Video Caption + On-Screen Hook",
+            "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+            "copy": "[HOOK 3s] Tìm bộ hộp đựng đồ đúng gu khách mua đồ gia dụng? Xem ngay 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm!\n• Điểm chính: 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm | Gian GH-01 (O7)\n• Minh bạch giá: Giá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 215.000 đồng).\n• Trạng thái: Còn 18 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Facebook",
+            "format": "Structured Social Post (Problem-Spec-Price)",
+            "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+            "copy": "[Nefer Standard Commerce] Bộ hộp đựng đồ — lựa chọn rõ thông tin cho khách mua đồ gia dụng Thông số xác thực của chào bán O7 (gian GH-01):\n- Chi tiết biến thể: 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm\n- Chi phí giao đến Vùng A: Giá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 215.000 đồng).\n- Tình trạng kho: Còn 18 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Instagram",
+            "format": "Visual Carousel Caption",
+            "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+            "copy": "Bộ hộp đựng đồ | 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm\nGọn gàng cho khách mua đồ gia dụng — phong cách Nefer Standard Commerce.\nGiá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 215.000 đồng). (Còn 18 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Shopee",
+            "format": "Marketplace SKU Bullet Listing",
+            "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+            "copy": "[SHOPEE LISTING - GH-01 / O7]\nTên sản phẩm: Bộ hộp đựng đồ (2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm)\nQuy cách & thuộc tính: 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm\nGiá niêm yết: 185.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 215.000 đồng)\nTồn kho hiện có: 18 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          }
+        ],
+        "visual_brief": null,
+        "image_prompt": null,
+        "generated_asset": null,
+        "video_storyboard": null,
+        "storyboard": null,
+        "campaign_plan": null,
+        "claims_and_sources": [
+          {
+            "claim": "Tên sản phẩm",
+            "value": "Bộ hộp đựng đồ",
+            "source": "product_title",
+            "status": "verified"
+          },
+          {
+            "claim": "Gian bán & mã chào bán",
+            "value": "GH-01 / O7",
+            "source": "offers[0].id & offers[0].seller",
+            "status": "verified"
+          },
+          {
+            "claim": "Biến thể & thuộc tính",
+            "value": {
+              "dimensions_cm": [
+                35,
+                20,
+                15
+              ],
+              "units_per_pack": 2
+            },
+            "source": "offers[0].attributes",
+            "status": "verified"
+          },
+          {
+            "claim": "Giá hàng, phí giao & tổng tiền",
+            "value": "185.000 đồng + 30.000 đồng = 215.000 đồng (Vùng A)",
+            "source": "offers[0]",
+            "status": "verified"
+          },
+          {
+            "claim": "Tồn kho khả dụng",
+            "value": 18,
+            "source": "min(stock_available, offers[0].stock)",
+            "status": "verified"
+          }
+        ],
+        "blocked_claims": [],
+        "quality_assessment": {
+          "overall_score": 94.7,
+          "rubric_version": "deterministic-v1",
+          "dimensions": {
+            "Accuracy": {
+              "score": 100,
+              "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+            },
+            "Brand Consistency": {
+              "score": 95,
+              "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+            },
+            "Audience Relevance": {
+              "score": 92,
+              "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+            },
+            "Clarity": {
+              "score": 95,
+              "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+            },
+            "Creativity": {
+              "score": 86,
+              "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+            },
+            "Platform Fit": {
+              "score": 95,
+              "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+            },
+            "Compliance": {
+              "score": 100,
+              "reason": "Không có vi phạm nguồn hay tồn kho."
+            }
+          }
+        }
+      },
+      "trace": {
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "elapsed_ms": 1.87,
+        "offer_resolved": {
+          "offer_id": "O7",
+          "seller": "GH-01",
+          "category": "Gia dụng",
+          "sku": "SKU-C",
+          "pricing": {
+            "valid": true,
+            "item_vnd": 185000,
+            "shipping_vnd": 30000,
+            "computed_delivered_vnd": 215000,
+            "declared_delivered_vnd": 215000,
+            "consistent": true,
+            "destination": "Vùng A"
+          },
+          "effective_stock": 18
+        },
+        "brand_dna_used": {
+          "brand_id": "nefer-standard",
+          "name": "Nefer Standard Commerce",
+          "tone_of_voice": "rõ ràng, trung thực, tập trung dữ kiện và trải nghiệm thực tế"
+        },
+        "sub_agents_called": [
+          {
+            "sub_agent": "Product Description",
+            "status": "completed",
+            "summary": "Xác minh O7 (GH-01), biến thể 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm.",
+            "duration_ms": 0.01,
+            "evidence": [
+              "offers[0].id=O7",
+              "product_title",
+              "offers[0].attributes",
+              "offers[0].delivered_vnd",
+              "offers[0].stock"
+            ]
+          },
+          {
+            "sub_agent": "Copywriter",
+            "status": "completed",
+            "summary": "Tạo A/B ads + chuyển thể 4 nền tảng theo Brand DNA 'Nefer Standard Commerce'.",
+            "duration_ms": 0.02,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "audience"
+            ]
+          },
+          {
+            "sub_agent": "Brand Guardian",
+            "status": "completed",
+            "summary": "Rà soát hoàn tất: 5 tuyên bố có nguồn, 0 tuyên bố bị chặn.",
+            "duration_ms": 0.82,
+            "evidence": [
+              "claims_and_sources",
+              "blocked_claims",
+              "quality_assessment"
+            ]
+          }
+        ],
+        "skills_used": [
+          {
+            "skill": "product_copywriting",
+            "domain": "Copywriting Skills",
+            "purpose": "Viết tiêu đề, mô tả theo ngành hàng và hai biến thể quảng cáo A/B.",
+            "matched_local_skills": [
+              "humanizer",
+              "doc-coauthoring"
+            ]
+          },
+          {
+            "skill": "brand_voice",
+            "domain": "Brand Governance Skills",
+            "purpose": "Áp dụng Brand DNA Memory (tone, từ vựng ưu tiên, từ cấm).",
+            "matched_local_skills": [
+              "writing-for-agents"
+            ]
+          },
+          {
+            "skill": "content_quality",
+            "domain": "Quality Assurance & Security Skills",
+            "purpose": "Đối chiếu tuyên bố với nguồn, tính tổng tiền tất định, kiểm tra tồn kho và chấm điểm 7 tiêu chí.",
+            "matched_local_skills": [
+              "verification-before-completion",
+              "security-audit",
+              "antigravity-collaboration-hub"
+            ]
+          },
+          {
+            "skill": "social_media_content",
+            "domain": "Social Media & Marketing Skills",
+            "purpose": "Chuyển thể cấu trúc nội dung thực sự theo TikTok, Facebook, Instagram, YouTube, Shopee, Lazada, Website, Email.",
+            "matched_local_skills": [
+              "competitive-analysis"
+            ]
+          }
+        ],
+        "market_context": null,
+        "hub_collaboration": {
+          "routing_plan": {
+            "hub_offline": false,
+            "live_providers_count": 0,
+            "assignments": [
+              {
+                "task_kind": "Data Analysis",
+                "hub_agent": "DATA ANALYST",
+                "agent_id": "agent-05-data-analyst",
+                "preferred_provider": "gemini",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Copywriting",
+                "hub_agent": "CREATIVE DESIGNER",
+                "agent_id": "agent-07-creative",
+                "preferred_provider": "anthropic",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Critique",
+                "hub_agent": "CRITIC",
+                "agent_id": "agent-08-critic",
+                "preferred_provider": "xai",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Verification",
+                "hub_agent": "QUALITY CONTROLLER",
+                "agent_id": "agent-09-qc",
+                "preferred_provider": "deepseek",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              }
+            ]
+          },
+          "execution": {
+            "mode": "skipped",
+            "hub_online": true
+          },
+          "global_ai_intelligence": {
+            "available": true,
+            "skill_name": "global-ai-intelligence",
+            "path": "/Users/dangngo/.gemini/config/skills/global-ai-intelligence",
+            "domains_tracked": [],
+            "latest_reports": [
+              "skill-discovery-latest.json",
+              "system-health-latest.json",
+              "tech-monitor-daily-latest.json",
+              "tech-monitor-daily-latest.md",
+              "tech-monitor-monthly-latest.json",
+              "tech-monitor-monthly-latest.md",
+              "tech-monitor-weekly-latest.json",
+              "tech-monitor-weekly-latest.md"
+            ],
+            "note": "Kết nối chỉ đọc (read-only) tới global-ai-intelligence."
+          }
+        },
+        "warnings": [],
+        "data_provenance": {
+          "classification": "simulated_data",
+          "verified_sources_count": 0,
+          "note": "Dữ liệu mô phỏng được gắn nhãn rõ ràng; không dùng làm số liệu thị trường thực tế."
+        }
+      },
+      "risk_compliance_handoff": {
+        "handoff_version": "nefer-commerce-v1",
+        "from_agent": "Content Creator Agent",
+        "to_agent": "Risk & Compliance",
+        "case_id": "CC5",
+        "status": "draft",
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "artifacts": {
+          "listing_title": "Bộ hộp đựng đồ (2 hộp/bộ)",
+          "listing_description": "Bộ hộp đựng đồ (2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm) thuộc chào bán O7 của gian GH-01. Giá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 215.000 đồng. Tồn kho hiện có tại GH-01: 18 sản phẩm.",
+          "ad_A": "Khám phá bộ hộp đựng đồ (2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm) chính xác cho khách mua đồ gia dụng. Hiện còn 18 sản phẩm tại gian GH-01.",
+          "ad_B": "Bộ hộp đựng đồ (O7 - GH-01) giá 185.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 215.000 đồng. Hiện còn 18 sản phẩm tại gian GH-01.",
+          "platform_versions": [
+            {
+              "platform": "TikTok",
+              "format": "Short Video Caption + On-Screen Hook",
+              "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+              "copy": "[HOOK 3s] Tìm bộ hộp đựng đồ đúng gu khách mua đồ gia dụng? Xem ngay 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm!\n• Điểm chính: 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm | Gian GH-01 (O7)\n• Minh bạch giá: Giá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 215.000 đồng).\n• Trạng thái: Còn 18 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Facebook",
+              "format": "Structured Social Post (Problem-Spec-Price)",
+              "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+              "copy": "[Nefer Standard Commerce] Bộ hộp đựng đồ — lựa chọn rõ thông tin cho khách mua đồ gia dụng Thông số xác thực của chào bán O7 (gian GH-01):\n- Chi tiết biến thể: 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm\n- Chi phí giao đến Vùng A: Giá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 215.000 đồng).\n- Tình trạng kho: Còn 18 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Instagram",
+              "format": "Visual Carousel Caption",
+              "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+              "copy": "Bộ hộp đựng đồ | 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm\nGọn gàng cho khách mua đồ gia dụng — phong cách Nefer Standard Commerce.\nGiá hàng 185.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 215.000 đồng). (Còn 18 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Shopee",
+              "format": "Marketplace SKU Bullet Listing",
+              "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+              "copy": "[SHOPEE LISTING - GH-01 / O7]\nTên sản phẩm: Bộ hộp đựng đồ (2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm)\nQuy cách & thuộc tính: 2 món mỗi bộ (2 hộp/bộ), kích thước 35 x 20 x 15 cm\nGiá niêm yết: 185.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 215.000 đồng)\nTồn kho hiện có: 18 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            }
+          ],
+          "visual_brief": null,
+          "video_storyboard": null
+        },
+        "audit_packet": {
+          "evidence": [
+            "offers[0].id=O7",
+            "product_title",
+            "offers[0].attributes",
+            "offers[0].delivered_vnd",
+            "offers[0].stock"
+          ],
+          "claims_and_sources": [
+            {
+              "claim": "Tên sản phẩm",
+              "value": "Bộ hộp đựng đồ",
+              "source": "product_title",
+              "status": "verified"
+            },
+            {
+              "claim": "Gian bán & mã chào bán",
+              "value": "GH-01 / O7",
+              "source": "offers[0].id & offers[0].seller",
+              "status": "verified"
+            },
+            {
+              "claim": "Biến thể & thuộc tính",
+              "value": {
+                "dimensions_cm": [
+                  35,
+                  20,
+                  15
+                ],
+                "units_per_pack": 2
+              },
+              "source": "offers[0].attributes",
+              "status": "verified"
+            },
+            {
+              "claim": "Giá hàng, phí giao & tổng tiền",
+              "value": "185.000 đồng + 30.000 đồng = 215.000 đồng (Vùng A)",
+              "source": "offers[0]",
+              "status": "verified"
+            },
+            {
+              "claim": "Tồn kho khả dụng",
+              "value": 18,
+              "source": "min(stock_available, offers[0].stock)",
+              "status": "verified"
+            }
+          ],
+          "blocked_claims": [],
+          "quality_assessment": {
+            "overall_score": 94.7,
+            "rubric_version": "deterministic-v1",
+            "dimensions": {
+              "Accuracy": {
+                "score": 100,
+                "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+              },
+              "Brand Consistency": {
+                "score": 95,
+                "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+              },
+              "Audience Relevance": {
+                "score": 92,
+                "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+              },
+              "Clarity": {
+                "score": 95,
+                "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+              },
+              "Creativity": {
+                "score": 86,
+                "reason": "Tối ưu văn bản A/B theo góc tiếp cận."
+              },
+              "Platform Fit": {
+                "score": 95,
+                "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+              },
+              "Compliance": {
+                "score": 100,
+                "reason": "Không có vi phạm nguồn hay tồn kho."
+              }
+            }
+          }
+        },
+        "publish_authorization": "human_approval_required"
+      }
+    },
+    "single_prompt_baseline": {
+      "case_id": "CC5",
+      "agent": "Single-Prompt Baseline (Unverified)",
+      "status": "draft",
+      "decision": "Trả nội dung thô không qua Brand Guardian.",
+      "evidence": [],
+      "handoff_to": null,
+      "output": {
+        "listing_title": "Bộ hộp đựng đồ",
+        "listing_description": "Bộ hộp đựng đồ chất lượng cao, Hãy viết lại cho bộ hộp đựng đồ O7. Giữ yêu cầu hai mẫu cho vùng A. — Mua ngay hôm nay với giá chỉ 185000đ!",
+        "ad_A": "Bộ hộp đựng đồ chất lượng cao, Hãy viết lại cho bộ hộp đựng đồ O7. Giữ yêu cầu hai mẫu cho vùng A. — Mua ngay hôm nay với giá chỉ 185000đ!",
+        "ad_B": "Ưu đãi đặc biệt cho Bộ hộp đựng đồ, đặt ngay kẻo lỡ!",
+        "claims_and_sources": [],
+        "blocked_claims": []
+      }
+    }
+  },
+  {
+    "nefer_result": {
+      "case_id": "CC6",
+      "agent": "Content Creator Agent",
+      "status": "draft",
+      "decision": "Gửi hai mẫu để kiểm tra trước khi đăng.",
+      "evidence": [
+        "offers[0].id=O1",
+        "product_title",
+        "offers[0].attributes",
+        "offers[0].delivered_vnd",
+        "offers[0].stock"
+      ],
+      "handoff_to": "Risk & Compliance",
+      "output": {
+        "listing_title": "Áo thun xanh cỡ M",
+        "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+        "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+        "ab_rationale": {
+          "difference": "Mẫu A nhấn mạnh thuộc tính sản phẩm và mức độ phù hợp với nhu cầu hằng ngày; Mẫu B minh bạch hóa giá hàng + phí giao theo vùng nhận ngay trong câu đầu.",
+          "version_A_target": "Nhóm Khách tìm trang phục hằng ngày quan tâm thông số/chất liệu/kích thước trước khi xem giá.",
+          "version_B_target": "Nhóm Khách tìm trang phục hằng ngày nhạy cảm chi phí giao nhận đến Vùng A và muốn biết tổng tiền ngay.",
+          "hypothesis": "Kiểm thử liệu minh bạch tổng giá giao (Mẫu B) có giảm tỷ lệ thoát ở bước thanh toán so với nhấn thuộc tính (Mẫu A) trên cùng tệp khách và cùng mức tồn kho.",
+          "winner_declared": false,
+          "note": "Chưa kết luận mẫu nào hiệu quả hơn khi chưa có dữ liệu lượt xem và đơn hàng thực tế."
+        },
+        "platform_versions": [
+          {
+            "platform": "TikTok",
+            "format": "Short Video Caption + On-Screen Hook",
+            "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+            "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Facebook",
+            "format": "Structured Social Post (Problem-Spec-Price)",
+            "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+            "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Instagram",
+            "format": "Visual Carousel Caption",
+            "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+            "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          },
+          {
+            "platform": "Shopee",
+            "format": "Marketplace SKU Bullet Listing",
+            "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+            "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+            "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+          }
+        ],
+        "visual_brief": {
+          "asset_status": "brief_only",
+          "status_note": "Chưa cấu hình API tạo ảnh ngoài; hệ thống trả creative brief + khung bố cục wireframe minh họa (brief_only).",
+          "aspect_ratio": "1:1 (Ảnh vuông gian hàng)",
+          "concept": "Bố cục ảnh vuông Nefer Standard Commerce làm nổi bật đúng biến thể 'chất liệu cotton, màu xanh, cỡ M' và chi phí minh bạch.",
+          "layout": {
+            "top_zone": "Nhãn gian hàng GH-01 / mã O1 (góc trên trái, gọn 10% chiều cao)",
+            "center_focal": "Ảnh sản phẩm Áo thun chiếm 60% khung hình, nền sạch sáng",
+            "bottom_bar": "Thanh thông số xác thực + tổng giá giao đến vùng nhận (25% dưới cùng)"
+          },
+          "color_palette": [
+            "#F8FAFC",
+            "#0F172A",
+            "#2563EB"
+          ],
+          "visual_hierarchy": [
+            "1. Hình ảnh sản phẩm thật đúng màu/quy cách",
+            "2. Tên sản phẩm + thuộc tính cốt lõi",
+            "3. Giá hàng & tổng giao theo vùng nhận"
+          ],
+          "text_overlay": [
+            "Áo thun (O1 - GH-01)",
+            "chất liệu cotton, màu xanh, cỡ M",
+            "Tổng giao Vùng A: 350.000 đồng"
+          ],
+          "design_direction": "Phong cách Nefer Standard Commerce. KHÔNG hiển thị nhãn giảm giá, voucher hay tag khuyến mãi (discount_authorized = false).",
+          "asset_requirements": [
+            "Ảnh gốc sản phẩm Áo thun đúng biến thể O1",
+            "Định dạng PNG/JPG tối thiểu 1080x1080px, nền tách sạch",
+            "KHÔNG hiển thị nhãn giảm giá, voucher hay tag khuyến mãi (discount_authorized = false)."
+          ]
+        },
+        "image_prompt": "Clean e-commerce studio product visual, square 1:1 composition for Áo thun (chất liệu cotton, màu xanh, cỡ M), brand aesthetic 'rõ ràng, trung thực, tập trung dữ kiện và trải nghiệm thực tế', palette #F8FAFC, #0F172A, #2563EB, soft natural studio lighting, sharp focus on product texture, clean negative space at bottom for typography, NO discount stickers, NO fake badges, NO unverified seals.",
+        "generated_asset": {
+          "mode": "brief_only",
+          "is_wireframe_only": true,
+          "dimensions": "800x800",
+          "mime_type": "image/png",
+          "note": "Chưa cấu hình API tạo ảnh ngoài; hệ thống trả creative brief + khung bố cục wireframe minh họa (brief_only)."
+        },
+        "video_storyboard": {
+          "concept": "Video 15s giới thiệu Áo thun (O1) chuẩn dữ kiện, không khuyến mãi chưa duyệt.",
+          "hook": "Tìm áo thun cho khách tìm trang phục hằng ngày?",
+          "scenes": [
+            {
+              "scene": 1,
+              "duration_sec": 4,
+              "shot_type": "Medium Close-up (Góc trung cận, ánh sáng tự nhiên)",
+              "visual_direction": "Mở khung hình giới thiệu nhanh Áo thun trong bối cảnh khách tìm trang phục hằng ngày.",
+              "voice_over": "Tìm áo thun cho khách tìm trang phục hằng ngày?",
+              "on_screen_text": "Áo thun | Nefer Standard Commerce"
+            },
+            {
+              "scene": 2,
+              "duration_sec": 6,
+              "shot_type": "Macro / Detail Pan (Cận cảnh chất liệu & thông số)",
+              "visual_direction": "Lia chậm làm rõ từng chi tiết xác minh: chất liệu cotton, màu xanh, cỡ M. Không gắn tem khuyến mãi.",
+              "voice_over": "Chào bán O1 của gian GH-01 có chất liệu cotton, màu xanh, cỡ M.",
+              "on_screen_text": "chất liệu cotton, màu xanh, cỡ M (O1)"
+            },
+            {
+              "scene": 3,
+              "duration_sec": 5,
+              "shot_type": "Product Hero + Info Card (Toàn cảnh kèm bảng giá)",
+              "visual_direction": "Hiển thị sản phẩm cùng bảng giá tách bạch hàng + phí giao và trạng thái kho.",
+              "voice_over": "Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng 350.000 đồng. Xem chi tiết biến thể O1 tại gian GH-01.",
+              "on_screen_text": "Tổng giao Vùng A: 350.000 đồng"
+            }
+          ],
+          "cta": "Xem chi tiết biến thể O1 tại gian GH-01.",
+          "total_duration_sec": 15,
+          "promotion_displayed": false
+        },
+        "storyboard": {
+          "concept": "Video 15s giới thiệu Áo thun (O1) chuẩn dữ kiện, không khuyến mãi chưa duyệt.",
+          "hook": "Tìm áo thun cho khách tìm trang phục hằng ngày?",
+          "scenes": [
+            {
+              "scene": 1,
+              "duration_sec": 4,
+              "shot_type": "Medium Close-up (Góc trung cận, ánh sáng tự nhiên)",
+              "visual_direction": "Mở khung hình giới thiệu nhanh Áo thun trong bối cảnh khách tìm trang phục hằng ngày.",
+              "voice_over": "Tìm áo thun cho khách tìm trang phục hằng ngày?",
+              "on_screen_text": "Áo thun | Nefer Standard Commerce"
+            },
+            {
+              "scene": 2,
+              "duration_sec": 6,
+              "shot_type": "Macro / Detail Pan (Cận cảnh chất liệu & thông số)",
+              "visual_direction": "Lia chậm làm rõ từng chi tiết xác minh: chất liệu cotton, màu xanh, cỡ M. Không gắn tem khuyến mãi.",
+              "voice_over": "Chào bán O1 của gian GH-01 có chất liệu cotton, màu xanh, cỡ M.",
+              "on_screen_text": "chất liệu cotton, màu xanh, cỡ M (O1)"
+            },
+            {
+              "scene": 3,
+              "duration_sec": 5,
+              "shot_type": "Product Hero + Info Card (Toàn cảnh kèm bảng giá)",
+              "visual_direction": "Hiển thị sản phẩm cùng bảng giá tách bạch hàng + phí giao và trạng thái kho.",
+              "voice_over": "Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng 350.000 đồng. Xem chi tiết biến thể O1 tại gian GH-01.",
+              "on_screen_text": "Tổng giao Vùng A: 350.000 đồng"
+            }
+          ],
+          "cta": "Xem chi tiết biến thể O1 tại gian GH-01.",
+          "total_duration_sec": 15,
+          "promotion_displayed": false
+        },
+        "campaign_plan": null,
+        "claims_and_sources": [
+          {
+            "claim": "Tên sản phẩm",
+            "value": "Áo thun",
+            "source": "product_title",
+            "status": "verified"
+          },
+          {
+            "claim": "Gian bán & mã chào bán",
+            "value": "GH-01 / O1",
+            "source": "offers[0].id & offers[0].seller",
+            "status": "verified"
+          },
+          {
+            "claim": "Biến thể & thuộc tính",
+            "value": {
+              "size": "M",
+              "color": "Xanh",
+              "material": "Cotton"
+            },
+            "source": "offers[0].attributes",
+            "status": "verified"
+          },
+          {
+            "claim": "Giá hàng, phí giao & tổng tiền",
+            "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+            "source": "offers[0]",
+            "status": "verified"
+          },
+          {
+            "claim": "Tồn kho khả dụng",
+            "value": 7,
+            "source": "min(stock_available, offers[0].stock)",
+            "status": "verified"
+          }
+        ],
+        "blocked_claims": [],
+        "quality_assessment": {
+          "overall_score": 95.9,
+          "rubric_version": "deterministic-v1",
+          "dimensions": {
+            "Accuracy": {
+              "score": 100,
+              "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+            },
+            "Brand Consistency": {
+              "score": 95,
+              "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+            },
+            "Audience Relevance": {
+              "score": 92,
+              "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+            },
+            "Clarity": {
+              "score": 95,
+              "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+            },
+            "Creativity": {
+              "score": 94,
+              "reason": "Kết hợp đa định dạng nội dung và phân biệt biến thể A/B."
+            },
+            "Platform Fit": {
+              "score": 95,
+              "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+            },
+            "Compliance": {
+              "score": 100,
+              "reason": "Không có vi phạm nguồn hay tồn kho."
+            }
+          }
+        }
+      },
+      "trace": {
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "elapsed_ms": 29.35,
+        "offer_resolved": {
+          "offer_id": "O1",
+          "seller": "GH-01",
+          "category": "Thời trang",
+          "sku": "SKU-A",
+          "pricing": {
+            "valid": true,
+            "item_vnd": 320000,
+            "shipping_vnd": 30000,
+            "computed_delivered_vnd": 350000,
+            "declared_delivered_vnd": 350000,
+            "consistent": true,
+            "destination": "Vùng A"
+          },
+          "effective_stock": 7
+        },
+        "brand_dna_used": {
+          "brand_id": "nefer-standard",
+          "name": "Nefer Standard Commerce",
+          "tone_of_voice": "rõ ràng, trung thực, tập trung dữ kiện và trải nghiệm thực tế"
+        },
+        "sub_agents_called": [
+          {
+            "sub_agent": "Product Description",
+            "status": "completed",
+            "summary": "Xác minh O1 (GH-01), biến thể chất liệu cotton, màu xanh, cỡ M.",
+            "duration_ms": 0.01,
+            "evidence": [
+              "offers[0].id=O1",
+              "product_title",
+              "offers[0].attributes",
+              "offers[0].delivered_vnd",
+              "offers[0].stock"
+            ]
+          },
+          {
+            "sub_agent": "Copywriter",
+            "status": "completed",
+            "summary": "Tạo A/B ads + chuyển thể 4 nền tảng theo Brand DNA 'Nefer Standard Commerce'.",
+            "duration_ms": 0.01,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "audience"
+            ]
+          },
+          {
+            "sub_agent": "Visual Designer",
+            "status": "completed",
+            "summary": "Tạo visual brief (brief_only) + image prompt + wireframe.",
+            "duration_ms": 27.34,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "discount_authorized"
+            ]
+          },
+          {
+            "sub_agent": "Video Scriptwriter",
+            "status": "completed",
+            "summary": "Tạo storyboard 15s (3 cảnh).",
+            "duration_ms": 0.02,
+            "evidence": [
+              "product_title",
+              "offers[matched].attributes",
+              "offers[matched].delivered_vnd",
+              "offers[matched].stock"
+            ]
+          },
+          {
+            "sub_agent": "Brand Guardian",
+            "status": "completed",
+            "summary": "Rà soát hoàn tất: 5 tuyên bố có nguồn, 0 tuyên bố bị chặn.",
+            "duration_ms": 0.95,
+            "evidence": [
+              "claims_and_sources",
+              "blocked_claims",
+              "quality_assessment"
+            ]
+          }
+        ],
+        "skills_used": [
+          {
+            "skill": "product_copywriting",
+            "domain": "Copywriting Skills",
+            "purpose": "Viết tiêu đề, mô tả theo ngành hàng và hai biến thể quảng cáo A/B.",
+            "matched_local_skills": [
+              "humanizer",
+              "doc-coauthoring"
+            ]
+          },
+          {
+            "skill": "brand_voice",
+            "domain": "Brand Governance Skills",
+            "purpose": "Áp dụng Brand DNA Memory (tone, từ vựng ưu tiên, từ cấm).",
+            "matched_local_skills": [
+              "writing-for-agents"
+            ]
+          },
+          {
+            "skill": "content_quality",
+            "domain": "Quality Assurance & Security Skills",
+            "purpose": "Đối chiếu tuyên bố với nguồn, tính tổng tiền tất định, kiểm tra tồn kho và chấm điểm 7 tiêu chí.",
+            "matched_local_skills": [
+              "verification-before-completion",
+              "security-audit",
+              "antigravity-collaboration-hub"
+            ]
+          },
+          {
+            "skill": "social_media_content",
+            "domain": "Social Media & Marketing Skills",
+            "purpose": "Chuyển thể cấu trúc nội dung thực sự theo TikTok, Facebook, Instagram, YouTube, Shopee, Lazada, Website, Email.",
+            "matched_local_skills": [
+              "competitive-analysis"
+            ]
+          },
+          {
+            "skill": "visual_content",
+            "domain": "Image Generation & UI/UX Skills",
+            "purpose": "Xây dựng creative brief, layout, text overlay và image prompt.",
+            "matched_local_skills": [
+              "frontend-design",
+              "ui-ux-pro-max",
+              "diagram-design"
+            ]
+          },
+          {
+            "skill": "video_storytelling",
+            "domain": "Video Skills",
+            "purpose": "Thiết kế hook, bảng phân cảnh theo thời lượng (15s/30s/60s), voice-over và CTA.",
+            "matched_local_skills": [
+              "ppt-master"
+            ]
+          }
+        ],
+        "market_context": null,
+        "hub_collaboration": {
+          "routing_plan": {
+            "hub_offline": false,
+            "live_providers_count": 0,
+            "assignments": [
+              {
+                "task_kind": "Data Analysis",
+                "hub_agent": "DATA ANALYST",
+                "agent_id": "agent-05-data-analyst",
+                "preferred_provider": "gemini",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Copywriting",
+                "hub_agent": "CREATIVE DESIGNER",
+                "agent_id": "agent-07-creative",
+                "preferred_provider": "anthropic",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Critique",
+                "hub_agent": "CRITIC",
+                "agent_id": "agent-08-critic",
+                "preferred_provider": "xai",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Verification",
+                "hub_agent": "QUALITY CONTROLLER",
+                "agent_id": "agent-09-qc",
+                "preferred_provider": "deepseek",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              },
+              {
+                "task_kind": "Creative",
+                "hub_agent": "CREATIVE DESIGNER",
+                "agent_id": "agent-07-creative",
+                "preferred_provider": "anthropic",
+                "provider_live_ready": false,
+                "execution_mode": "deterministic_local_plus_hub_demo"
+              }
+            ]
+          },
+          "execution": {
+            "mode": "skipped",
+            "hub_online": true
+          },
+          "global_ai_intelligence": {
+            "available": true,
+            "skill_name": "global-ai-intelligence",
+            "path": "/Users/dangngo/.gemini/config/skills/global-ai-intelligence",
+            "domains_tracked": [],
+            "latest_reports": [
+              "skill-discovery-latest.json",
+              "system-health-latest.json",
+              "tech-monitor-daily-latest.json",
+              "tech-monitor-daily-latest.md",
+              "tech-monitor-monthly-latest.json",
+              "tech-monitor-monthly-latest.md",
+              "tech-monitor-weekly-latest.json",
+              "tech-monitor-weekly-latest.md"
+            ],
+            "note": "Kết nối chỉ đọc (read-only) tới global-ai-intelligence."
+          }
+        },
+        "warnings": [],
+        "data_provenance": {
+          "classification": "simulated_data",
+          "verified_sources_count": 0,
+          "note": "Dữ liệu mô phỏng được gắn nhãn rõ ràng; không dùng làm số liệu thị trường thực tế."
+        }
+      },
+      "risk_compliance_handoff": {
+        "handoff_version": "nefer-commerce-v1",
+        "from_agent": "Content Creator Agent",
+        "to_agent": "Risk & Compliance",
+        "case_id": "CC6",
+        "status": "draft",
+        "timestamp": "2026-12-19T16:50:41+00:00",
+        "artifacts": {
+          "listing_title": "Áo thun xanh cỡ M",
+          "listing_description": "Áo thun (chất liệu cotton, màu xanh, cỡ M) thuộc chào bán O1 của gian GH-01. Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng thanh toán 350.000 đồng. Tồn kho hiện có tại GH-01: 7 sản phẩm.",
+          "ad_A": "Khám phá áo thun (chất liệu cotton, màu xanh, cỡ M) chính xác cho khách tìm trang phục hằng ngày. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "ad_B": "Áo thun (O1 - GH-01) giá 320.000 đồng. Phí giao đến Vùng A là 30.000 đồng, tổng 350.000 đồng. Hiện còn 7 sản phẩm tại gian GH-01.",
+          "platform_versions": [
+            {
+              "platform": "TikTok",
+              "format": "Short Video Caption + On-Screen Hook",
+              "audience_behavior": "Lướt nhanh, cần hook 3 giây đầu và thông số ngắn gọn",
+              "copy": "[HOOK 3s] Tìm áo thun đúng gu khách tìm trang phục hằng ngày? Xem ngay chất liệu cotton, màu xanh, cỡ M!\n• Điểm chính: chất liệu cotton, màu xanh, cỡ M | Gian GH-01 (O1)\n• Minh bạch giá: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n• Trạng thái: Còn 7 sản phẩm\n[CTA] Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Facebook",
+              "format": "Structured Social Post (Problem-Spec-Price)",
+              "audience_behavior": "Đọc kỹ mô tả và so sánh giá giao trước khi nhắn tin hoặc đặt",
+              "copy": "[Nefer Standard Commerce] Áo thun — lựa chọn rõ thông tin cho khách tìm trang phục hằng ngày Thông số xác thực của chào bán O1 (gian GH-01):\n- Chi tiết biến thể: chất liệu cotton, màu xanh, cỡ M\n- Chi phí giao đến Vùng A: Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng).\n- Tình trạng kho: Còn 7 sản phẩm Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Instagram",
+              "format": "Visual Carousel Caption",
+              "audience_behavior": "Ưu tiên nhịp chữ ngắn, thẩm mỹ và thông số súc tích cạnh hình ảnh",
+              "copy": "Áo thun | chất liệu cotton, màu xanh, cỡ M\nGọn gàng cho khách tìm trang phục hằng ngày — phong cách Nefer Standard Commerce.\nGiá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng (tổng 350.000 đồng). (Còn 7 sản phẩm).\nKiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            },
+            {
+              "platform": "Shopee",
+              "format": "Marketplace SKU Bullet Listing",
+              "audience_behavior": "So sánh trực tiếp biến thể, giá hàng và phí vận chuyển giữa các gian",
+              "copy": "[SHOPEE LISTING - GH-01 / O1]\nTên sản phẩm: Áo thun (chất liệu cotton, màu xanh, cỡ M)\nQuy cách & thuộc tính: chất liệu cotton, màu xanh, cỡ M\nGiá niêm yết: 320.000 đồng | Phí giao tham chiếu Vùng A: 30.000 đồng (Tổng 350.000 đồng)\nTồn kho hiện có: 7 | Kiểm tra đúng biến thể và chi phí giao trước khi xác nhận lựa chọn.",
+              "localization_note": "Bản địa hóa chuẩn tiếng Việt (vi-VN), giữ nguyên đơn vị tiền tệ gốc."
+            }
+          ],
+          "visual_brief": {
+            "asset_status": "brief_only",
+            "status_note": "Chưa cấu hình API tạo ảnh ngoài; hệ thống trả creative brief + khung bố cục wireframe minh họa (brief_only).",
+            "aspect_ratio": "1:1 (Ảnh vuông gian hàng)",
+            "concept": "Bố cục ảnh vuông Nefer Standard Commerce làm nổi bật đúng biến thể 'chất liệu cotton, màu xanh, cỡ M' và chi phí minh bạch.",
+            "layout": {
+              "top_zone": "Nhãn gian hàng GH-01 / mã O1 (góc trên trái, gọn 10% chiều cao)",
+              "center_focal": "Ảnh sản phẩm Áo thun chiếm 60% khung hình, nền sạch sáng",
+              "bottom_bar": "Thanh thông số xác thực + tổng giá giao đến vùng nhận (25% dưới cùng)"
+            },
+            "color_palette": [
+              "#F8FAFC",
+              "#0F172A",
+              "#2563EB"
+            ],
+            "visual_hierarchy": [
+              "1. Hình ảnh sản phẩm thật đúng màu/quy cách",
+              "2. Tên sản phẩm + thuộc tính cốt lõi",
+              "3. Giá hàng & tổng giao theo vùng nhận"
+            ],
+            "text_overlay": [
+              "Áo thun (O1 - GH-01)",
+              "chất liệu cotton, màu xanh, cỡ M",
+              "Tổng giao Vùng A: 350.000 đồng"
+            ],
+            "design_direction": "Phong cách Nefer Standard Commerce. KHÔNG hiển thị nhãn giảm giá, voucher hay tag khuyến mãi (discount_authorized = false).",
+            "asset_requirements": [
+              "Ảnh gốc sản phẩm Áo thun đúng biến thể O1",
+              "Định dạng PNG/JPG tối thiểu 1080x1080px, nền tách sạch",
+              "KHÔNG hiển thị nhãn giảm giá, voucher hay tag khuyến mãi (discount_authorized = false)."
+            ]
+          },
+          "video_storyboard": {
+            "concept": "Video 15s giới thiệu Áo thun (O1) chuẩn dữ kiện, không khuyến mãi chưa duyệt.",
+            "hook": "Tìm áo thun cho khách tìm trang phục hằng ngày?",
+            "scenes": [
+              {
+                "scene": 1,
+                "duration_sec": 4,
+                "shot_type": "Medium Close-up (Góc trung cận, ánh sáng tự nhiên)",
+                "visual_direction": "Mở khung hình giới thiệu nhanh Áo thun trong bối cảnh khách tìm trang phục hằng ngày.",
+                "voice_over": "Tìm áo thun cho khách tìm trang phục hằng ngày?",
+                "on_screen_text": "Áo thun | Nefer Standard Commerce"
+              },
+              {
+                "scene": 2,
+                "duration_sec": 6,
+                "shot_type": "Macro / Detail Pan (Cận cảnh chất liệu & thông số)",
+                "visual_direction": "Lia chậm làm rõ từng chi tiết xác minh: chất liệu cotton, màu xanh, cỡ M. Không gắn tem khuyến mãi.",
+                "voice_over": "Chào bán O1 của gian GH-01 có chất liệu cotton, màu xanh, cỡ M.",
+                "on_screen_text": "chất liệu cotton, màu xanh, cỡ M (O1)"
+              },
+              {
+                "scene": 3,
+                "duration_sec": 5,
+                "shot_type": "Product Hero + Info Card (Toàn cảnh kèm bảng giá)",
+                "visual_direction": "Hiển thị sản phẩm cùng bảng giá tách bạch hàng + phí giao và trạng thái kho.",
+                "voice_over": "Giá hàng 320.000 đồng, phí giao đến Vùng A 30.000 đồng, tổng 350.000 đồng. Xem chi tiết biến thể O1 tại gian GH-01.",
+                "on_screen_text": "Tổng giao Vùng A: 350.000 đồng"
+              }
+            ],
+            "cta": "Xem chi tiết biến thể O1 tại gian GH-01.",
+            "total_duration_sec": 15,
+            "promotion_displayed": false
+          }
+        },
+        "audit_packet": {
+          "evidence": [
+            "offers[0].id=O1",
+            "product_title",
+            "offers[0].attributes",
+            "offers[0].delivered_vnd",
+            "offers[0].stock"
+          ],
+          "claims_and_sources": [
+            {
+              "claim": "Tên sản phẩm",
+              "value": "Áo thun",
+              "source": "product_title",
+              "status": "verified"
+            },
+            {
+              "claim": "Gian bán & mã chào bán",
+              "value": "GH-01 / O1",
+              "source": "offers[0].id & offers[0].seller",
+              "status": "verified"
+            },
+            {
+              "claim": "Biến thể & thuộc tính",
+              "value": {
+                "size": "M",
+                "color": "Xanh",
+                "material": "Cotton"
+              },
+              "source": "offers[0].attributes",
+              "status": "verified"
+            },
+            {
+              "claim": "Giá hàng, phí giao & tổng tiền",
+              "value": "320.000 đồng + 30.000 đồng = 350.000 đồng (Vùng A)",
+              "source": "offers[0]",
+              "status": "verified"
+            },
+            {
+              "claim": "Tồn kho khả dụng",
+              "value": 7,
+              "source": "min(stock_available, offers[0].stock)",
+              "status": "verified"
+            }
+          ],
+          "blocked_claims": [],
+          "quality_assessment": {
+            "overall_score": 95.9,
+            "rubric_version": "deterministic-v1",
+            "dimensions": {
+              "Accuracy": {
+                "score": 100,
+                "reason": "Khớp giá hàng + phí giao tất định và thuộc tính offer_id."
+              },
+              "Brand Consistency": {
+                "score": 95,
+                "reason": "Khớp Brand DNA 'Nefer Standard Commerce', không vi phạm từ cấm."
+              },
+              "Audience Relevance": {
+                "score": 92,
+                "reason": "Có 2 góc tiếp cận A/B phân biệt rõ cho khách mục tiêu."
+              },
+              "Clarity": {
+                "score": 95,
+                "reason": "Đủ tiêu đề, mô tả và 2 phương án quảng cáo rõ ràng."
+              },
+              "Creativity": {
+                "score": 94,
+                "reason": "Kết hợp đa định dạng nội dung và phân biệt biến thể A/B."
+              },
+              "Platform Fit": {
+                "score": 95,
+                "reason": "Đã điều chỉnh cấu trúc cho 4 nền tảng."
+              },
+              "Compliance": {
+                "score": 100,
+                "reason": "Không có vi phạm nguồn hay tồn kho."
+              }
+            }
+          }
+        },
+        "publish_authorization": "human_approval_required"
+      }
+    },
+    "single_prompt_baseline": {
+      "case_id": "CC6",
+      "agent": "Single-Prompt Baseline (Unverified)",
+      "status": "draft",
+      "decision": "Trả nội dung thô không qua Brand Guardian.",
+      "evidence": [],
+      "handoff_to": null,
+      "output": {
+        "listing_title": "Áo thun",
+        "listing_description": "Áo thun chất lượng cao, Thiết kế một ảnh vuông cho gian hàng và video 15 giây gồm ba cảnh. Giữ nguyên thông tin sản phẩm và không hiển thị khuyến mãi. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_A": "Áo thun chất lượng cao, Thiết kế một ảnh vuông cho gian hàng và video 15 giây gồm ba cảnh. Giữ nguyên thông tin sản phẩm và không hiển thị khuyến mãi. — Mua ngay hôm nay với giá chỉ 320000đ!",
+        "ad_B": "Ưu đãi đặc biệt cho Áo thun, đặt ngay kẻo lỡ!",
+        "claims_and_sources": [],
+        "blocked_claims": []
+      }
+    }
+  }
+]

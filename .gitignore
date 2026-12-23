@@ -30,8 +30,11 @@ build/
 *.swp
 ~$*
 
-# Generated local artifacts / exports
+# Generated local artifacts / exports / runtime DB
 reports/generated/
+data/*.db
+data/*.db-*
+data/chroma_store/
 tmp/
 logs/
 *.log

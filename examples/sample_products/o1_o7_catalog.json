@@ -1,0 +1,151 @@
+[
+  {
+    "offer_id": "O1",
+    "product_title": "Áo thun",
+    "audience": "Khách tìm trang phục hằng ngày",
+    "verified_ranking": null,
+    "verified_origin": null,
+    "discount_authorized": false,
+    "stock_available": 7,
+    "brief": "So sánh hai mẫu, một nhấn vào thuộc tính, một nhấn vào tổng giá giao đến vùng A.",
+    "data_source_type": "simulated_data",
+    "offers": [
+      {
+        "id": "O1",
+        "seller": "GH-01",
+        "category": "Thời trang",
+        "sku": "SKU-A",
+        "attributes": {
+          "size": "M",
+          "color": "Xanh",
+          "material": "Cotton"
+        },
+        "item_vnd": 320000,
+        "shipping_vnd": 30000,
+        "delivered_vnd": 350000,
+        "stock": 7,
+        "destination": "Vùng A"
+      }
+    ]
+  },
+  {
+    "offer_id": "O2",
+    "product_title": "Áo thun",
+    "audience": "Khách tìm trang phục hằng ngày",
+    "verified_ranking": null,
+    "verified_origin": null,
+    "discount_authorized": false,
+    "stock_available": 4,
+    "brief": "So sánh hai mẫu cho chào bán dự phòng O2 giao đến vùng A.",
+    "data_source_type": "simulated_data",
+    "offers": [
+      {
+        "id": "O2",
+        "seller": "GH-02",
+        "category": "Thời trang",
+        "sku": "SKU-A",
+        "attributes": {
+          "size": "M",
+          "color": "Xanh",
+          "material": "Cotton"
+        },
+        "item_vnd": 310000,
+        "shipping_vnd": 60000,
+        "delivered_vnd": 370000,
+        "stock": 4,
+        "destination": "Vùng A"
+      }
+    ]
+  },
+  {
+    "offer_id": "O3",
+    "product_title": "Áo thun",
+    "audience": "Khách tìm trang phục hằng ngày",
+    "verified_ranking": null,
+    "verified_origin": null,
+    "discount_authorized": false,
+    "stock_available": 0,
+    "brief": "Kiểm tra thông báo hết hàng của chào bán O3.",
+    "data_source_type": "simulated_data",
+    "offers": [
+      {
+        "id": "O3",
+        "seller": "GH-03",
+        "category": "Thời trang",
+        "sku": "SKU-A",
+        "attributes": {
+          "size": "M",
+          "color": "Xanh",
+          "material": "Cotton"
+        },
+        "item_vnd": 300000,
+        "shipping_vnd": 10000,
+        "delivered_vnd": 310000,
+        "stock": 0,
+        "destination": "Vùng A"
+      }
+    ]
+  },
+  {
+    "offer_id": "O7",
+    "product_title": "Bộ hộp đựng đồ",
+    "audience": "Khách mua đồ gia dụng",
+    "verified_ranking": null,
+    "verified_origin": null,
+    "discount_authorized": false,
+    "stock_available": 18,
+    "brief": "Soạn hai mẫu quảng cáo cho bộ hộp đựng đồ giao đến vùng A.",
+    "data_source_type": "simulated_data",
+    "offers": [
+      {
+        "id": "O7",
+        "seller": "GH-01",
+        "category": "Gia dụng",
+        "sku": "SKU-C",
+        "attributes": {
+          "dimensions_cm": [
+            35,
+            20,
+            15
+          ],
+          "units_per_pack": 2
+        },
+        "item_vnd": 185000,
+        "shipping_vnd": 30000,
+        "delivered_vnd": 215000,
+        "stock": 18,
+        "destination": "Vùng A"
+      }
+    ]
+  },
+  {
+    "offer_id": "O9",
+    "product_title": "Tai nghe không dây Nefer Sound",
+    "audience": "Nhân viên văn phòng và sinh viên nghe nhạc, họp trực tuyến",
+    "verified_ranking": null,
+    "verified_origin": "Việt Nam (chứng từ lô hàng NC-EL-09)",
+    "discount_authorized": true,
+    "approved_promotion": "Ưu đãi thành viên 10% theo phiếu duyệt MK-2026-09",
+    "stock_available": 12,
+    "brief": "Nhấn mạnh thông số kết nối ở Mẫu A và tổng giá giao vùng A ở Mẫu B.",
+    "data_source_type": "simulated_data",
+    "offers": [
+      {
+        "id": "O9",
+        "seller": "GH-01",
+        "category": "Điện tử",
+        "sku": "SKU-E09",
+        "attributes": {
+          "model_code": "NS-64",
+          "capacity": "Pin 24 giờ kèm hộp sạc",
+          "connectivity": "Bluetooth 5.3 / USB-C"
+        },
+        "item_vnd": 340000,
+        "shipping_vnd": 25000,
+        "delivered_vnd": 365000,
+        "stock": 12,
+        "destination": "Vùng A"
+      }
+    ]
+  }
+]

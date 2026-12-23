@@ -59,3 +59,19 @@ python3 -m apps.api.app
 - Mọi đóng góp từ thành viên phải đi qua nhánh `feature/*`, `fix/*`, hoặc `docs/*` và mở Pull Request.
 - Không push trực tiếp vào `main`. Không tự động merge PR khi chưa đạt kiểm tra CI và chưa được Main Owner phê duyệt.
 - Xem chi tiết tại [CONTRIBUTING.md](CONTRIBUTING.md) và [GITHUB_COLLABORATION_GUIDE.md](GITHUB_COLLABORATION_GUIDE.md).
+
+---
+
+## Kiến trúc LangGraph + CrewAI + Chroma RAG + HITL (`src/`)
+- **Điều phối chính:** `src/graph.py` (`StateGraph`, `SqliteSaver` theo `thread_id`, `recursion_limit`, tóm tắt hội thoại dài).
+- **Nhánh `complex`:** `src/crew/` (CrewAI 3 vai tuần tự: Nghiên cứu → Biên soạn → Kiểm duyệt, đầu ra Pydantic, `memory=False`, `max_iter=3`, `CREWAI_DISABLE_TELEMETRY=true`).
+- **RAG:** `src/rag/chroma_store.py` (Chroma persistent local, chunk 500–800 token, top 4–5 đoạn có trích nguồn, embedding cục bộ offline không gửi dữ liệu ra ngoài, lọc prompt injection).
+- **Duyệt hành động (HITL):** `interrupt()` + `Command(resume=True/False)` trước mọi hành động gửi/xóa/ghi.
+- **API mới (opt-in):** `POST /api/langgraph/turn` và `POST /api/langgraph/resume`.
+- **Quan sát (Observability):** `src/observability.py` ghi JSONL trace mỗi lượt (`logs/langgraph_traces.jsonl`) và tự kết nối Langfuse khi có `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY`.
+- **Kiểm thử so sánh:** xem [LANGGRAPH_CREWAI_UPGRADE_REPORT.md](LANGGRAPH_CREWAI_UPGRADE_REPORT.md).
+
+```bash
+# Chạy toàn bộ bộ kiểm thử LangGraph + CrewAI + RAG + HITL trong .venv
+.venv/bin/python tests/test_langgraph_upgraded.py
+```

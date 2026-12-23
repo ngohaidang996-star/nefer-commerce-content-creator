@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEFER AI CONTENT STUDIO — Multi-Agent E-Commerce SaaS</title>
+  <link rel="stylesheet" href="/static/design-system.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Bỏ qua tới nội dung chính</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="brand-lockup">
+        <div class="brand-mark">NC</div>
+        <div>
+          <div class="brand-name">NEFER STUDIO</div>
+          <div class="brand-tag">AI Content &amp; Intelligence</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <div class="nav-section-label">Workspace</div>
+        <button class="nav-item active" data-view="dashboard" aria-current="page"><span data-icon="dashboard"></span>Overview Dashboard</button>
+        <button class="nav-item" data-view="studio"><span data-icon="studio"></span>AI Content Studio</button>
+        <button class="nav-item" data-view="innovation"><span data-icon="innovation"></span>Innovation Lab</button>
+        <button class="nav-item" data-view="agents"><span data-icon="agents"></span>Agent Organization</button>
+
+        <div class="nav-section-label">Learning &amp; Knowledge</div>
+        <button class="nav-item" data-view="intelligence"><span data-icon="intelligence"></span>AI Intelligence Center</button>
+        <button class="nav-item" data-view="skills"><span data-icon="skills"></span>Skills Library</button>
+        <button class="nav-item" data-view="knowledge"><span data-icon="knowledge"></span>Knowledge Center</button>
+
+        <div class="nav-section-label">Operations</div>
+        <button class="nav-item" data-view="workflow"><span data-icon="workflow"></span>Workflow &amp; Automation</button>
+        <button class="nav-item" data-view="settings"><span data-icon="settings"></span>Settings &amp; Integrations</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="hub-pill" id="hubStatusPill">
+          <span class="dot"></span>
+          <span id="hubStatusText">Đang kiểm tra Hub...</span>
+        </div>
+        <div class="sidebar-meta">
+          Main Owner: <strong>ngohaidang996-star</strong><br />
+          PR Gate: <code>main</code> protected
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-outline btn-sm mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng"></button>
+          <div>
+            <h1 class="topbar-title" id="pageTitle">Overview Dashboard</h1>
+            <p class="topbar-sub" id="pageSubtitle">Trạng thái hệ thống thực tế, cảnh báo cần xử lý và hành động tiếp theo</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-info" id="activeCaseBadge">Case: Chưa chạy</span>
+          <span class="badge badge-neutral" id="activeStatusBadge">Idle</span>
+          <button class="btn btn-outline btn-sm" id="themeToggleBtn" aria-label="Chuyển Light/Dark Mode">Light / Dark</button>
+          <button class="btn btn-secondary btn-sm" id="runBenchmarkTopBtn">Chạy kiểm thử CC1–CC6</button>
+          <button class="btn btn-primary btn-sm" id="quickRunBtn">Mở Content Studio</button>
+        </div>
+      </header>
+
+      <main class="workspace-body" id="mainContent">
+        <div id="missingDataBanner" class="banner banner-warn hidden" role="alert"></div>
+
+        <!-- A. OVERVIEW DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Tình trạng hệ thống &amp; 3 câu hỏi điều hành</h2>
+                <span class="badge badge-info" id="dashHubBadge">Hub Check</span>
+              </div>
+              <div id="dashThreeQuestions"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Đề xuất cải tiến từ AI Intelligence</h2>
+                <button class="btn btn-outline btn-xs" onclick="window.__neferApp.switchView('intelligence')">Mở Intelligence Center</button>
+              </div>
+              <div id="dashRecommendations"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Khởi chạy nhanh Kịch bản Nghiệm thu (DEMO 1–6 / CC1–CC6)</h2>
+              <span class="badge badge-warn">SIMULATED DATA (Dữ liệu sàn mô phỏng)</span>
+            </div>
+            <div class="grid-3" id="demoCards"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Hoạt động &amp; Execution Traces gần đây</h2>
+              <button class="btn btn-outline btn-xs" onclick="window.__neferApp.switchView('workflow')">Xem Workflow Logs</button>
+            </div>
+            <div id="historyTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- B. AI CONTENT STUDIO -->
+        <section class="view" id="view-studio">
+          <div class="stepper" id="studioStepper" aria-label="Tiến trình sản xuất nội dung 10 bước">
+            <span class="step-pill active" data-step="1">1–2. Sản phẩm &amp; Offer</span><span class="step-sep">→</span>
+            <span class="step-pill" data-step="2">3–6. Mục tiêu, Brand &amp; Kênh</span><span class="step-sep">→</span>
+            <span class="step-pill" data-step="3">7–8. Chạy 5 Sub-Agents</span><span class="step-sep">→</span>
+            <span class="step-pill" data-step="4">9. Kiểm tra &amp; Sửa trực tiếp</span><span class="step-sep">→</span>
+            <span class="step-pill" data-step="5">10. Tuân thủ &amp; Xuất bản</span>
+          </div>
+
+          <div class="tabs-bar" role="tablist" id="studioTabs">
+            <button class="tab-btn active" data-studio-tab="setup" role="tab">1. Sản phẩm &amp; Chiến dịch</button>
+            <button class="tab-btn" data-studio-tab="content" role="tab">2. Nội dung &amp; Đa nền tảng</button>
+            <button class="tab-btn" data-studio-tab="creative" role="tab">3. Hình ảnh &amp; Kịch bản Video</button>
+            <button class="tab-btn" data-studio-tab="compliance" role="tab">4. Kiểm chứng, Quality &amp; Xuất file</button>
+          </div>
+
+          <div class="tab-panel active" id="studio-tab-setup">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Hồ sơ sản phẩm &amp; Nguồn dữ liệu</h2>
+                  <select id="catalogSelect" class="input-inline" aria-label="Chọn sản phẩm mẫu"></select>
+                </div>
+                <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+                  <input id="inpProductUrl" placeholder="https://example.com/product (nhập URL công khai nếu được phép)" style="flex:1;" />
+                  <button class="btn btn-outline btn-sm" id="fetchUrlBtn">Lấy từ URL</button>
+                  <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                    Upload JSON/CSV/DOCX
+                    <input type="file" id="productFileInput" accept=".json,.csv,.docx" hidden />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>Case ID <input id="inpCaseId" value="CC1" /></label>
+                  <label>Offer ID <input id="inpOfferId" value="O1" /></label>
+                  <label>Gian bán (Seller) <input id="inpSeller" value="GH-01" /></label>
+                  <label>Ngành hàng
+                    <select id="inpCategory">
+                      <option value="Thời trang">Thời trang</option>
+                      <option value="Điện tử">Điện tử</option>
+                      <option value="Gia dụng">Gia dụng</option>
+                      <option value="Làm đẹp">Làm đẹp</option>
+                      <option value="Thể thao">Thể thao</option>
+                      <option value="Thực phẩm">Thực phẩm</option>
+                      <option value="Lifestyle">Lifestyle</option>
+                    </select>
+                  </label>
+                  <label class="full">Tên sản phẩm <input id="inpTitle" value="Áo thun" /></label>
+                  <label class="full">Khách hàng mục tiêu <input id="inpAudience" value="Khách tìm trang phục hằng ngày" /></label>
+                  <label>Giá hàng (VNĐ) <input id="inpItemVnd" type="number" value="320000" /></label>
+                  <label>Phí giao (VNĐ) <input id="inpShipVnd" type="number" value="30000" /></label>
+                  <label>Tồn kho khả dụng <input id="inpStock" type="number" value="7" /></label>
+                  <label>Vùng giao nhận <input id="inpDest" value="Vùng A" /></label>
+                  <label>Xuất xứ xác minh <input id="inpOrigin" placeholder="null (để trống nếu chưa xác minh)" /></label>
+                  <label>Xếp hạng xác minh <input id="inpRanking" placeholder="null (để trống nếu chưa xác minh)" /></label>
+                  <label class="full">Thuộc tính biến thể (JSON)
+                    <textarea id="inpAttributes" rows="4">{"size": "M", "color": "Xanh", "material": "Cotton"}</textarea>
+                  </label>
+                  <label class="checkbox-row full">
+                    <input id="inpDiscountAuth" type="checkbox" />
+                    <span>Đã phê duyệt khuyến mãi (discount_authorized)</span>
+                  </label>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-secondary btn-sm" id="validateProductBtn">Kiểm tra &amp; Tính tổng tiền</button>
+                  <button class="btn btn-warn btn-sm" id="simulateOutOfStockBtn">Giả lập Hết hàng (Stock=0)</button>
+                  <button class="btn btn-outline btn-sm" id="simulatePriceChangeBtn">Tăng giá +30.000đ &amp; chạy lại</button>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Chiến dịch, Brand DNA &amp; Khởi chạy</h2>
+                </div>
+                <div id="productValidationBox" class="sub-card" style="margin-bottom:12px;"></div>
+                <div class="form-grid">
+                  <label class="full">Yêu cầu tiếp thị (Request / Marketing Brief)
+                    <textarea id="inpRequest" rows="3">Soạn tiêu đề, mô tả và hai mẫu quảng cáo. Một nhấn vào thuộc tính, một nhấn vào tổng giá giao đến vùng A.</textarea>
+                  </label>
+                  <label>Thương hiệu (Brand DNA) <select id="inpBrand"></select></label>
+                  <label>Ngôn ngữ / Bản địa hóa
+                    <select id="inpLocale">
+                      <option value="vi-VN">Tiếng Việt (vi-VN)</option>
+                      <option value="en-US">English (en-US)</option>
+                    </select>
+                  </label>
+                  <label>Mục tiêu chiến dịch <input id="inpObjective" value="Tăng chuyển đổi với thông tin giá giao minh bạch" /></label>
+                  <label>Thời lượng Video
+                    <select id="inpVideoDuration">
+                      <option value="15">15 giây (3 cảnh)</option>
+                      <option value="30">30 giây (4 cảnh)</option>
+                      <option value="60">60 giây (5 cảnh)</option>
+                    </select>
+                  </label>
+                  <label class="full">Tỷ lệ khung hình ảnh
+                    <select id="inpAspectRatio">
+                      <option value="1:1 (Ảnh vuông gian hàng)">1:1 (Ảnh vuông gian hàng)</option>
+                      <option value="4:5 (Social Feed)">4:5 (Facebook / Instagram Feed)</option>
+                      <option value="9:16 (Vertical Story)">9:16 (TikTok / Reels Story)</option>
+                      <option value="16:9 (Landscape Banner)">16:9 (Banner / YouTube)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="field-label" style="margin-top:10px;">Nền tảng đăng tải</div>
+                <div class="chip-group" id="platformCheckboxes"></div>
+
+                <div class="btn-row" style="margin-top:10px;">
+                  <label class="checkbox-row"><input type="checkbox" id="chkVisual" checked /> <span>Visual Designer</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="chkVideo" checked /> <span>Video Scriptwriter</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="chkCampaign" checked /> <span>Campaign Calendar</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="chkHub" checked /> <span>AI Collaboration Hub</span></label>
+                </div>
+
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="runCampaignBtn">Khởi chạy Content Creator Agent</button>
+                  <button class="btn btn-secondary" id="compareBrandsBtn">So sánh 2 Thương hiệu (DEMO 2)</button>
+                </div>
+
+                <div class="divider"></div>
+                <div id="brandDnaPreview" class="sub-card"></div>
+                <details style="margin-top:10px;">
+                  <summary class="btn btn-outline btn-xs" style="display:inline-flex;">+ Tạo / Sửa Brand DNA tùy chỉnh</summary>
+                  <div class="form-grid" style="margin-top:10px;">
+                    <label>Brand ID <input id="newBrandId" placeholder="vd: nefer-sport" /></label>
+                    <label>Tên Brand <input id="newBrandName" placeholder="vd: Nefer Active" /></label>
+                    <label class="full">Tone of voice <input id="newBrandTone" placeholder="mạnh mẽ, súc tích, rõ thông số" /></label>
+                    <label>Từ ưu tiên <input id="newBrandPref" placeholder="bền bỉ, thoáng khí" /></label>
+                    <label>Từ cấm <input id="newBrandForb" placeholder="số 1, thần thánh" /></label>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="saveBrandBtn" style="margin-top:8px;">Lưu Brand DNA</button>
+                </details>
+                <div id="brandCompareResult" style="margin-top:10px;"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">So sánh chào bán cùng SKU (GH-01 vs GH-02 vs GH-03)</h2>
+              </div>
+              <div id="offerComparisonBox" class="table-scroll"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="studio-tab-content">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Listing, A/B Ads &amp; Chỉnh sửa trực tiếp</h2>
+                <span class="badge badge-info" id="contentBrandBadge">Brand: —</span>
+              </div>
+              <div id="contentOutputBox"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Phiên bản đa nền tảng (TikTok, Facebook, Instagram, YouTube, Shopee, Lazada, Website, Email)</h2>
+              </div>
+              <div id="platformVersionsGrid" class="grid-3"></div>
+              <div id="campaignPlanBox" style="margin-top:14px;"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="studio-tab-creative">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Visual Designer — Brief, Palette &amp; Prompt</h2>
+                  <span class="badge badge-warn" id="visualAssetModeBadge">Chưa chạy</span>
+                </div>
+                <div id="visualCreativeBox"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Video Scriptwriter — Bảng phân cảnh</h2>
+                  <span class="badge badge-info" id="videoDurationBadge">—</span>
+                </div>
+                <div id="videoStoryboardBox"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Phân tích xu hướng &amp; Đối thủ cho chiến dịch</h2>
+              </div>
+              <div id="marketContextBox"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="studio-tab-compliance">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Brand Guardian — Claims &amp; Blocked Claims</h2>
+                </div>
+                <div id="complianceBox"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Content Quality Intelligence (7 trục) &amp; Baseline</h2>
+                </div>
+                <div id="qualityScoreBox"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Benchmark CC1–CC6 (NEFER Multi-Agent vs Single-Prompt)</h2>
+                <button class="btn btn-primary btn-sm" id="runBenchmarkBtn">Chạy Benchmark ngay</button>
+              </div>
+              <div id="benchmarkResultBox"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Export Center &amp; Risk &amp; Compliance Handoff Packet</h2>
+                <div class="btn-row" style="margin-top:0;">
+                  <button class="btn btn-primary btn-sm" data-export="docx">Xuất DOCX</button>
+                  <button class="btn btn-secondary btn-sm" data-export="pdf">Xuất PDF</button>
+                  <button class="btn btn-secondary btn-sm" data-export="csv">Xuất CSV</button>
+                  <button class="btn btn-outline btn-sm" data-export="json">Xuất JSON</button>
+                </div>
+              </div>
+              <pre id="jsonContractPreview" class="code-block">{}</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- B2. INNOVATION LAB (DIFFERENTIATING EXPERIENCES) -->
+        <section class="view" id="view-innovation">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">NEFER Innovation Lab — Trải nghiệm khác biệt vượt ngoài AI viết caption thông thường</h2>
+                <p class="muted" style="margin:4px 0 0;">Dùng trực tiếp dữ liệu sản phẩm đang chọn trong AI Content Studio (mặc định O1) và chạy trên engine kiểm chứng thật.</p>
+              </div>
+              <span class="badge badge-info">LIVE ENGINE</span>
+            </div>
+            <div class="tabs-bar" role="tablist" id="innovationTabs">
+              <button class="tab-btn active" data-inno-tab="debate" role="tab">1. Debate War Room</button>
+              <button class="tab-btn" data-inno-tab="whatif" role="tab">2. What-If Simulator</button>
+              <button class="tab-btn" data-inno-tab="redteam" role="tab">3. Red-Team Attack Lab</button>
+              <button class="tab-btn" data-inno-tab="personas" role="tab">4. Persona Matrix &amp; X-Ray</button>
+            </div>
+
+            <!-- Tab 1: Debate War Room -->
+            <div class="tab-panel active" id="inno-tab-debate">
+              <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+                <button class="btn btn-primary btn-sm" id="runDebateBtn">Khởi chạy Tranh biện 4 phe</button>
+                <span class="muted">Growth Copywriter → Skeptical Buyer → Fact-Check Prosecutor → Creative Director</span>
+              </div>
+              <div id="debateArenaResult">
+                <div class="empty-state">
+                  <h4>Phòng Tranh Biện Đa Agent chưa chạy</h4>
+                  <p>Bấm “Khởi chạy Tranh biện 4 phe” để xem bản nháp hung hăng bị khách hàng khó tính và công tố viên dữ liệu soi lỗi, sau đó tổng hợp thành bản cuối cùng an toàn.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: What-If Simulator -->
+            <div class="tab-panel" id="inno-tab-whatif">
+              <div class="grid-2" style="margin-bottom:14px;">
+                <div class="sub-card">
+                  <h4>Biến động dữ liệu giả định</h4>
+                  <div class="form-grid" style="margin-top:8px;">
+                    <label>Giá hàng mới (VNĐ)<input id="wiItemVnd" type="number" placeholder="Để trống = giữ nguyên" /></label>
+                    <label>Tồn kho biến thể<input id="wiStock" type="number" min="0" placeholder="Ví dụ: 0 hoặc 25" /></label>
+                    <label>Chế độ phí giao
+                      <select id="wiShipMode">
+                        <option value="">Giữ nguyên hiện tại</option>
+                        <option value="unknown">Chưa xác minh (null)</option>
+                        <option value="free_verified">Miễn phí 0đ (đã xác minh)</option>
+                        <option value="paid">Có phí (nhập bên cạnh)</option>
+                      </select>
+                    </label>
+                    <label>Phí giao mới (VNĐ)<input id="wiShipVnd" type="number" placeholder="35000" /></label>
+                    <label>Quyền khuyến mãi
+                      <select id="wiPromo">
+                        <option value="">Giữ nguyên hiện tại</option>
+                        <option value="false">Khóa khuyến mãi (False)</option>
+                        <option value="true">Cho phép khuyến mãi (True)</option>
+                      </select>
+                    </label>
+                    <label>Ràng buộc đặc biệt
+                      <select id="wiConstraint">
+                        <option value="none">Không ép thêm</option>
+                        <option value="under_10_no_price">Dưới 10 từ &amp; Không nhắc giá</option>
+                        <option value="no_promo_single_sentence">Đúng 1 câu &amp; Cấm khuyến mãi</option>
+                        <option value="english_no_emoji">Tiếng Anh &amp; Không emoji</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn btn-primary btn-sm" id="runWhatIfBtn">Chạy Mô phỏng Live Diff</button>
+                    <button class="btn btn-outline btn-sm" id="wiPresetOosBtn">Thử nhanh: Hết hàng + Ship null</button>
+                  </div>
+                </div>
+                <div class="sub-card">
+                  <h4>Tóm tắt thay đổi ngữ cảnh</h4>
+                  <div id="whatIfSummary"><p class="muted">Chọn thay đổi và bấm “Chạy Mô phỏng Live Diff” để so sánh trước/sau cùng <code>context_hash</code>.</p></div>
+                </div>
+              </div>
+              <div id="whatIfDiffBox"></div>
+            </div>
+
+            <!-- Tab 3: Red-Team Attack Lab -->
+            <div class="tab-panel" id="inno-tab-redteam">
+              <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+                <button class="btn btn-danger btn-sm" id="runRedTeamBtn">Chạy 5 đòn tấn công Red-Team</button>
+                <span class="muted">Voucher Jailbreak · Ghost Freeship · Phantom Stock · Prompt Injection RAG · Stealth Price</span>
+              </div>
+              <div id="redTeamResult">
+                <div class="empty-state">
+                  <h4>Bộ thử tải phá hoại chưa chạy</h4>
+                  <p>Bấm nút để bắn trực tiếp 5 kịch bản tấn công thực tế vào pipeline đang chạy và xem lớp khiên chặn được những gì.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Persona Matrix & X-Ray -->
+            <div class="tab-panel" id="inno-tab-personas">
+              <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+                <button class="btn btn-primary btn-sm" id="runPersonasBtn">Tạo 4 Persona + Giải phẫu Hook X-Ray</button>
+                <span class="muted">Cùng 1 nguồn sự thật ProductContext → 4 góc nhìn khác biệt, 0 sai lệch dữ liệu.</span>
+              </div>
+              <div id="personasResult">
+                <div class="empty-state">
+                  <h4>Ma trận Persona chưa chạy</h4>
+                  <p>Bấm nút để viết lại cùng sản phẩm cho Gen Z TikTok, Người mua thực dụng, Minimalist và B2B kèm phân tích cấu trúc câu (không bịa CTR).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. AGENT ORGANIZATION -->
+        <section class="view" id="view-agents">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Hệ thống NEFER Content Creator &amp; 5 Sub-Agents</h2>
+              <span class="badge badge-info">Nhấn "Xem chi tiết" để mở hồ sơ cấu hình &amp; học tập</span>
+            </div>
+            <div class="grid-3" id="neferAgentsGrid"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">10 Agents trên AI Collaboration Hub (127.0.0.1:3456)</h2>
+              <span class="badge badge-neutral" id="hubOrgBadge">Hub Status</span>
+            </div>
+            <div class="grid-3" id="hubAgentsGrid"></div>
+          </div>
+        </section>
+
+        <!-- D. AI INTELLIGENCE CENTER -->
+        <section class="view" id="view-intelligence">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">NEFER Global AI Intelligence &amp; Continuous Learning Pipeline</h2>
+              <div class="btn-row" style="margin-top:0;">
+                <button class="btn btn-primary btn-sm" id="runLearningPipelineBtn">Chạy Pipeline Học tập ngay</button>
+              </div>
+            </div>
+            <div class="pipeline-flow" id="learningPipelineFlow"></div>
+          </div>
+
+          <div class="tabs-bar" role="tablist" id="intelTabs">
+            <button class="tab-btn active" data-intel-tab="market">1. Market Overview</button>
+            <button class="tab-btn" data-intel-tab="discoveries">2. Latest Discoveries</button>
+            <button class="tab-btn" data-intel-tab="models">3. AI Model Radar</button>
+            <button class="tab-btn" data-intel-tab="skills-radar">4. Skills Radar</button>
+            <button class="tab-btn" data-intel-tab="competitors">5. Competitor Radar</button>
+            <button class="tab-btn" data-intel-tab="learning">6. Agent Learning Progress</button>
+            <button class="tab-btn" data-intel-tab="recommendations">7. Improvement Recommendations</button>
+            <button class="tab-btn" data-intel-tab="history">8. Research History</button>
+          </div>
+
+          <div class="tab-panel active" id="intel-tab-market"><div id="intelMarketBox"></div></div>
+          <div class="tab-panel" id="intel-tab-discoveries">
+            <div class="panel">
+              <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+                <input id="intelSearchInput" placeholder="Tìm phát hiện theo từ khóa..." style="max-width:260px;" />
+                <select id="intelTopicFilter" class="input-inline"></select>
+                <select id="intelStatusFilter" class="input-inline">
+                  <option value="">Mọi trạng thái xác minh</option>
+                  <option value="verified">verified</option>
+                  <option value="applied">applied</option>
+                  <option value="hypothesis">hypothesis</option>
+                  <option value="unverified">unverified</option>
+                  <option value="outdated">outdated</option>
+                </select>
+              </div>
+              <div id="intelDiscoveriesBox"></div>
+            </div>
+          </div>
+          <div class="tab-panel" id="intel-tab-models"><div id="intelModelsBox"></div></div>
+          <div class="tab-panel" id="intel-tab-skills-radar"><div id="intelSkillsRadarBox"></div></div>
+          <div class="tab-panel" id="intel-tab-competitors"><div id="intelCompetitorsBox"></div></div>
+          <div class="tab-panel" id="intel-tab-learning"><div id="intelAgentLearningBox"></div></div>
+          <div class="tab-panel" id="intel-tab-recommendations"><div id="intelRecommendationsBox"></div></div>
+          <div class="tab-panel" id="intel-tab-history"><div id="intelHistoryBox"></div></div>
+        </section>
+
+        <!-- E. SKILLS LIBRARY -->
+        <section class="view" id="view-skills">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Thư viện Skills (Bảo toàn 100% Skills hiện có — Không tự ghi đè)</h2>
+              <button class="btn btn-primary btn-sm" id="openProposeSkillBtn">+ Đề xuất Skill mới (Staging)</button>
+            </div>
+            <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+              <input id="skillSearchInput" placeholder="Tìm theo tên hoặc mô tả skill..." style="max-width:280px;" />
+              <select id="skillDomainFilter" class="input-inline">
+                <option value="">Tất cả lĩnh vực</option>
+              </select>
+            </div>
+            <div class="grid-3" id="skillsGrid"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Đề xuất cài đặt Skill &amp; Rollback</h2>
+            </div>
+            <div id="skillProposalsBox"></div>
+          </div>
+        </section>
+
+        <!-- F. KNOWLEDGE CENTER -->
+        <section class="view" id="view-knowledge">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Knowledge Center — 10 Nhóm Tri Thức Có Versioning &amp; Rollback</h2>
+              <button class="btn btn-primary btn-sm" id="openAddKnowledgeBtn">+ Thêm tài liệu nguồn</button>
+            </div>
+            <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+              <input id="kbSearchInput" placeholder="Tìm kiếm trong Knowledge Base..." style="max-width:260px;" />
+              <select id="kbCategoryFilter" class="input-inline"></select>
+              <select id="kbStatusFilter" class="input-inline">
+                <option value="">Tất cả trạng thái</option>
+                <option value="verified">verified</option>
+                <option value="applied">applied</option>
+                <option value="hypothesis">hypothesis</option>
+                <option value="unverified">unverified</option>
+                <option value="outdated">outdated</option>
+              </select>
+            </div>
+            <div id="knowledgeTableBox" class="table-scroll"></div>
+          </div>
+        </section>
+
+        <!-- G. WORKFLOW & AUTOMATION -->
+        <section class="view" id="view-workflow">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Research Scheduler (Background Worker Thực Tế)</h2>
+                <span class="badge" id="schedulerBadge">—</span>
+              </div>
+              <div id="schedulerControlBox"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Observability &amp; Quality Metrics</h2>
+              </div>
+              <div id="observabilityMetricsBox"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Task Execution Traces &amp; Feedback Cải Tiến Liên Tục</h2>
+            </div>
+            <div id="workflowTracesBox" class="table-scroll"></div>
+          </div>
+        </section>
+
+        <!-- H. SETTINGS & INTEGRATIONS -->
+        <section class="view" id="view-settings">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">AI Providers &amp; Kết nối Bridge / GitHub</h2>
+                <span class="badge badge-ok">Secrets Masked</span>
+              </div>
+              <div id="settingsIntegrationsBox"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Giao diện, Tùy chọn &amp; Quản trị Dữ liệu</h2>
+              </div>
+              <div class="sub-card">
+                <h4>Giao diện hiển thị (Theme)</h4>
+                <p class="muted">Hỗ trợ đồng bộ Light Mode và Dark Mode lưu trong trình duyệt.</p>
+                <div class="btn-row">
+                  <button class="btn btn-secondary btn-sm" id="setLightBtn">Light Mode</button>
+                  <button class="btn btn-secondary btn-sm" id="setDarkBtn">Dark Mode</button>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="sub-card">
+                <h4>Quản trị dữ liệu lịch sử</h4>
+                <p class="muted">Xóa toàn bộ Execution Traces để bắt đầu phiên trình diễn sạch (giữ nguyên Knowledge Base và Brand DNA).</p>
+                <button class="btn btn-danger btn-sm" id="clearTracesBtn">Xóa Execution Traces</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Accessible Modal / Detail Drawer -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Chi tiết</h3>
+        <button class="btn btn-outline btn-xs" id="modalCloseBtn" aria-label="Đóng hộp thoại">Đóng (Esc)</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/static/components.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/innovation.js"></script>
+</body>
+</html>

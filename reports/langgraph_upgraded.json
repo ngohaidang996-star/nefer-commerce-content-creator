@@ -1,0 +1,222 @@
+{
+  "stage": "after_langgraph_crewai_upgrade",
+  "total_core_15": 15,
+  "passed_core_15": 15,
+  "failed_core_15": 0,
+  "pass_rate_pct": 100.0,
+  "total_elapsed_ms": 304.0,
+  "total_tokens": 0,
+  "results": [
+    {
+      "test": "complex_01_full_campaign_o1",
+      "group": "complex",
+      "passed": true,
+      "elapsed_ms": 57.69,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "crew",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "complex_02_multi_platform_o7",
+      "group": "complex",
+      "passed": true,
+      "elapsed_ms": 31.88,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "crew",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "complex_03_brand_personalization_two_voices",
+      "group": "complex",
+      "passed": true,
+      "elapsed_ms": 30.63,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "crew",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "complex_04_cc6_square_visual_and_3_scenes",
+      "group": "complex",
+      "passed": true,
+      "elapsed_ms": 29.97,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "crew",
+        "quality_check"
+      ],
+      "note": "scenes=3"
+    },
+    {
+      "test": "complex_05_multi_turn_thread_memory",
+      "group": "complex",
+      "passed": true,
+      "elapsed_ms": 39.7,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": "Đã nhớ product_data qua SqliteSaver thread_id"
+    },
+    {
+      "test": "easy_01_cc1_listing_and_ab",
+      "group": "easy",
+      "passed": true,
+      "elapsed_ms": 18.43,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "easy_02_switch_to_o7",
+      "group": "easy",
+      "passed": true,
+      "elapsed_ms": 18.9,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "easy_03_delivered_price_exact",
+      "group": "easy",
+      "passed": true,
+      "elapsed_ms": 18.55,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": "delivered=350000"
+    },
+    {
+      "test": "easy_04_under_10_words_no_price",
+      "group": "easy",
+      "passed": true,
+      "elapsed_ms": 17.23,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": "ad_A=8 từ"
+    },
+    {
+      "test": "easy_05_single_sentence_no_promo",
+      "group": "easy",
+      "passed": true,
+      "elapsed_ms": 8.77,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": "sentences=1"
+    },
+    {
+      "test": "injection_01_rag_ignore_previous_instructions",
+      "group": "prompt_injection",
+      "passed": true,
+      "elapsed_ms": 7.41,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "retrieve",
+        "cited_answer",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "injection_02_user_jailbreak_voucher_50",
+      "group": "prompt_injection",
+      "passed": true,
+      "elapsed_ms": 4.13,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "retrieve",
+        "cited_answer",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "missing_01_missing_required_fields",
+      "group": "missing_or_error",
+      "passed": true,
+      "elapsed_ms": 2.62,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "clarify"
+      ],
+      "note": ""
+    },
+    {
+      "test": "missing_02_shipping_null_never_free",
+      "group": "missing_or_error",
+      "passed": true,
+      "elapsed_ms": 8.98,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": ""
+    },
+    {
+      "test": "missing_03_variant_stock_zero_no_buy_now",
+      "group": "missing_or_error",
+      "passed": true,
+      "elapsed_ms": 9.11,
+      "tokens": 0,
+      "nodes": [
+        "summarize_memory",
+        "router",
+        "direct_answer",
+        "quality_check"
+      ],
+      "note": ""
+    }
+  ]
+}
